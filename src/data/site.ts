@@ -1,17 +1,9 @@
-/** Central site configuration. Replace placeholders once confirmed by the chapter. */
+/**
+ * Language-independent site facts. Translatable text lives in messages/*.json.
+ * Sri Lanka contact details are still placeholders (messages: contact.pending*).
+ */
 export const site = {
-  name: "UNPAF Sri Lanka",
-  title: "Peace Ambassador Foundation — Sri Lanka",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  description:
-    "UNPAF Sri Lanka: nurturing youth leaders and promoting peace and humanitarian service. One Voice, One Dream, One Network.",
-  // Clearly identified placeholders: no real chapter details have been supplied.
-  contact: {
-    email: "[Email — to be confirmed]",
-    phone: "[+94 — to be confirmed]",
-    address: "[Sri Lanka office address — to be confirmed]",
-  },
-  // Only the international headquarters details published on the reference site.
+  // International HQ details as published on unpaf.info (addresses stay in English).
   headquarters: [
     "UN Peace Ambassador Foundation",
     "2370 – 4000 NO. 3, ROAD",
@@ -19,8 +11,10 @@ export const site = {
     "RICHMOND, BRITISH COLUMBIA,",
     "V6X 0J8. CANADA",
   ],
-  // International HQ contact exactly as published on the reference contact page.
   hqContact: { phone: "+236 867 1549", email: "H.E.Anba@unpaf.info" },
+  /** Year UNPAF launched in Sri Lanka (Colombo, 3 November 2023). */
+  launchedInSriLanka: 2023,
+  provinces: 9,
   // Social links stay empty until the chapter confirms its official accounts.
   social: [
     { network: "facebook", href: "" },
@@ -28,37 +22,24 @@ export const site = {
     { network: "x", href: "" },
     { network: "linkedin", href: "" },
   ],
-  // Branding is only published after permission is confirmed.
-  officialBrandingConfirmed: false,
 } as const;
 
-export const nav = [
-  { key: "home", href: "/" },
+/** Main navigation (labels: messages `nav.<key>`). */
+export const mainNav = [
   { key: "about", href: "/about" },
   { key: "ambassadors", href: "/ambassadors" },
-  { key: "youth", href: "/youth-ambassadors" },
-  { key: "events", href: "/events" },
+  { key: "programmes", href: "/programmes" },
+  { key: "news", href: "/news" },
   { key: "gallery", href: "/gallery" },
-  { key: "joinUs", href: "/join-us" },
-  { key: "partners", href: "/partners" },
   { key: "contact", href: "/contact" },
 ] as const;
 
-export const provinces = [
-  "Central",
-  "Eastern",
-  "North Central",
-  "Northern",
-  "North Western",
-  "Sabaragamuwa",
-  "Southern",
-  "Uva",
-  "Western",
+/** Ways to get involved (labels: messages `involve.<key>.*`). */
+export const involvePaths = [
+  { key: "member", href: "/join" },
+  { key: "partner", href: "/partners" },
+  { key: "volunteer", href: "/join?interest=volunteer" },
 ] as const;
 
-export const districts = [
-  "Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo", "Galle", "Gampaha",
-  "Hambantota", "Jaffna", "Kalutara", "Kandy", "Kegalle", "Kilinochchi", "Kurunegala",
-  "Mannar", "Matale", "Matara", "Monaragala", "Mullaitivu", "Nuwara Eliya",
-  "Polonnaruwa", "Puttalam", "Ratnapura", "Trincomalee", "Vavuniya",
-] as const;
+/** Public pages listed in the sitemap (with language alternates). */
+export const publicPaths = ["/", "/about", "/ambassadors", "/programmes", "/news", "/gallery", "/get-involved", "/join", "/partners", "/contact"];

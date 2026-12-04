@@ -1,23 +1,51 @@
 "use client";
 
+import { CheckCircle2, ChevronRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import { ChevronRight, Plus } from "lucide-react";
-import { forms, splitMulti, validate, type FieldDef, type FormDef } from "@/lib/forms";
-import { useT } from "@/i18n/client";
-import { isDictKey } from "@/i18n/dictionaries";
+import { buttonClass } from "@/components/ui/Button";
+import { provinceDistricts, provinceOf, type Province } from "@/data/regions";
+import { loose } from "@/i18n/loose";
+import { forms, type FieldDef, type FormId } from "@/lib/forms/definitions";
+import { splitMulti, validate, type FieldError, type FieldErrors } from "@/lib/forms/validate";
+import { UploadField } from "./UploadField";
 
-/** Renders a form definition with the reference's Wix form styling. */
-export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showTitle?: boolean }) {
+export interface FormFeatures {
+  uploads: boolean;
+  auth: boolean;
+}
+
+type ApiCode = "invalid" | "storage_unconfigured" | "rate_limited" | "forbidden" | "bad_request" | "save_failed" | "network";
+
+/** Renders a form definition: translated labels, options and errors, client + server validation. */
+export function DynamicForm({ id, features, initial }: { id: FormId; features: FormFeatures; initial?: Record<string, string> }) {
   const def = forms[id];
-  const { t } = useT();
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const locale = useLocale();
+  const t = loose(useTranslations("forms"));
+  const [values, setValues] = useState<Record<string, string>>(initial ?? {});
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [message, setMessage] = useState("");
+  const [apiCode, setApiCode] = useState<ApiCode | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const label = (f: FieldDef) => (isDictKey(f.label) ? t(f.label) : f.label);
-  const set = (name: string, v: string) => setValues((s) => ({ ...s, [name]: v }));
+  const label = (f: FieldDef) => (f.type === "consent" ? t("consent") : t(`${id}.fields.${f.name}`));
+  const placeholder = (f: FieldDef) => (t.has(`${id}.placeholders.${f.name}`) ? t(`${id}.placeholders.${f.name}`) : undefined);
+  const optionLabel = (f: FieldDef, value: string) => (f.optionSet ? t(`options.${f.optionSet}.${value}`) : value);
+  const errorText = (e?: FieldError) => (e ? t(`errors.${e.code}`, e.max ? { max: e.max } : undefined) : undefined);
+
+  const set = (name: string, v: string) =>
+    setValues((s) => {
+      const next = { ...s, [name]: v };
+      // Picking a district fills its province, so the pair is always consistent.
+      if (name === "district") {
+        const p = provinceOf(v);
+        if (p) next.province = p;
+      }
+      // Changing the province clears a district that is not in it.
+      if (name === "province" && next.district && provinceOf(next.district) !== v) next.district = "";
+      return next;
+    });
+
   const toggleMulti = (name: string, opt: string, on: boolean) => {
     const cur = new Set(splitMulti(values[name] ?? ""));
     if (on) cur.add(opt);
@@ -25,157 +53,134 @@ export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showT
     set(name, [...cur].join("|"));
   };
 
+  /** Districts shown for the current province (all, when no province is chosen). */
+  const optionsFor = (f: FieldDef) => {
+    if (f.name !== "district" || !values.province) return f.options ?? [];
+    return (provinceDistricts[values.province as Province] as readonly string[] | undefined) ?? f.options ?? [];
+  };
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const honeypot = (new FormData(e.currentTarget).get("company_fax") as string) || "";
-    const { errors: errs } = validate(def, values);
+    // Client-side check for fast feedback; the server validates everything again.
+    const { errors: errs } = validate(def, values, { verifyUpload: () => true });
     setErrors(errs);
     if (Object.keys(errs).length) {
       setStatus("error");
-      setMessage(t("form.fixErrors"));
+      setApiCode("invalid");
       document.getElementById(`${id}-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
     setStatus("sending");
+    setApiCode(null);
     try {
-      const res = await fetch(`/api/${id}`, {
+      const res = await fetch(`/api/forms/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, company_fax: honeypot }),
+        body: JSON.stringify({ ...values, company_fax: honeypot, locale }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({ ok: false, code: "save_failed" }));
       if (json.ok) {
         setStatus("done");
         setValues({});
-      } else {
-        setErrors(json.fields ?? {});
-        setStatus("error");
-        setMessage(json.error ?? "Something went wrong.");
+        return;
       }
+      setErrors(json.fields ?? {});
+      setStatus("error");
+      setApiCode((json.code as ApiCode) ?? "save_failed");
     } catch {
       setStatus("error");
-      setMessage("Network error. Please try again.");
+      setApiCode("network");
     }
   }
 
-  const errEl = (f: FieldDef) =>
-    errors[f.name] ? (
-      <p id={`${id}-${f.name}-err`} className="mt-1 text-[12px] text-red-700">
-        {errors[f.name]}
-      </p>
-    ) : null;
+  const labelCls = "mb-1.5 block text-sm font-medium text-slate-800";
 
   function renderField(f: FieldDef) {
     if (f.showIf && values[f.showIf.field] !== f.showIf.equals) return null;
     const fid = `${id}-${f.name}`;
-    const err = errors[f.name];
+    const err = errorText(errors[f.name]);
     const span = f.wide || f.type === "heading" ? "md:col-span-2" : "";
-    const req = f.required ? " *" : "";
-    const aria = {
-      "aria-invalid": err ? true : undefined,
-      "aria-describedby": err ? `${fid}-err` : undefined,
-    } as const;
+    const req = f.required ? <span className="text-red-700"> *</span> : null;
+    const aria = { "aria-invalid": err ? true : undefined, "aria-describedby": err ? `${fid}-err` : undefined } as const;
+    const errEl = err ? (
+      <p id={`${fid}-err`} className="mt-1.5 text-sm text-red-700">
+        {err}
+      </p>
+    ) : null;
 
     switch (f.type) {
       case "heading":
         return (
-          <h3 key={f.name} className={`${span} -mb-2 mt-4 text-[18px] font-semibold text-muted`}>
-            {label(f)}
+          <h3 key={f.name} className={`${span} border-t border-slate-200 pt-6 text-lg first:border-0 first:pt-0`}>
+            {t(`${id}.headings.${f.name}`)}
           </h3>
         );
       case "upload":
         return (
           <div key={f.name} className={span}>
-            <p className="mb-2 text-[13px] text-[#333]">{label(f)}</p>
-            <button
-              type="button"
-              disabled
-              aria-describedby={`${fid}-note`}
-              className="flex h-7 w-full max-w-[230px] cursor-not-allowed items-center justify-center gap-2 border border-[#555] text-[13px] text-[#777]"
-            >
-              <Plus aria-hidden className="size-4" strokeWidth={3} />
-              {f.placeholder}
-            </button>
-            <p id={`${fid}-note`} className="mt-1 text-[11px] text-muted">
-              {t("form.uploadNote")}
-            </p>
+            <UploadField
+              id={fid}
+              label={label(f)}
+              required={f.required}
+              kind={f.accept ?? "document"}
+              value={values[f.name] ?? ""}
+              onChange={(v) => set(f.name, v)}
+              error={err}
+              uploadsEnabled={features.uploads}
+              authEnabled={features.auth}
+            />
           </div>
         );
       case "disclaimer":
         return (
-          <div key={f.name} className={`${span} ${f.wide ? "flex justify-center" : ""} self-end`}>
-            <button
-              type="button"
-              onClick={() => dialogRef.current?.showModal()}
-              className="inline-flex items-center rounded-xl bg-accent-soft px-6 py-2 text-[17px] font-bold text-white transition-colors hover:bg-accent"
-            >
-              {label(f)}
-              <ChevronRight aria-hidden className="size-4" strokeWidth={3} />
+          <div key={f.name} className={`${span} self-end`}>
+            <button type="button" onClick={() => dialogRef.current?.showModal()} className="inline-flex items-center gap-1 font-semibold text-un-700 hover:underline">
+              {t("disclaimer.open")}
+              <ChevronRight aria-hidden className="size-4 rtl:rotate-180" />
             </button>
           </div>
         );
       case "radio":
-        return (
-          <fieldset key={f.name} className={span} {...aria}>
-            <legend className="mb-1 text-[13px] text-[#333]">
-              {label(f)}
-              {req}
-            </legend>
-            <div className="space-y-1">
-              {f.options?.map((o) => (
-                <label key={o} className="flex cursor-pointer items-center gap-2.5 text-[13.5px] text-[#333]">
-                  <input
-                    type="radio"
-                    id={o === f.options?.[0] ? fid : undefined}
-                    name={f.name}
-                    value={o}
-                    checked={values[f.name] === o}
-                    onChange={() => set(f.name, o)}
-                    className="size-[18px] cursor-pointer appearance-none rounded-full border border-[#555] bg-white checked:border-[5px] checked:border-accent"
-                  />
-                  {o === "Yes" ? t("form.yes") : o === "No" ? t("form.no") : o}
-                </label>
-              ))}
-            </div>
-            {errEl(f)}
-          </fieldset>
-        );
       case "checkboxes": {
+        const multi = f.type === "checkboxes";
         const sel = new Set(splitMulti(values[f.name] ?? ""));
         return (
           <fieldset key={f.name} className={span} {...aria}>
-            <legend className="mb-1 text-[13px] text-[#333]">
+            <legend className={labelCls}>
               {label(f)}
               {req}
             </legend>
-            <div className="space-y-1">
+            <div className="mt-1 grid gap-2 sm:grid-cols-2">
               {f.options?.map((o, i) => (
-                <label key={o} className="flex cursor-pointer items-center gap-2.5 text-[13.5px] text-[#333]">
+                <label key={o} className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 has-[:checked]:border-un-600 has-[:checked]:bg-un-50">
                   <input
-                    type="checkbox"
+                    type={multi ? "checkbox" : "radio"}
                     id={i === 0 ? fid : undefined}
-                    checked={sel.has(o)}
-                    onChange={(e) => toggleMulti(f.name, o, e.target.checked)}
-                    className="size-[17px] cursor-pointer accent-accent"
+                    name={f.name}
+                    value={o}
+                    checked={multi ? sel.has(o) : values[f.name] === o}
+                    onChange={(e) => (multi ? toggleMulti(f.name, o, e.target.checked) : set(f.name, o))}
+                    className="size-4 shrink-0 cursor-pointer accent-un-700"
                   />
-                  {o}
+                  {optionLabel(f, o)}
                 </label>
               ))}
             </div>
-            {errEl(f)}
+            {errEl}
           </fieldset>
         );
       }
-      case "checkbox":
+      case "consent":
         return (
           <div key={f.name} className={span}>
-            <label className="flex cursor-pointer items-start gap-2.5 font-[Arial,sans-serif] text-[13px] leading-[1.15] text-black">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
               <input
                 id={fid}
                 type="checkbox"
                 checked={values[f.name] === "true"}
                 onChange={(e) => set(f.name, e.target.checked ? "true" : "")}
-                className="mt-2 size-[17px] shrink-0 cursor-pointer accent-accent"
+                className="mt-1 size-4 shrink-0 cursor-pointer accent-un-700"
                 {...aria}
               />
               <span>
@@ -183,7 +188,7 @@ export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showT
                 {req}
               </span>
             </label>
-            {errEl(f)}
+            {errEl}
           </div>
         );
       default: {
@@ -193,36 +198,45 @@ export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showT
           required: f.required,
           autoComplete: f.autoComplete,
           maxLength: f.max,
-          placeholder: f.placeholder,
-          className: "field-line",
+          placeholder: placeholder(f),
+          className: "input",
           value: values[f.name] ?? "",
           ...aria,
         };
         let control: React.ReactNode;
         if (f.type === "textarea") {
-          control = <textarea {...common} rows={4} onChange={(e) => set(f.name, e.target.value)} className="field-line resize-y" />;
+          control = <textarea {...common} rows={5} onChange={(e) => set(f.name, e.target.value)} className="input resize-y" />;
         } else if (f.type === "select") {
           control = (
             <select {...common} onChange={(e) => set(f.name, e.target.value)}>
-              <option value="">{f.placeholder ?? t("form.select")}</option>
-              {f.options?.map((o) => (
+              <option value="">{placeholder(f) ?? t("select")}</option>
+              {optionsFor(f).map((o) => (
                 <option key={o} value={o}>
-                  {o}
+                  {optionLabel(f, o)}
                 </option>
               ))}
             </select>
           );
         } else {
-          control = <input {...common} type={f.type} onChange={(e) => set(f.name, e.target.value)} />;
+          control = (
+            <input
+              {...common}
+              type={f.type}
+              inputMode={f.type === "tel" ? "tel" : undefined}
+              dir={f.type === "tel" || f.type === "email" || f.type === "url" ? "ltr" : undefined}
+              max={f.type === "date" && f.past ? new Date().toISOString().slice(0, 10) : undefined}
+              onChange={(e) => set(f.name, e.target.value)}
+            />
+          );
         }
         return (
           <div key={f.name} className={span}>
-            <label htmlFor={fid} className="block text-[13px] text-[#333]">
+            <label htmlFor={fid} className={labelCls}>
               {label(f)}
               {req}
             </label>
-            <div className="mt-2">{control}</div>
-            {errEl(f)}
+            {control}
+            {errEl}
           </div>
         );
       }
@@ -230,15 +244,16 @@ export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showT
   }
 
   return (
-    <div className="mx-auto max-w-[830px] bg-sand px-5 pb-16 pt-6 md:px-[100px]">
-      {showTitle && <h2 className="text-center text-[24px] font-light text-muted md:text-[27px]">{def.title}</h2>}
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+      <h2 className="text-2xl">{t(`${id}.title`)}</h2>
       {status === "done" ? (
-        <p role="status" className="mt-8 border-l-4 border-accent bg-white p-6 text-lg">
-          {t("form.success")}
-        </p>
+        <div role="status" className="mt-6 flex gap-3 rounded-xl bg-emerald-50 p-6 text-emerald-900">
+          <CheckCircle2 aria-hidden className="size-6 shrink-0" />
+          <p className="text-lg">{t("success")}</p>
+        </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="mt-6">
-          <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">{def.fields.map(renderField)}</div>
+        <form onSubmit={onSubmit} noValidate className="mt-8">
+          <div className="grid gap-x-6 gap-y-6 md:grid-cols-2">{def.fields.map(renderField)}</div>
           {/* Honeypot, hidden from people and assistive tech */}
           <div aria-hidden className="absolute -left-[9999px]">
             <label>
@@ -246,21 +261,15 @@ export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showT
               <input type="text" name="company_fax" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
-          <p className="mt-6 text-[12px] text-muted">{t("form.privacy")}</p>
-          {status === "error" && message && (
-            <p role="alert" className="mt-4 border-l-4 border-red-700 bg-red-50 p-4 text-[14px] text-red-800">
-              {message}
+          <p className="mt-6 text-sm text-slate-500">{t("privacy")}</p>
+          {status === "error" && apiCode && (
+            <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              {t(`api.${apiCode}`)}
             </p>
           )}
-          <div className="mt-10 flex justify-center">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="min-w-[155px] rounded-[6px] bg-accent px-8 py-[7px] text-[19px] font-bold text-white transition-colors hover:bg-nav disabled:opacity-60"
-            >
-              {status === "sending" ? t("form.sending") : def.submitLabel}
-            </button>
-          </div>
+          <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "mt-8 w-full sm:w-auto")}>
+            {status === "sending" ? t("sending") : t(`${id}.submit`)}
+          </button>
         </form>
       )}
 
@@ -268,16 +277,16 @@ export function DynamicForm({ id, showTitle = true }: { id: FormDef["id"]; showT
         <dialog
           ref={dialogRef}
           aria-labelledby={`${id}-disclaimer-title`}
-          className="m-auto max-w-lg rounded-lg p-0 backdrop:bg-black/50"
+          className="m-auto max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-un-950/60"
           onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
         >
-          <div className="p-6">
-            <h3 id={`${id}-disclaimer-title`} className="text-[20px] text-muted">
-              {t("form.disclaimerTitle")}
+          <div className="p-7">
+            <h3 id={`${id}-disclaimer-title`} className="text-xl">
+              {t("disclaimer.title")}
             </h3>
-            <p className="mt-4 text-[14px] leading-relaxed text-body">{t("form.disclaimerText")}</p>
+            <p className="mt-4 text-slate-700">{t("disclaimer.body")}</p>
             <form method="dialog" className="mt-6 text-right">
-              <button className="rounded-[5px] bg-accent px-5 py-2 text-[15px] font-bold text-white hover:bg-nav">{t("gallery.close")}</button>
+              <button className={buttonClass("primary", "md")}>{t("disclaimer.close")}</button>
             </form>
           </div>
         </dialog>

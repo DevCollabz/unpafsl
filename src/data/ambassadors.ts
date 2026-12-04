@@ -1,9 +1,11 @@
-import type { Ambassador } from "@/types";
+import type { Ambassador, AmbassadorRole, AmbassadorTier, CountryKey } from "@/types";
 
 /*
   Names, post-nominals, roles, photos and flags match the reference site
-  (unpaf.info/team-3), downloaded to /public/media. Sri Lanka ambassadors
-  should be appended once verified.
+  (unpaf.info/team-3). Roles and countries are translation keys
+  (ambassadors.roles.* / ambassadors.countries.*); names stay as written.
+  To add an ambassador: add the photo to public/media/ambassadors/<slug>.jpg
+  and an entry below. People with the Sri Lankan flag join the "Sri Lanka" group.
 */
 
 const slugify = (s: string) =>
@@ -12,98 +14,102 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const FLAGS = {
-  canada: "Canada",
-  "hong-kong": "Hong Kong",
-  philippines: "Philippines",
-  jamaica: "Jamaica",
-  usa: "United States",
-  india: "India",
-  "sri-lanka": "Sri Lanka",
-  "south-africa": "South Africa",
-  "south-africa-2": "South Africa",
-  thailand: "Thailand",
-  tanzania: "Tanzania",
-  pakistan: "Pakistan",
-  "saudi-arabia": "Saudi Arabia",
-  malaysia: "Malaysia",
-  "malaysia-2": "Malaysia",
-  singapore: "Singapore",
-  switzerland: "Switzerland",
-  sweden: "Sweden",
-  china: "China",
-} as const;
+/** Flag image file -> country key (some countries have two artworks). */
+const FLAG_FILES = {
+  canada: "canada",
+  "hong-kong": "hongKong",
+  philippines: "philippines",
+  jamaica: "jamaica",
+  usa: "usa",
+  india: "india",
+  "sri-lanka": "sriLanka",
+  "south-africa": "southAfrica",
+  "south-africa-2": "southAfrica",
+  thailand: "thailand",
+  tanzania: "tanzania",
+  pakistan: "pakistan",
+  "saudi-arabia": "saudiArabia",
+  malaysia: "malaysia",
+  "malaysia-2": "malaysia",
+  singapore: "singapore",
+  switzerland: "switzerland",
+  sweden: "sweden",
+  china: "china",
+} as const satisfies Record<string, CountryKey>;
 
-type FlagKey = keyof typeof FLAGS;
+type FlagFile = keyof typeof FLAG_FILES;
 
-const make = (
-  name: string,
-  flag?: FlagKey,
-  opts: Partial<Ambassador> & { photoSlug?: string } = {},
-): Ambassador => {
+function person(name: string, tier: AmbassadorTier, flag?: FlagFile, opts: Partial<Ambassador> = {}): Ambassador {
   const slug = opts.slug ?? slugify(name);
-  const { photoSlug, ...rest } = opts;
+  const country = flag ? FLAG_FILES[flag] : undefined;
+  const tiers: AmbassadorTier[] = [tier];
+  if (country === "sriLanka") tiers.push("sriLanka");
   return {
-    slug,
     name,
-    roles: ["Peace Ambassador"],
-    photo: `/media/ambassadors/${photoSlug ?? slug}.jpg`,
-    flag: flag ? { src: `/media/flags/${flag}.png`, country: FLAGS[flag] } : undefined,
-    ...rest,
+    roles: ["peaceAmbassador"],
+    photo: `/media/ambassadors/${slug}.jpg`,
+    flag: flag && country ? { src: `/media/flags/${flag}.png`, country } : undefined,
+    ...opts,
+    slug,
+    tiers: opts.tiers ?? tiers,
   };
-};
+}
 
-const anbaInfo = {
-  credentials: "M.Div, M. LMD, D. Min, Th. D, DBA., D. Hum, Ph.D",
-  roles: ["Peace Ambassador to the United Nations", "African Union 6RG Governor of Western Canada"],
-};
+const anbaRoles: AmbassadorRole[] = ["unAmbassador", "au6rgGovernor"];
 
-export const board: Ambassador[] = [
-  make("His Excellency Dr. Anba Kunjayah", undefined, anbaInfo),
-  make("Dr. Jay Lees", "canada", { credentials: "D.Hum" }),
-  make("Dr. Anita Sharaf", "canada", { credentials: "MSW, DSW, M.Th, D.Hum" }),
-  make("Dr. Joe Ng", "hong-kong", { credentials: "B. Sc (Hon)., MBA., Ph. D.," }),
-  make("Juan Mbanta", "philippines"),
-  make("Joy Case", "canada", { credentials: "M.Ed.," }),
-  make("Robbie G. Leighnibor", "jamaica"),
-  make("Winnie Zhang", "canada"),
-  make("Nikko Harris", "canada"),
-  make("Zahed Haftlang", "canada"),
-];
-
-export const international: Ambassador[] = [
-  make("His Excellency Dr. Anba Kunjayah", undefined, {
-    ...anbaInfo,
-    slug: "his-excellency-dr-anba-kunjayah-intl",
-    photoSlug: "intl-anba-kunjayah",
+export const ambassadors: Ambassador[] = [
+  // Board of Directors
+  person("His Excellency Dr. Anba Kunjayah", "board", undefined, {
+    credentials: "M.Div, M. LMD, D. Min, Th. D, DBA., D. Hum, Ph.D",
+    roles: anbaRoles,
+    tiers: ["board", "international"],
   }),
-  make("Dr. Shelli Brunswick", "usa"),
-  make("Prof. Dr. Jacob Simon", "india", { credentials: "D.D, D. Hum, Ph.D" }),
-  make("Prof. Dr. Ingrid Vasiliu-Feltes", "usa"),
-  make("Dr. B.H. Saiyadeen", "sri-lanka", { credentials: "D. Hum, Ph.D" }),
-  make("Roshnee Naicker", "south-africa"),
-  make("Derasen Naicker", "south-africa-2"),
-  make("Dr. Dhammarut Khiaokaeo", "thailand"),
-  make("Dr. Vernon Fernandez", "tanzania"),
-  make("Atif Iqbal", "pakistan"),
-  make("Dr. Khulood Almani", "saudi-arabia"),
-  make("Rajendran G Subramanian", "malaysia"),
-  make("Asir Sabir", "pakistan"),
-  make("Dato Dr. Steve Low Shu Nyok", "malaysia-2"),
-  make("Dr. Kyla L. Tennin", "usa"),
-  make("Hun Jun", "canada"),
-  make("Sharesz T. Wilkinson", "singapore"),
-  make("Dr. Anny Fernandez", "tanzania"),
-  make("Ur-Jin Ozzin Jun", "switzerland"),
-  make("Dr. Sadaf Mushtaq", "malaysia-2"),
-  make("Dr. Bjorn Soderberg", "sweden"),
-  make("Stanley Alexander Pillai", "india"),
-  make("Dr. Martha Boeckenfeld", "switzerland"),
-  make("Dr. Sridhar Dasari", "switzerland"),
-  make("Dr. Edward Young", "china"),
+  person("Dr. Jay Lees", "board", "canada", { credentials: "D.Hum" }),
+  person("Dr. Anita Sharaf", "board", "canada", { credentials: "MSW, DSW, M.Th, D.Hum" }),
+  person("Dr. Joe Ng", "board", "hong-kong", { credentials: "B. Sc (Hon)., MBA., Ph. D.," }),
+  person("Juan Mbanta", "board", "philippines"),
+  person("Joy Case", "board", "canada", { credentials: "M.Ed.," }),
+  person("Robbie G. Leighnibor", "board", "jamaica"),
+  person("Winnie Zhang", "board", "canada"),
+  person("Nikko Harris", "board", "canada"),
+  person("Zahed Haftlang", "board", "canada"),
+  // International Peace Ambassadors
+  person("Dr. Shelli Brunswick", "international", "usa"),
+  person("Prof. Dr. Jacob Simon", "international", "india", { credentials: "D.D, D. Hum, Ph.D" }),
+  person("Prof. Dr. Ingrid Vasiliu-Feltes", "international", "usa"),
+  person("Dr. B.H. Saiyadeen", "international", "sri-lanka", { credentials: "D. Hum, Ph.D" }),
+  person("Roshnee Naicker", "international", "south-africa"),
+  person("Derasen Naicker", "international", "south-africa-2"),
+  person("Dr. Dhammarut Khiaokaeo", "international", "thailand"),
+  person("Dr. Vernon Fernandez", "international", "tanzania"),
+  person("Atif Iqbal", "international", "pakistan"),
+  person("Dr. Khulood Almani", "international", "saudi-arabia"),
+  person("Rajendran G Subramanian", "international", "malaysia"),
+  person("Asir Sabir", "international", "pakistan"),
+  person("Dato Dr. Steve Low Shu Nyok", "international", "malaysia-2"),
+  person("Dr. Kyla L. Tennin", "international", "usa"),
+  person("Hun Jun", "international", "canada"),
+  person("Sharesz T. Wilkinson", "international", "singapore"),
+  person("Dr. Anny Fernandez", "international", "tanzania"),
+  person("Ur-Jin Ozzin Jun", "international", "switzerland"),
+  person("Dr. Sadaf Mushtaq", "international", "malaysia-2"),
+  person("Dr. Bjorn Soderberg", "international", "sweden"),
+  person("Stanley Alexander Pillai", "international", "india"),
+  person("Dr. Martha Boeckenfeld", "international", "switzerland"),
+  person("Dr. Sridhar Dasari", "international", "switzerland"),
+  person("Dr. Edward Young", "international", "china"),
 ];
 
-/** Verified Sri Lanka ambassadors from the reference roster (flag: Sri Lanka). */
-export const sriLanka: Ambassador[] = international.filter((a) => a.flag?.country === "Sri Lanka");
+export function findAmbassador(slug: string) {
+  return ambassadors.find((a) => a.slug === slug);
+}
 
-export const allAmbassadors = [...board, ...international];
+export function ambassadorsInTier(tier: AmbassadorTier) {
+  return ambassadors.filter((a) => a.tiers.includes(tier));
+}
+
+/** Figures shown on the home page, computed from the roster so they never drift. */
+export function rosterStats() {
+  const countries = new Set(ambassadors.map((a) => a.flag?.country).filter(Boolean));
+  return { ambassadors: ambassadors.length, countries: countries.size };
+}

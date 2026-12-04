@@ -1,11 +1,11 @@
 import Image from "next/image";
 
-/** Official UNPAF emblem (downloaded from unpaf.info). */
-export function Emblem({ className = "", priority = false }: { className?: string; priority?: boolean }) {
+/** Official UNPAF emblem (downloaded from unpaf.info). Pass a translated `alt`. */
+export function Emblem({ alt, className = "", priority = false }: { alt: string; className?: string; priority?: boolean }) {
   return (
     <Image
       src="/media/brand/unpaf-emblem.png"
-      alt="UNPAF emblem"
+      alt={alt}
       width={360}
       height={360}
       priority={priority}

@@ -1,147 +1,172 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { Menu, Search, X } from "lucide-react";
-import { nav, site } from "@/data/site";
-import { useT } from "@/i18n/client";
-import type { DictKey } from "@/i18n/dictionaries";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import { Emblem } from "@/components/ui/Emblem";
+import { mainNav } from "@/data/site";
+import { Link, usePathname } from "@/i18n/navigation";
+import { localizedPath, type Locale } from "@/i18n/routing";
+import { AccountLink } from "./AccountLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-function AvatarIcon() {
+function SearchForm({ id, className = "" }: { id: string; className?: string }) {
+  const t = useTranslations("header");
+  const locale = useLocale() as Locale;
   return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-[26px]">
-      <circle cx="12" cy="12" r="12" fill="#035772" />
-      <circle cx="12" cy="9.5" r="4" fill="#fff" />
-      <path d="M4.8 19.2c1.4-3 4.1-4.6 7.2-4.6s5.8 1.6 7.2 4.6A10 10 0 0 1 12 22a10 10 0 0 1-7.2-2.8z" fill="#fff" />
-    </svg>
-  );
-}
-
-function SearchBox({ className = "" }: { className?: string }) {
-  const { t } = useT();
-  return (
-    <form action="/search" role="search" className={`relative ${className}`}>
-      <label htmlFor="site-search" className="sr-only">
-        {t("search.label")}
+    <form action={localizedPath(locale, "/search")} role="search" className={`relative ${className}`}>
+      <label htmlFor={id} className="sr-only">
+        {t("searchLabel")}
       </label>
-      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#626462]" />
-      <input
-        id="site-search"
-        name="q"
-        type="search"
-        placeholder={t("search.placeholder")}
-        className="h-9 w-full rounded-lg border border-[#8a8c8a] bg-white pl-9 pr-3 text-sm text-ink placeholder:text-[#8a8c8a] focus:border-nav focus:outline-none"
-      />
+      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+      <input id={id} name="q" type="search" maxLength={100} placeholder={t("searchPlaceholder")} className="input h-10 pl-9" />
     </form>
   );
 }
 
-export function Header() {
-  const { t } = useT();
-  const pathname = usePathname();
-  // Menu is "open" only for the path it was opened on, so navigation closes it.
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
-  const toggle = () => setOpenPath(open ? null : pathname);
+/**
+ * Locales whose menu labels are too long for one row beside the logo get the
+ * desktop menu on its own row (checked at 1280-1536px wide).
+ */
+const STACKED_NAV: readonly Locale[] = ["ta"];
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const navBtn = (active: boolean) =>
-    `block rounded-[5px] border px-[11px] py-[10px] text-[16px] font-bold leading-[1.1] tracking-[-0.02em] transition-colors duration-200 ${
-      active
-        ? "border-nav bg-white text-nav"
-        : "border-nav bg-nav text-white hover:bg-white hover:text-nav"
-    }`;
+export function Header({ authEnabled }: { authEnabled: boolean }) {
+  const locale = useLocale() as Locale;
+  const stacked = STACKED_NAV.includes(locale);
+  const t = useTranslations("header");
+  const tn = useTranslations("nav");
+  const tc = useTranslations("common");
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Close the mobile menu on navigation and lock page scroll while it is open.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  const desktopNav = (
+    <nav aria-label="Primary" className={stacked ? "" : "hidden xl:block"}>
+      <ul className={`flex items-center gap-0.5 ${stacked ? "-mx-2.5" : ""}`}>
+        {mainNav.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`relative block whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors hover:bg-un-50 hover:text-un-800 2xl:px-3 2xl:text-[0.9375rem] ${
+                isActive(item.href)
+                  ? `text-un-700 after:absolute after:inset-x-2.5 after:h-[3px] after:rounded-full after:bg-un-500 ${stacked ? "after:-bottom-[7px]" : "after:-bottom-[18px]"}`
+                  : "text-slate-700"
+              }`}
+            >
+              {tn(item.key)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   return (
-    <header className="relative z-40 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.18)]">
-      {/* Top bar */}
-      <div className="border-b-[5px] border-nav">
-        <div className="mx-auto flex h-8 max-w-header items-center justify-between px-5">
-          <p className="text-[15px] font-semibold text-body">{t("hero.welcome")}</p>
-          <LanguageSwitcher />
+    <header className={`sticky top-0 z-40 bg-white transition-shadow ${scrolled ? "shadow-[0_1px_0_0_rgb(226_232_240),0_8px_24px_-12px_rgba(15,23,42,0.18)]" : "shadow-[0_1px_0_0_rgb(226_232_240)]"}`}>
+      {/* Utility bar */}
+      <div className="hidden bg-un-900 text-un-50 md:block">
+        <div className="container-page flex h-9 items-center justify-between text-[0.8125rem]">
+          <p className="truncate">{t("orgFull")} · {t("country")}</p>
+          <div className="flex items-center gap-5">
+            <LanguageSwitcher tone="dark" />
+            <AccountLink authEnabled={authEnabled} tone="dark" />
+          </div>
         </div>
       </div>
 
-      {/* Branding row */}
-      <div className="mx-auto flex max-w-header items-start justify-between gap-4 px-5 pt-4 md:pt-5">
-        <div className="flex items-center">
-          <Link href="/" className="flex items-center gap-2" aria-label={`${site.name} home`}>
-            <Emblem priority className="h-16 w-16 shrink-0 md:h-[112px] md:w-[112px]" />
-            <span className="leading-[1.05] text-black">
-              <span className="block text-[20px] font-bold md:text-[28px]">U.N.</span>
-              <span className="block text-[14px] font-semibold md:text-[20px]">
-                Peace
-                <span className="md:block"> Ambassador</span>
-                <span className="md:block"> Foundation</span>
-              </span>
-              <span className="mt-0.5 block text-[11px] font-bold uppercase tracking-[0.18em] text-nav md:text-[12px]">
-                Sri Lanka
-              </span>
-            </span>
-          </Link>
-          <span aria-hidden className="mx-10 hidden h-[70px] w-[2px] bg-black lg:block" />
-          <p className="hidden text-[20px] font-semibold leading-[1.4] text-muted lg:block">
-            Prosperity, peace and equality
-            <br />
-            for a healthy planet
-          </p>
-        </div>
+      {/* Main bar */}
+      <div className="container-page flex h-[72px] items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={t("homeLink")}>
+          <Emblem alt={tc("emblemAlt")} priority className="size-11" />
+          <span className="leading-tight">
+            <span className="block text-[1.0625rem] font-bold text-un-950">{t("orgName")}</span>
+            {/* Hidden where the full nav needs the room; the utility bar repeats it. */}
+            <span className={`hidden text-xs text-slate-500 sm:block ${stacked ? "" : "xl:hidden"}`}>{t("orgFull")}</span>
+          </span>
+        </Link>
 
-        <div className="hidden items-center gap-4 pt-2 md:flex">
-          <SearchBox className="w-[200px] lg:w-[228px]" />
-          <Link href="/admin/login" className="flex items-center gap-2 font-serif text-[16px] text-teal hover:underline">
-            <AvatarIcon />
-            {t("nav.login")}
-          </Link>
-        </div>
+        {!stacked && desktopNav}
 
-        <button
-          type="button"
-          className="mt-3 rounded-[5px] bg-nav p-2 text-white md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={toggle}
-        >
-          <span className="sr-only">{t("nav.menu")}</span>
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
-        </button>
+        <div className="flex items-center gap-2">
+          <Link href="/search" aria-label={t("searchLabel")} className="hidden size-10 items-center justify-center rounded-lg text-slate-600 hover:bg-un-50 hover:text-un-800 xl:flex">
+            <Search aria-hidden className="size-5" />
+          </Link>
+          <Link href="/get-involved" className={buttonClass("primary", "md", "whitespace-nowrap max-sm:hidden")}>
+            {t("getInvolved")}
+          </Link>
+          <button
+            type="button"
+            className="flex size-10 items-center justify-center rounded-lg text-un-900 hover:bg-un-50 xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="sr-only">{open ? t("closeMenu") : t("menu")}</span>
+            {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          </button>
+        </div>
       </div>
 
-      {/* Primary nav: wraps like the Wix "wrap" menu mode */}
-      <nav aria-label="Primary" className="mx-auto hidden max-w-[1180px] px-3 pb-4 pt-6 md:block">
-        <ul className="flex flex-wrap justify-center gap-y-2">
-          {nav.map((item) => (
-            <li key={item.href} className="mx-[4px]">
-              <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={navBtn(isActive(item.href))}>
-                {t(`nav.${item.key}` as DictKey)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="px-5 pb-5 pt-3 md:hidden">
-          <SearchBox className="mb-3" />
-          <ul className="grid gap-2">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={navBtn(isActive(item.href))}>
-                  {t(`nav.${item.key}` as DictKey)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="/admin/login" className="mt-4 flex items-center gap-2 font-serif text-teal">
-            <AvatarIcon />
-            {t("nav.login")}
-          </Link>
-        </nav>
+      {/* Menu row for long-label locales */}
+      {stacked && (
+        <div className="hidden border-t border-slate-100 xl:block">
+          <div className="container-page py-1.5">{desktopNav}</div>
+        </div>
       )}
-      <div className="h-3 md:hidden" />
+
+      {/* Mobile menu */}
+      {open && (
+        <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-slate-200 bg-white md:top-[108px] xl:hidden">
+          <div className="container-page py-5">
+            <SearchForm id="mobile-search" />
+            <nav aria-label="Mobile" className="mt-4">
+              <ul className="divide-y divide-slate-100">
+                {mainNav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={`block py-3.5 text-lg font-medium ${isActive(item.href) ? "text-un-700" : "text-slate-800"}`}
+                    >
+                      {tn(item.key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Link href="/get-involved" className={buttonClass("primary", "lg", "mt-6 w-full")}>
+              {t("getInvolved")}
+            </Link>
+            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+              <LanguageSwitcher />
+              <AccountLink authEnabled={authEnabled} />
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

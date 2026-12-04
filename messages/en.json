@@ -1,0 +1,915 @@
+{
+  "meta": {
+    "siteName": "UNPAF Sri Lanka",
+    "title": "Peace Ambassador Foundation — Sri Lanka",
+    "description": "UNPAF Sri Lanka: nurturing youth leaders and promoting peace and humanitarian service. One Voice, One Dream, One Network.",
+    "pages": {
+      "about": "About Us",
+      "ambassadors": "Ambassadors",
+      "youth": "Youth Ambassadors",
+      "events": "Events & Campaigns",
+      "gallery": "Gallery",
+      "join": "Join Us",
+      "partners": "Become a Partner",
+      "contact": "Contact Us",
+      "search": "Search",
+      "signIn": "Sign in",
+      "signUp": "Create account",
+      "forgotPassword": "Forgot password",
+      "resetPassword": "Reset password",
+      "account": "My account",
+      "admin": "Admin",
+      "programmes": "Programmes",
+      "news": "News & Events",
+      "getInvolved": "Get involved"
+    },
+    "descriptions": {
+      "about": "Who we are: the U.N. Peace Ambassador Foundation in Sri Lanka.",
+      "ambassadors": "The UNPAF Board of Directors, Sri Lanka and international Peace Ambassadors.",
+      "youth": "The UNPAF Youth Leadership Program and youth events.",
+      "events": "Upcoming and recent UNPAF events in Sri Lanka and worldwide.",
+      "gallery": "Photo albums from UNPAF events, including the launch in Colombo, Sri Lanka.",
+      "join": "Apply to become a UNPAF Sri Lanka member.",
+      "partners": "Register your organization as a UNPAF Sri Lanka partner.",
+      "contact": "Contact UNPAF Sri Lanka.",
+      "programmes": "The UNPAF Youth Leadership Program and learning programmes.",
+      "news": "News, stories and events from UNPAF in Sri Lanka and around the world.",
+      "getInvolved": "Become a member, register your organization as a partner, or volunteer with UNPAF Sri Lanka."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "ambassadors": "Ambassadors",
+    "programmes": "Programmes",
+    "news": "News & Events",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "getInvolved": "Get involved"
+  },
+  "header": {
+    "country": "Sri Lanka",
+    "homeLink": "UNPAF Sri Lanka home",
+    "menu": "Menu",
+    "language": "Language",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search...",
+    "logIn": "Log In",
+    "account": "My account",
+    "orgName": "UNPAF Sri Lanka",
+    "orgFull": "U.N. Peace Ambassador Foundation",
+    "closeMenu": "Close menu",
+    "getInvolved": "Get involved"
+  },
+  "footer": {
+    "motto": "One Voice, One Dream, One Network.",
+    "ngo": "UNPAF is an independent NGO supporting the UN Sustainable Development Goals",
+    "rights": "© {year} UNPAF Sri Lanka. All rights reserved.",
+    "about": "UNPAF Sri Lanka nurtures youth leaders and promotes peace, human dignity and community service.",
+    "organization": "Organization",
+    "involve": "Get involved",
+    "contact": "Contact",
+    "follow": "Follow us"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "imageSoon": "Image to be supplied",
+    "photoSoon": "Photo to be supplied",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "loading": "Loading…",
+    "emblemAlt": "UNPAF emblem",
+    "openMap": "Open map in OpenStreetMap",
+    "linkPending": "{network} (link to be confirmed)",
+    "breadcrumbHome": "Home",
+    "photos": "{count, plural, one {# photo} other {# photos}}",
+    "learnMore": "Learn more about us"
+  },
+  "home": {
+    "srTitle": "Peace Ambassador Foundation — Sri Lanka",
+    "becoming": "Becoming a Peace Ambassador",
+    "action": "UNPAF in Action",
+    "statement": "As Peace Ambassadors, we are committed to nurturing global youth leaders and promoting worldwide peace and humanitarian efforts.",
+    "mission": "Our Mission is to establish an international platform that fosters collaboration, understanding, and collective efforts, aiming to achieve sustainable peace. We firmly believe that through the cooperation of individuals and communities around the world, we can attain enduring peace and act as a catalyst for positive change.",
+    "organization": "The U.N Peace Ambassador Foundation is a globally recognized non-profit organization dedicated to advancing global peace, unity, and humanitarian endeavours. Our motto is <b>\"One Voice, One Dream, One Network.\"</b> We are driven to achieve peace and positive transformation.",
+    "network": "By establishing a robust network, we bring together individuals from diverse countries and cultures to collectively promote global peace and humanitarian efforts. We believe that everyone can be a force for peace, and every community can be an agent of positive change. Through our efforts, we aim to create a solid platform on a global scale, where people can learn, collaborate, share knowledge and resources, and collectively contribute to sustainable peace.",
+    "sriLanka": "In Sri Lanka, UNPAF works with youth, communities and partners across all nine provinces to promote peace education, reconciliation and service.",
+    "invite": "We cordially invite you to join us as a member of the Peace Ambassador Foundation. Whether you are a young leader, a humanitarian, or someone who cares deeply about global peace, your involvement and support will amplify our mission and have a positive impact on the world. Let's work together to strive for a more peaceful and united world.",
+    "heroEyebrow": "U.N. Peace Ambassador Foundation · Sri Lanka",
+    "heroTitle": "One Voice. One Dream. One Network.",
+    "heroLead": "We nurture youth leaders and promote peace, human dignity and community service across all nine provinces of Sri Lanka.",
+    "heroPrimary": "Get involved",
+    "heroSecondary": "Meet our ambassadors",
+    "heroImageAlt": "UNPAF Peace Ambassadors together at a gathering",
+    "statsLabel": "UNPAF in numbers",
+    "stats": {
+      "ambassadors": "Peace Ambassadors",
+      "countries": "Countries represented",
+      "provinces": "Provinces served",
+      "launched": "Launched in Colombo"
+    },
+    "whatEyebrow": "What we do",
+    "whatTitle": "Building peace, one community at a time",
+    "pillars": {
+      "education": {
+        "title": "Peace education",
+        "body": "Learning on peace, human rights awareness and responsible leadership for schools and communities."
+      },
+      "youth": {
+        "title": "Youth leadership",
+        "body": "Our Youth Leadership Program sponsors young people who lead, serve and build bridges between communities."
+      },
+      "service": {
+        "title": "Community service",
+        "body": "Humanitarian and community projects with local partners in every province."
+      }
+    },
+    "ambassadorsEyebrow": "Our ambassadors",
+    "ambassadorsTitle": "Voices for peace",
+    "ambassadorsLead": "Leaders from Sri Lanka and around the world who give their time to promote peace and humanitarian service.",
+    "ambassadorsCta": "Meet all ambassadors",
+    "newsEyebrow": "News & events",
+    "newsTitle": "Latest from UNPAF",
+    "newsCta": "All news & events",
+    "missionEyebrow": "Our mission",
+    "missionTitle": "A global platform for lasting peace",
+    "videoTitle": "Becoming a Peace Ambassador",
+    "galleryEyebrow": "Gallery",
+    "galleryTitle": "Moments from our work",
+    "galleryCta": "Browse the gallery"
+  },
+  "about": {
+    "title": "About Us",
+    "headline": "Connecting People. Developing Leaders. Building Peace.",
+    "p1": "UNPAF is an independent nongovernmental organization committed to peace education, human rights awareness and community service.",
+    "p2": "We believe that lasting peace begins with informed individuals, respectful relationships and opportunities to contribute. Our purpose is to educate, empower and connect people who want to make a positive difference in their communities.",
+    "p3": "We welcome people from diverse cultures, backgrounds and beliefs who share a commitment to human dignity, compassion and responsible leadership.",
+    "motto": "One Voice. One Dream. One Network.",
+    "orgTitle": "About the organization",
+    "facts": [
+      "Headquarters in Vancouver, Canada",
+      "Thousands of learning assets",
+      "In-house digital design studio",
+      "In-house learning design team",
+      "In-house enterprise solution management",
+      "Global content delivery team"
+    ],
+    "learning": "Learning is essential to life",
+    "learningText": "At UNPAF, we hold a fundamental belief that learning is not just a phase, but an integral part of life's journey. Our courses are designed to facilitate continuous learning, enabling individuals to adapt, evolve, and thrive in an ever-changing world. Whether you're a student, a professional, or an aspiring leader, our learning opportunities empower you to stay curious, expand your horizons, and achieve your goals.",
+    "diverse": "We believe in diverse thinking",
+    "diverseText": "Diverse thinking is at the heart of innovation and progress. We celebrate the unique perspectives, backgrounds, and experiences that everyone brings to the table. Our courses and resources encourage diverse thinking, fostering an inclusive environment where ideas are exchanged, challenges are tackled from various angles, and creativity flourishes. Embracing diverse thinking is the key to finding innovative solutions to complex problems and creating a harmonious global community.",
+    "sdgTitle": "Supporting the United Nations Sustainable Development Goals",
+    "sdgs": [
+      "No Poverty",
+      "Zero Hunger",
+      "Good Health and Well-being",
+      "Quality Education",
+      "Gender Equality",
+      "Clean Water and Sanitation",
+      "Affordable and Clean Energy",
+      "Decent Work and Economic Growth",
+      "Industry, Innovation and Infrastructure",
+      "Reduced Inequalities",
+      "Sustainable Cities and Communities",
+      "Responsible Consumption and Production",
+      "Climate Action",
+      "Life Below Water",
+      "Life on Land",
+      "Peace, Justice and Strong Institutions",
+      "Partnerships for the Goals"
+    ],
+    "eyebrow": "About us",
+    "leadershipEyebrow": "Leadership",
+    "leadershipTitle": "Board of Directors",
+    "leadershipCta": "See all ambassadors",
+    "sdgEyebrow": "Global goals",
+    "sdgLead": "Our work contributes to the 17 United Nations Sustainable Development Goals."
+  },
+  "ambassadors": {
+    "title": "Ambassadors",
+    "board": "The Board of Directors",
+    "sriLanka": "Sri Lanka Ambassadors",
+    "sriLankaLead": "Peace Ambassadors serving communities across Sri Lanka.",
+    "sriLankaEmpty": "Profiles will be published once verified by UNPAF Sri Lanka.",
+    "international": "International Ambassadors",
+    "bioPending": "A biography will be published once supplied and approved by the ambassador.",
+    "back": "Back to Ambassadors",
+    "roles": {
+      "peaceAmbassador": "Peace Ambassador",
+      "unAmbassador": "Peace Ambassador to the United Nations",
+      "au6rgGovernor": "African Union 6RG Governor of Western Canada"
+    },
+    "countries": {
+      "canada": "Canada",
+      "hongKong": "Hong Kong",
+      "philippines": "Philippines",
+      "jamaica": "Jamaica",
+      "usa": "United States",
+      "india": "India",
+      "sriLanka": "Sri Lanka",
+      "southAfrica": "South Africa",
+      "thailand": "Thailand",
+      "tanzania": "Tanzania",
+      "pakistan": "Pakistan",
+      "saudiArabia": "Saudi Arabia",
+      "malaysia": "Malaysia",
+      "singapore": "Singapore",
+      "switzerland": "Switzerland",
+      "sweden": "Sweden",
+      "china": "China"
+    },
+    "eyebrow": "Our people",
+    "filtersLabel": "Filter ambassadors",
+    "filters": {
+      "all": "All",
+      "board": "Board of Directors",
+      "sriLanka": "Sri Lanka",
+      "international": "International"
+    },
+    "tiers": {
+      "board": "Board of Directors",
+      "sriLanka": "Sri Lanka",
+      "international": "International Peace Ambassador"
+    },
+    "search": "Search by name",
+    "allCountries": "All countries",
+    "country": "Country",
+    "count": "{count, plural, one {# ambassador} other {# ambassadors}}",
+    "empty": "No ambassadors match your search.",
+    "clear": "Clear filters",
+    "viewProfile": "View profile",
+    "role": "Role",
+    "group": "Group",
+    "whatIsTitle": "What is a Peace Ambassador?",
+    "whatIsBody": "UNPAF brings together dedicated leaders and Peace Ambassadors from around the world to promote peace, human rights awareness, responsible leadership and community development through education, collaboration and humanitarian service."
+  },
+  "youth": {
+    "eventTitle": "UNPAF Youth Leadership Event",
+    "intro": "Eligible youth who meet the criteria below will have the opportunity to receive a sponsorship from the U.N. Peace Ambassador Foundation (UNPAF).",
+    "criteriaTitle": "UNPAF Youth Leadership Program Criteria:",
+    "seeking": "We are seeking exceptional youth who:",
+    "criteria": {
+      "leadership": {
+        "title": "Demonstrate a History of Leadership:",
+        "body": "Have actively led or participated in leadership roles within their school or community, showing initiative and responsibility."
+      },
+      "peacebuilding": {
+        "title": "Exhibit a Passion for Peacebuilding:",
+        "body": "Have a deep interest in promoting peace, whether through social justice initiatives, community service, or advocacy for conflict resolution."
+      },
+      "growth": {
+        "title": "Commit to Personal Growth:",
+        "body": "Are eager to develop and enhance their leadership skills, with a willingness to learn, adapt, and grow."
+      },
+      "service": {
+        "title": "Engage in Community Service:",
+        "body": "Have a track record of involvement in community service projects, demonstrating a commitment to making a positive impact in their local or global communities."
+      },
+      "academic": {
+        "title": "Show Academic Dedication:",
+        "body": "Maintain a strong academic record, reflecting discipline, dedication, and the ability to balance multiple responsibilities."
+      },
+      "vision": {
+        "title": "Possess a Vision for the Future:",
+        "body": "Have a clear vision or goals for how they wish to apply their leadership skills in the future, especially in the context of promoting peace and unity."
+      },
+      "culture": {
+        "title": "Demonstrate Cultural Awareness:",
+        "body": "Show an understanding and appreciation of diverse cultures, and a desire to bridge gaps and build connections among different communities."
+      }
+    },
+    "sponsor": "This sponsorship will support their participation in our Youth Leadership Program, providing them with the tools, resources, and mentorship needed to become effective leaders and ambassadors of peace. The program includes workshops, seminars, and hands-on experiences that will empower them to make a meaningful impact in their communities and beyond.",
+    "learnTitle": "What will they learn?",
+    "learnIntro": "About UNPAF through various speeches",
+    "learnItems": [
+      "Education about what it means to become a UN Peace Ambassador and how to become one",
+      "A.I. Technology and Tools",
+      "Choosing peace and why it is important",
+      "The importance of having youth in peace advocacy",
+      "Public speaking",
+      "Advocacy through Social media"
+    ],
+    "getTitle": "What will they get?",
+    "getItems": [
+      "Awards based on life contributions",
+      "Entertainment from cultural artists",
+      "A booklet with details to refer back to"
+    ],
+    "bringTitle": "What to bring",
+    "bringItems": [
+      "Something to take notes"
+    ],
+    "speakersTitle": "Speakers",
+    "speakerItems": [
+      "Dr Anba, Joy, Zahed, Grace, Robbie, and Nikko",
+      "Special guest speaker: Eric"
+    ],
+    "disclaimer": "<b>*Disclaimer*</b> There will be no public speaking from attendees at this preliminary event. Here they will network with parents or on their own. By attending this event, these young leaders will be part of a global network of like-minded individuals, all committed to fostering a more peaceful and just world."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "intro": "Photo albums from UNPAF events in Sri Lanka and around the world.",
+    "open": "Open photo: {alt}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "noImage": "Photo to be supplied",
+    "photoAlt": "{album}, photo {number}",
+    "counter": "{current} of {total}",
+    "albums": {
+      "colombo-launch": "Launch of UNPAF in Colombo, Sri Lanka",
+      "vancouver-symposium": "Symposium of UNPAF at Vancouver, Canada",
+      "africa-renaissance": "Africa Renaissance Week",
+      "vancouver-leaders": "Vancouver Leaders Meeting",
+      "arts-music-festival": "UNPAF Multicultural Arts & Music Festival"
+    },
+    "eyebrow": "Gallery",
+    "viewAlbum": "View album",
+    "back": "Back to Gallery",
+    "relatedStory": "Read the story"
+  },
+  "join": {
+    "heading": "Join Us!",
+    "goal": "OUR GOAL: Together, as U.N Peace Ambassador Foundation sow the seeds of understanding, and nurture a legacy of peace for generations to come.",
+    "p1": "We invite you to join our vibrant, multicultural community of global Diplomats at the Peace Ambassador Foundation.",
+    "p2": "Here, we stand as <b>One Voice</b>, sharing <b>One Dream</b> and building <b>One Network.</b> Our mission is clear: to foster Peace and eradicate Poverty. We can create a world where unity and compassion lead the way. Join us in this noble endeavour!",
+    "partnerCta": "Be a partner organization",
+    "eligibility": "Eligibility to become a member:",
+    "eligibilityText": "Must be a Servant Leadership quality to bring Peace and eliminate poverty",
+    "age": "Age Category / Approved Sri Lankan Government Identification",
+    "ageItems": [
+      "Youth (15-25) — Peace Leader",
+      "Adult (26+) — Peace Advocate / Ambassador"
+    ],
+    "documents": "Documents for verification:",
+    "documentItems": [
+      "National Identity Card (NIC)",
+      "Passport",
+      "Driving Licence",
+      "Birth Certificate",
+      "School Identification Card",
+      "Postal Identity Card"
+    ]
+  },
+  "partners": {
+    "heading": "Partner with Us!",
+    "goal": "OUR GOAL: Together, as U.N Peace Ambassador Foundation sow the seeds of understanding, and nurture a legacy of peace for generations to come.",
+    "intro": "Do you run a registered organization, or are you associated with one, and want to make your organization a partner in the Global Peace chain? If yes, apply here and be our partner.",
+    "eligibility": "Eligibility to become a partner:",
+    "eligibilityItems": [
+      "Organisation should be officially registered.",
+      "It should be substantially committed towards Peace development and Sustainment.",
+      "Deliberate to promote the Peace Mission of U.N.PAF"
+    ],
+    "expect": "What we expect from You:",
+    "expectItems": [
+      "You must be highly equipped to host the delegates of Peace Ambassador Foundation in your country.",
+      "To arrange a Global Peace Summit in your country must be in your high capacity.",
+      "You must be capable enough to organize the peace activities within your communities.",
+      "You must be able to conduct a press conference upon the visit of a Peace Ambassador delegate."
+    ]
+  },
+  "contact": {
+    "title": "Contact Us",
+    "address": "Address",
+    "contact": "Contact",
+    "social": "Social",
+    "sriLankaOffice": "UN Peace Ambassador Foundation — Sri Lanka",
+    "pendingAddress": "[Sri Lanka office address — to be confirmed]",
+    "pendingPhone": "[+94 — to be confirmed]",
+    "pendingEmail": "[Email — to be confirmed]",
+    "headquarters": "International Headquarters",
+    "lead": "Get in touch with UNPAF Sri Lanka. We usually reply within a few working days.",
+    "formTitle": "Send us a message"
+  },
+  "forms": {
+    "select": "Select…",
+    "sending": "Sending…",
+    "success": "Thank you! We'll be in touch with you shortly.",
+    "privacy": "Personal information is never displayed publicly and is used only to process this application.",
+    "consent": "I have read the disclaimer and accept the policies of the U.N Peace Ambassador Foundation. I recognize that by signing this application I am representing not only myself but ALL people and therefore must reflect good character and standards. \"ONE VOICE, ONE DREAM, ONE NETWORK.\"",
+    "disclaimer": {
+      "open": "Read this Indemnity disclaimer",
+      "title": "Indemnity disclaimer",
+      "body": "[The official indemnity disclaimer text will be published here once supplied by UNPAF Sri Lanka. Please do not submit until you have read it.]",
+      "close": "Close"
+    },
+    "upload": {
+      "choose": "Upload file",
+      "uploading": "Uploading…",
+      "uploaded": "Uploaded: {name}",
+      "remove": "Remove",
+      "signIn": "Sign in to upload documents online.",
+      "unavailable": "Online uploads are not enabled yet. Documents are verified in person.",
+      "failed": "The upload failed. Please try again.",
+      "tooLarge": "The file is larger than {size} MB.",
+      "badType": "Please choose a JPG, PNG, WEBP or PDF file."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid Sri Lankan number, e.g. +94 77 123 4567.",
+      "url": "Enter a URL starting with http:// or https://.",
+      "date": "Enter a valid date.",
+      "pastDate": "The date cannot be in the future.",
+      "option": "Choose a valid option.",
+      "options": "Choose valid options.",
+      "max": "Maximum {max} characters.",
+      "nic": "Enter a valid NIC (e.g. 199012345678 or 901234567V) or passport number.",
+      "provinceMismatch": "The selected district is not in this province.",
+      "consent": "Please accept the disclaimer to continue.",
+      "upload": "This upload could not be verified. Please upload the file again."
+    },
+    "api": {
+      "invalid": "Please correct the highlighted fields.",
+      "storage_unconfigured": "Submissions are not available yet because the database is not configured. Nothing was saved.",
+      "rate_limited": "Too many submissions. Please try again later.",
+      "forbidden": "This request was blocked.",
+      "bad_request": "Invalid request.",
+      "save_failed": "We could not save your submission. Please try again later.",
+      "network": "Network error. Please try again."
+    },
+    "options": {
+      "organization": {
+        "business": "Business Organization",
+        "faith": "Faith-based Organization",
+        "civil": "Civil Society Organization",
+        "professional": "Professional Association",
+        "none": "None"
+      },
+      "education": {
+        "primary": "Primary",
+        "ol": "G.C.E. O/L",
+        "al": "G.C.E. A/L",
+        "diploma": "Diploma / Vocational",
+        "bachelor": "Bachelor's Degree",
+        "master": "Master's Degree",
+        "doctorate": "Doctorate"
+      },
+      "expertise": {
+        "management": "Management & Administration",
+        "it": "Information Technology",
+        "artistic": "Artistic Skills",
+        "communication": "Communication Skills",
+        "sales": "Sales Abilities",
+        "writing": "Writing Skills",
+        "leadership": "Leadership Skills",
+        "other": "Other"
+      },
+      "involvement": {
+        "volunteer": "Volunteer at an event",
+        "donate": "Support the movement with a voluntary donation",
+        "member": "Become a member",
+        "organization": "Business/ Organization/ Association",
+        "sponsorship": "Sponsorships"
+      },
+      "maritalStatus": {
+        "single": "Single",
+        "married": "Married",
+        "commonLaw": "Common Law"
+      },
+      "yesNo": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "province": {
+        "central": "Central",
+        "eastern": "Eastern",
+        "north-central": "North Central",
+        "northern": "Northern",
+        "north-western": "North Western",
+        "sabaragamuwa": "Sabaragamuwa",
+        "southern": "Southern",
+        "uva": "Uva",
+        "western": "Western"
+      },
+      "district": {
+        "ampara": "Ampara",
+        "anuradhapura": "Anuradhapura",
+        "badulla": "Badulla",
+        "batticaloa": "Batticaloa",
+        "colombo": "Colombo",
+        "galle": "Galle",
+        "gampaha": "Gampaha",
+        "hambantota": "Hambantota",
+        "jaffna": "Jaffna",
+        "kalutara": "Kalutara",
+        "kandy": "Kandy",
+        "kegalle": "Kegalle",
+        "kilinochchi": "Kilinochchi",
+        "kurunegala": "Kurunegala",
+        "mannar": "Mannar",
+        "matale": "Matale",
+        "matara": "Matara",
+        "monaragala": "Monaragala",
+        "mullaitivu": "Mullaitivu",
+        "nuwara-eliya": "Nuwara Eliya",
+        "polonnaruwa": "Polonnaruwa",
+        "puttalam": "Puttalam",
+        "ratnapura": "Ratnapura",
+        "trincomalee": "Trincomalee",
+        "vavuniya": "Vavuniya"
+      }
+    },
+    "join": {
+      "title": "UNPAF Application Form",
+      "submit": "Join Us",
+      "headings": {
+        "personal": "Personal Information",
+        "family": "Family Information",
+        "emergency": "Emergency Contact",
+        "identity": "Identity Verification",
+        "social": "Social Profiles"
+      },
+      "fields": {
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "phone": "Phone Number",
+        "dob": "Date of Birth",
+        "countryOfBirth": "Country of Birth",
+        "organization": "Organization Associated with:",
+        "address": "Address",
+        "district": "District",
+        "province": "Province",
+        "education": "Highest Level of Education",
+        "expertise": "Areas of Expertise:",
+        "involvement": "How would you like to get involved with UNPAF",
+        "fatherName": "Father's Name",
+        "motherName": "Mother's Name",
+        "fatherDob": "Father's Date of Birth",
+        "motherDob": "Mother's Date of Birth",
+        "fatherPob": "Father's Place of Birth",
+        "motherPob": "Mother's Place of Birth",
+        "maritalStatus": "Marital Status:",
+        "homeNumber": "Home Number",
+        "emergencyName": "Emergency Contact Name",
+        "emergencyNumber": "Emergency Contact Number",
+        "relation": "Relation",
+        "photoUpload": "Upload Your Passport size photo",
+        "idUpload": "Upload Your National ID (NIC)",
+        "nic": "NIC / Passport Number",
+        "biography": "Write down your Biography & Inspire us with Social Achievements",
+        "value": "What value you will add to UNPAF, if selected as Ambassador",
+        "facebook": "Facebook",
+        "twitter": "Twitter/X",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "signature": "Signature (type your full name)",
+        "date": "Date"
+      },
+      "placeholders": {
+        "phone": "+94 7X XXX XXXX",
+        "countryOfBirth": "Country of Birth",
+        "address": "Address",
+        "district": "Choose your district",
+        "province": "Choose your province",
+        "education": "Choose your highest level",
+        "fatherPob": "Place of Birth",
+        "motherPob": "Place of Birth",
+        "homeNumber": "Phone",
+        "emergencyNumber": "Phone",
+        "nic": "NIC / Passport Number",
+        "biography": "Biography & Achievements",
+        "value": "Your answer here",
+        "facebook": "Facebook",
+        "twitter": "Twitter/X",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram"
+      }
+    },
+    "partners": {
+      "title": "UNPAF Partner Registration",
+      "submit": "Become a Partner",
+      "headings": {
+        "social": "Social Profiles"
+      },
+      "fields": {
+        "organization": "Name of Partner Organization",
+        "chief": "Name Of Chief Of Organization",
+        "designation": "Designation / Status of Chief in your organization",
+        "chiefPhone": "Contact Number of Chief",
+        "registered": "Is your organization registered?",
+        "registrationNumber": "Registration Number",
+        "email": "E-mail Address of Organization",
+        "address": "Address of Organization",
+        "district": "District",
+        "province": "Province",
+        "logoUpload": "Upload Logo of Organization",
+        "projects": "Can you tell us about the projects/Activities or Experiences of your Organization",
+        "website": "Website of Organization",
+        "facebook": "Facebook",
+        "twitter": "Twitter/X",
+        "instagram": "Instagram",
+        "date": "Date"
+      },
+      "placeholders": {
+        "designation": "Designation",
+        "chiefPhone": "Phone",
+        "registrationNumber": "Registration Number",
+        "email": "Email",
+        "address": "Address",
+        "district": "Choose your district",
+        "province": "Choose your province",
+        "projects": "Projects & Activities",
+        "website": "https://",
+        "facebook": "Facebook",
+        "twitter": "Twitter/X",
+        "instagram": "Instagram"
+      }
+    },
+    "contact": {
+      "title": "Send us a message",
+      "submit": "Submit",
+      "headings": {},
+      "fields": {
+        "fullName": "Full Name",
+        "email": "Email",
+        "subject": "Subject",
+        "message": "Message"
+      },
+      "placeholders": {}
+    }
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search",
+    "submit": "Search",
+    "results": "{count, plural, =0 {No results} one {# result} other {# results}} for “{query}”",
+    "page": "Page",
+    "kinds": {
+      "page": "Page",
+      "ambassador": "Ambassador",
+      "story": "Story",
+      "album": "Album"
+    }
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signUpTitle": "Create an account",
+    "signInIntro": "Sign in to track your applications and upload documents.",
+    "signUpIntro": "Create an account to apply, track your applications and upload documents.",
+    "google": "Continue with Google",
+    "or": "or",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least {min} characters.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "working": "Please wait…",
+    "haveAccount": "Already have an account? <link>Sign in</link>",
+    "noAccount": "New here? <link>Create an account</link>",
+    "forgot": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Enter your email and we'll send you a link to choose a new password.",
+    "sendReset": "Send reset link",
+    "resetSent": "If an account exists for that email, a reset link is on its way.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "resetDone": "Your password was changed. You can sign in now.",
+    "resetInvalid": "This reset link is invalid or has expired.",
+    "checkEmail": "We sent a verification link to {email}. Open it to activate your account.",
+    "verified": "Your email is verified. You can sign in now.",
+    "notConfigured": "Sign-in is not available yet because the database or authentication secret is not configured.",
+    "emailDisabled": "Email and password sign-in is not available yet. Please continue with Google.",
+    "googleDisabled": "Google sign-in is not configured yet.",
+    "nothingEnabled": "No sign-in method is configured yet.",
+    "signOut": "Sign out",
+    "errors": {
+      "invalid": "Incorrect email or password.",
+      "exists": "An account with this email already exists. Try signing in.",
+      "weak": "The password is too short.",
+      "unverified": "Please verify your email first. We sent you a new link.",
+      "rate": "Too many attempts. Please wait a moment and try again.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "signedInAs": "Signed in as {email}",
+    "role": "Role: {role}",
+    "admin": "Open admin dashboard",
+    "applications": "My applications",
+    "none": "You have not submitted any applications yet.",
+    "submittedOn": "Submitted {date}"
+  },
+  "roles": {
+    "member": "Member",
+    "viewer": "Viewer",
+    "editor": "Editor",
+    "admin": "Administrator"
+  },
+  "admin": {
+    "title": "Admin dashboard",
+    "signedInAs": "Signed in as {name} ({role})",
+    "dbMissing": "The database is not configured (DATABASE_URL). Nothing can be listed or saved yet.",
+    "forbidden": "Your account does not have access to this area.",
+    "overview": "Overview",
+    "submissions": "Submissions",
+    "users": "Users",
+    "back": "Back",
+    "formNames": {
+      "join": "Membership applications",
+      "partners": "Partnership applications",
+      "contact": "Contact inquiries"
+    },
+    "count": "{count, plural, =0 {None yet} one {# submission} other {# submissions}}",
+    "newCount": "{count} new",
+    "viewAll": "View all",
+    "columns": {
+      "received": "Received",
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "language": "Language",
+      "role": "Role",
+      "joined": "Joined"
+    },
+    "empty": "No submissions yet.",
+    "status": {
+      "new": "New",
+      "reviewed": "Reviewed",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "changeStatus": "Change status",
+    "save": "Save",
+    "saved": "Saved.",
+    "delete": "Delete",
+    "confirmDelete": "Delete this submission permanently?",
+    "deleted": "Submission deleted.",
+    "detailTitle": "Submission details",
+    "attachment": "View file",
+    "attachmentMissing": "File storage is not configured.",
+    "pagination": "Page {page} of {pages}",
+    "older": "Older",
+    "newer": "Newer",
+    "changeRole": "Change role",
+    "ownRole": "You cannot change your own role.",
+    "roleSaved": "Role updated.",
+    "sections": {
+      "content": "Website content (ambassadors, events, gallery)",
+      "contentNote": "Content is managed in the code repository (src/data and messages/). A content editor can be added on the same database."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page"
+  },
+  "involve": {
+    "eyebrow": "Get involved",
+    "title": "Be part of the network",
+    "lead": "Join as a member, bring your organization on board as a partner, or volunteer at our next event.",
+    "pageTitle": "Get involved",
+    "pageLead": "There are three ways to work with UNPAF Sri Lanka. Choose the one that fits you.",
+    "member": {
+      "title": "Become a member",
+      "body": "Youth (15–25) join as Peace Leaders and adults (26+) as Peace Advocates. Apply online in a few minutes.",
+      "cta": "Apply to join"
+    },
+    "partner": {
+      "title": "Partner with us",
+      "body": "Registered organizations can host delegates, co-organize peace activities and join the global peace network.",
+      "cta": "Register your organization"
+    },
+    "volunteer": {
+      "title": "Volunteer",
+      "body": "Help at events, support our programmes or share your skills with communities across Sri Lanka.",
+      "cta": "Volunteer with us"
+    }
+  },
+  "programmes": {
+    "eyebrow": "Programmes",
+    "title": "Programmes",
+    "lead": "Leadership, learning and service programmes that prepare people to be agents of positive change.",
+    "youthEyebrow": "Youth Leadership Program",
+    "youthTitle": "Sponsorship for young leaders",
+    "youthCta": "Apply to join",
+    "latestEvent": "Latest youth event",
+    "learningEyebrow": "Learning",
+    "learningTitle": "Our core topics",
+    "learningLead": "Courses that build the skills peace leaders need.",
+    "core": {
+      "leadership": {
+        "title": "Management & Leadership",
+        "body": "In the ever-evolving business landscape, exceptional management and leadership skills are crucial. Our Management & Leadership courses help you develop a strong leadership style and effective management techniques, covering foundational knowledge, strategic planning and team management."
+      },
+      "projects": {
+        "title": "Project Management",
+        "body": "Efficient project management is key to achieving success. Our Project Management courses provide the skills and tools to plan, resource and deliver projects, from risk management to team collaboration."
+      },
+      "business": {
+        "title": "Essential business skills",
+        "body": "Our Essential Business Skills courses cover marketing, communication, financial management, sales and more, so you can stand out in a competitive business environment."
+      },
+      "wellbeing": {
+        "title": "Wellbeing & Life skills",
+        "body": "Our Well-being & Life Skills courses help you enhance your mental and emotional health and cultivate a positive outlook, from stress management to emotional intelligence."
+      }
+    }
+  },
+  "news": {
+    "eyebrow": "News & events",
+    "title": "News & Events",
+    "lead": "Stories, events and announcements from UNPAF in Sri Lanka and around the world.",
+    "filtersLabel": "Filter stories",
+    "filters": {
+      "all": "All",
+      "news": "News",
+      "event": "Events"
+    },
+    "types": {
+      "news": "News",
+      "event": "Event"
+    },
+    "readMore": "Read more",
+    "featured": "Featured",
+    "upcoming": "Upcoming events",
+    "noUpcoming": "No upcoming events are scheduled right now. Follow our news for announcements.",
+    "back": "Back to News & Events",
+    "share": "Share this story",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "when": "Date",
+    "where": "Location",
+    "viewPhotos": "View the photo album",
+    "programmeDetails": "Programme details",
+    "posterAlt": "{title} poster",
+    "related": "More stories",
+    "empty": "No stories yet.",
+    "items": {
+      "youth-leadership-event-2024": {
+        "title": "UNPAF Youth Leadership Event",
+        "excerpt": "A one-day programme in Richmond, Canada, offering sponsorship to eligible young leaders committed to peace.",
+        "location": "4000 No. 3 Rd, Richmond, BC V6X 0J8, Canada",
+        "body": [
+          "Eligible youth who meet the program criteria had the opportunity to receive a sponsorship from the U.N. Peace Ambassador Foundation (UNPAF).",
+          "The sponsorship supports participation in the Youth Leadership Program, providing the tools, resources and mentorship needed to become effective leaders and ambassadors of peace, through workshops, seminars and hands-on experiences."
+        ]
+      },
+      "diplomatic-summit-2024": {
+        "title": "Diplomatic Summit 2024",
+        "excerpt": "A landmark summit in Colombo exploring innovative approaches to diplomacy and stronger international partnerships.",
+        "location": "Bandaranaike Memorial International Conference Hall, Marino Beach, Colombo",
+        "body": [
+          "The Diplomatic Summit 2024 explored innovative approaches to diplomacy, strengthening international partnerships and working towards a collective future of harmony and prosperity.",
+          "The summit took place from 5 to 7 October 2024 at the Bandaranaike Memorial International Conference Hall in Colombo."
+        ]
+      },
+      "arts-culture-symposium-2024": {
+        "title": "Diplomatic Arts & Culture Symposium",
+        "excerpt": "A five-day celebration of arts, culture and heritage alongside the Diplomatic Summit in Colombo.",
+        "location": "Bandaranaike Memorial International Conference Hall, Colombo, Sri Lanka",
+        "body": [
+          "The Diplomatic Arts & Culture Symposium celebrated arts, culture and heritage from 5 to 9 October 2024, alongside the Diplomatic Summit.",
+          "It was held at the Bandaranaike Memorial International Conference Hall in Colombo, Sri Lanka."
+        ]
+      },
+      "international-peace-congress-2024": {
+        "title": "International Peace Congress 2024",
+        "excerpt": "Special speakers on Understanding the United Nations, International Negotiations, and Protocol & Diplomacy.",
+        "location": "Vancouver, Canada",
+        "body": [
+          "Topics included Understanding the United Nations, International Negotiations, Protocol & Diplomacy, and the presentation of the Peace Ambassador Shield & ID.",
+          "Speakers included His Excellency Dr. Anba Kunjayah, Robbie G., Ms. Joy Case and Nikko Harris."
+        ]
+      },
+      "arts-music-festival-2024": {
+        "title": "UNPAF Multicultural Arts & Music Festival",
+        "excerpt": "Peace Ambassadors joined artists and families at the UNPAF Multicultural Arts & Music Festival.",
+        "body": [
+          "UNPAF Peace Ambassadors joined artists and families at the UNPAF Multicultural Arts & Music Festival on 3 August 2024.",
+          "See the photo album for highlights."
+        ]
+      },
+      "vancouver-leaders-2024": {
+        "title": "Vancouver Leaders Meeting",
+        "excerpt": "UNPAF Peace Ambassadors and leaders met in Vancouver.",
+        "body": [
+          "UNPAF Peace Ambassadors and leaders met in Vancouver on 13 June 2024.",
+          "See the photo album for highlights."
+        ]
+      },
+      "africa-renaissance-2024": {
+        "title": "Africa Renaissance Week",
+        "excerpt": "UNPAF took part in Africa Renaissance Week.",
+        "body": [
+          "UNPAF Peace Ambassadors took part in Africa Renaissance Week on 31 May 2024.",
+          "See the photo album for highlights."
+        ]
+      },
+      "colombo-launch-2023": {
+        "title": "Launch of UNPAF in Colombo, Sri Lanka",
+        "excerpt": "The U.N. Peace Ambassador Foundation was launched in Colombo, Sri Lanka.",
+        "location": "Colombo, Sri Lanka",
+        "body": [
+          "On 3 November 2023, the U.N. Peace Ambassador Foundation was launched in Colombo, Sri Lanka.",
+          "The launch marked the start of UNPAF's work with youth, communities and partners across the country. See the photo album for highlights."
+        ]
+      }
+    }
+  }
+}

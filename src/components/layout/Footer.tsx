@@ -1,25 +1,91 @@
-import Link from "next/link";
-import { site } from "@/data/site";
-import { getT } from "@/i18n/server";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { Emblem } from "@/components/ui/Emblem";
+import { SocialIcons } from "@/components/ui/SocialIcons";
+import { involvePaths, mainNav, site } from "@/data/site";
+import { Link } from "@/i18n/navigation";
 
-/** Centered emblem + wordmark on a paper texture, as on the reference. */
 export async function Footer() {
-  const { t } = await getT();
+  const t = await getTranslations("footer");
+  const tn = await getTranslations("nav");
+  const th = await getTranslations("header");
+  const ti = await getTranslations("involve");
+  const tc = await getTranslations("common");
+  const tct = await getTranslations("contact");
+
+  const heading = "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-un-300";
+  const link = "text-un-100 transition-colors hover:text-white hover:underline";
+
   return (
-    <footer className="bg-paper">
-      <div className="mx-auto flex max-w-site flex-col items-center px-5 pb-8 pt-12">
-        <Link href="/" className="flex items-center gap-4" aria-label={`${site.name} home`}>
-          <Emblem className="h-20 w-20 md:h-[112px] md:w-[112px]" />
-          <span className="text-black">
-            <span className="block text-[30px] font-bold leading-none md:text-[38px]">U.N.</span>
-            <span className="mt-3 block text-[16px] font-semibold md:text-[20px]">Peace Ambassador Foundation — Sri Lanka</span>
-          </span>
-        </Link>
-        <p className="mt-8 text-center text-[11px] font-semibold text-black">{t("footer.ngo")}</p>
-        <p className="mt-2 max-w-2xl text-center text-[11px] text-muted">
-          © {new Date().getFullYear()} {site.name}. {t("footer.rights")}
-        </p>
+    <footer className="bg-un-950 text-un-100">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div>
+          <Link href="/" className="flex items-center gap-3" aria-label={th("homeLink")}>
+            <span className="rounded-full bg-white p-1">
+              <Emblem alt={tc("emblemAlt")} className="size-11" />
+            </span>
+            <span className="leading-tight">
+              <span className="block font-bold text-white">{th("orgName")}</span>
+              <span className="block text-xs text-un-200">{th("orgFull")}</span>
+            </span>
+          </Link>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed">{t("about")}</p>
+          <p className="mt-3 text-sm font-semibold text-white">{t("motto")}</p>
+        </div>
+
+        <nav aria-label={t("organization")}>
+          <h2 className={heading}>{t("organization")}</h2>
+          <ul className="space-y-2.5 text-sm">
+            {mainNav.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className={link}>
+                  {tn(n.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label={t("involve")}>
+          <h2 className={heading}>{t("involve")}</h2>
+          <ul className="space-y-2.5 text-sm">
+            {involvePaths.map((p) => (
+              <li key={p.key}>
+                <Link href={p.href} className={link}>
+                  {ti(`${p.key}.title`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className={heading}>{t("contact")}</h2>
+          <ul className="space-y-3 text-sm">
+            <li className="flex gap-2.5">
+              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
+              <span>{tct("pendingAddress")}</span>
+            </li>
+            <li className="flex gap-2.5">
+              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
+              <span>{tct("pendingPhone")}</span>
+            </li>
+            <li className="flex gap-2.5">
+              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
+              <a href={`mailto:${site.hqContact.email}`} className={link}>
+                {site.hqContact.email}
+              </a>
+            </li>
+          </ul>
+          <h2 className={`${heading} mt-6`}>{t("follow")}</h2>
+          <SocialIcons networks={["facebook", "instagram", "x", "linkedin"]} variant="dark" />
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-2 py-5 text-xs text-un-200 md:flex-row md:items-center md:justify-between">
+          <p>{t("rights", { year: new Date().getFullYear() })}</p>
+          <p>{t("ngo")}</p>
+        </div>
       </div>
     </footer>
   );

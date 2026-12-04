@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
+import { env } from "@/lib/env";
 
 export default function robots(): MetadataRoute.Robots {
+  const privatePaths = ["/admin", "/account", "/sign-in", "/sign-up", "/forgot-password", "/reset-password", "/api"];
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
-    sitemap: `${site.url}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/", disallow: [...privatePaths, ...privatePaths.flatMap((p) => [`/si${p}`, `/ta${p}`])] },
+    sitemap: `${env.siteUrl}/sitemap.xml`,
   };
 }

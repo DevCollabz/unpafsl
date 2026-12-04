@@ -1,83 +1,56 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { Link } from "@/i18n/navigation";
 import type { Ambassador } from "@/types";
-import { FlagBadge } from "./FlagBadge";
 
-function ReadMore({ href, label, name }: { href: string; label: string; name: string }) {
-  return (
-    <Link
-      href={href}
-      aria-label={`${label}: ${name}`}
-      className="inline-flex items-center rounded-[10px] bg-[#e1e2df] px-2 py-[3px] font-[Arial,sans-serif] text-[12px] text-[#444] transition-colors hover:bg-[#cfd0cd]"
-    >
-      {label}
-      <ChevronRight aria-hidden className="size-3.5" strokeWidth={3} />
-    </Link>
-  );
+/** Pre-translated strings for one ambassador (resolved on the server). */
+export interface AmbassadorView {
+  slug: string;
+  name: string;
+  credentials?: string;
+  photo?: string;
+  role: string;
+  country?: string;
+  flag?: string;
+  tiers: Ambassador["tiers"];
+  tierLabel: string;
 }
 
-function Roles({ roles }: { roles: string[] }) {
-  if (roles.length > 1) {
-    return (
-      <ul className="ml-6 list-disc font-serif text-[12.5px] leading-[1.35] text-[#6b6d6b]">
-        {roles.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-    );
-  }
-  return <p className="font-serif text-[12.5px] text-[#6b6d6b]">{roles[0]}</p>;
-}
-
-/** Board of Directors card: square photo, name + post-nominals, flag, italic role, "Read More" pill. */
-export function BoardCard({ a, label }: { a: Ambassador; label: string }) {
+/** Portrait card used in the directory, the home spotlight and the About page. */
+export function AmbassadorCard({ a, priority = false }: { a: AmbassadorView; priority?: boolean }) {
   return (
-    <article className="w-full max-w-[258px]">
-      <div className="relative aspect-[238/233] overflow-hidden">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-lg hover:shadow-slate-200/70">
+      <div className="relative aspect-[4/5] overflow-hidden bg-slate-100">
         {a.photo ? (
-          <Image src={a.photo} alt={a.name} fill sizes="258px" className="object-cover object-top" />
+          <Image
+            src={a.photo}
+            alt=""
+            fill
+            priority={priority}
+            sizes="(min-width:1024px) 270px, (min-width:640px) 33vw, 50vw"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
         ) : (
-          <Placeholder label="Photo to be supplied" className="h-full w-full" />
+          <Placeholder className="h-full w-full" />
+        )}
+        {a.flag && (
+          <span className="absolute bottom-3 right-3 size-8 overflow-hidden rounded-full bg-white shadow ring-2 ring-white">
+            <Image src={a.flag} alt="" fill sizes="32px" className="object-cover" />
+          </span>
         )}
       </div>
-      <div className="relative min-h-[132px] pl-3 pr-1 pt-5">
-        {a.flag && <FlagBadge flag={a.flag} className="absolute right-1 top-4 size-11" />}
-        <h3 className={`${a.flag ? "pr-14" : ""} text-[14px] font-bold leading-tight text-[#444]`}>{a.name}</h3>
-        {a.credentials && <p className={`${a.flag ? "pr-14" : ""} text-[10px] font-bold text-[#555]`}>{a.credentials}</p>}
-        <div className="mt-6">
-          <Roles roles={a.roles} />
-        </div>
-        <div className="mt-3 flex justify-end">
-          <ReadMore href={`/ambassadors/${a.slug}`} label={label} name={a.name} />
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** International Ambassadors card: photo above a light text card, on the grey panel. */
-export function AmbassadorCard({ a, label }: { a: Ambassador; label: string }) {
-  return (
-    <article className="flex flex-col">
-      <div className="relative aspect-[285/235] overflow-hidden">
-        {a.photo ? (
-          <Image src={a.photo} alt={a.name} fill sizes="(min-width:1024px) 305px, 100vw" className="object-cover object-top" />
-        ) : (
-          <Placeholder label="Photo to be supplied" className="h-full w-full" />
-        )}
-      </div>
-      <div className="relative flex min-h-[134px] flex-1 flex-col bg-sand px-3 pb-2.5 pt-4">
-        {a.flag && <FlagBadge flag={a.flag} className="absolute right-3 top-3 size-10" />}
-        <h3 className={`${a.flag ? "pr-12" : ""} text-[13.5px] font-bold text-[#555]`}>{a.name}</h3>
-        {a.credentials && <p className="text-[9.5px] font-bold text-[#555]">{a.credentials}</p>}
-        <div className={a.credentials ? "mt-2" : "mt-4"}>
-          <Roles roles={a.roles} />
-        </div>
-        <div className="mt-auto flex justify-end pt-2">
-          <ReadMore href={`/ambassadors/${a.slug}`} label={label} name={a.name} />
-        </div>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-un-600">{a.tierLabel}</p>
+        <h3 className="mt-1.5 text-base leading-snug">
+          <Link href={`/ambassadors/${a.slug}`} className="after:absolute after:inset-0 hover:text-un-700">
+            {a.name}
+          </Link>
+        </h3>
+        {a.credentials && <p className="mt-1 line-clamp-1 text-xs text-slate-500">{a.credentials}</p>}
+        <p className="mt-2 text-sm text-slate-600">
+          {a.role}
+          {a.country && <span className="text-slate-400"> · {a.country}</span>}
+        </p>
       </div>
     </article>
   );

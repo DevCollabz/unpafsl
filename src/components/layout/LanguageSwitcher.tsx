@@ -1,35 +1,52 @@
 "use client";
 
 import { Globe } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { locales } from "@/i18n/dictionaries";
-import { useT } from "@/i18n/client";
-import type { Locale } from "@/types";
+import { useLocale, useTranslations } from "next-intl";
+import { useTransition } from "react";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { localeInfo, routing, type Locale } from "@/i18n/routing";
 
-export function LanguageSwitcher() {
-  const { locale, t } = useT();
+/** Language switcher: keeps the same page (and query string) in the new language. */
+export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const t = useTranslations("header");
+  const locale = useLocale() as Locale;
+  const pathname = usePathname();
   const router = useRouter();
+  const [pending, startTransition] = useTransition();
 
-  function change(code: Locale) {
-    document.cookie = `unpaf-locale=${code}; path=/; max-age=31536000; samesite=lax`;
-    router.refresh();
+  function change(next: Locale) {
+    const search = typeof window === "undefined" ? "" : window.location.search;
+    startTransition(() => router.replace(`${pathname}${search}`, { locale: next }));
   }
 
+  const dark = tone === "dark";
   return (
-    <label className="flex items-center gap-1 text-[13px] font-semibold text-body">
-      <Globe aria-hidden className="size-3.5 text-nav" />
-      <span className="sr-only">{t("nav.language")}</span>
-      <select
-        value={locale}
-        onChange={(e) => change(e.target.value as Locale)}
-        className="cursor-pointer bg-transparent py-0.5 hover:text-nav"
-      >
-        {locales.map((l) => (
-          <option key={l.code} value={l.code}>
-            {l.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div role="group" aria-label={t("language")} className="flex items-center gap-1.5">
+      <Globe aria-hidden className={`size-4 ${dark ? "text-un-300" : "text-un-700"}`} />
+      {routing.locales.map((l) => {
+        const active = l === locale;
+        return (
+          <button
+            key={l}
+            type="button"
+            lang={l}
+            disabled={pending}
+            aria-pressed={active}
+            onClick={() => !active && change(l)}
+            className={`rounded px-1.5 py-0.5 text-[0.8125rem] font-semibold transition-colors disabled:opacity-60 ${
+              active
+                ? dark
+                  ? "bg-white/15 text-white"
+                  : "bg-un-50 text-un-800"
+                : dark
+                  ? "text-un-100 hover:text-white"
+                  : "text-slate-600 hover:text-un-800"
+            }`}
+          >
+            {localeInfo[l].short}
+          </button>
+        );
+      })}
+    </div>
   );
 }

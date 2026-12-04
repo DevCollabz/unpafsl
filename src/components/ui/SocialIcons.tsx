@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { site } from "@/data/site";
 
 type Net = "facebook" | "x" | "linkedin" | "instagram";
@@ -21,36 +22,30 @@ const labels: Record<Net, string> = { facebook: "Facebook", x: "X (Twitter)", li
  * Social icon row. Icons link out only when a URL is configured in site.social;
  * otherwise they render as non-interactive marks so nothing points nowhere.
  */
-export function SocialIcons({
-  networks,
-  variant = "circle",
-}: {
-  networks: Net[];
-  variant?: "circle" | "plain";
-}) {
+export async function SocialIcons({ networks, variant = "light" }: { networks: Net[]; variant?: "light" | "dark" }) {
+  const t = await getTranslations("common");
   const hrefFor = (n: Net) => site.social.find((s) => s.network === n)?.href ?? "";
+  const box =
+    variant === "dark"
+      ? "flex size-9 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20"
+      : "flex size-9 items-center justify-center rounded-lg bg-un-50 text-un-800 transition-colors hover:bg-un-100";
   return (
     <ul className="flex items-center gap-2">
       {networks.map((n) => {
         const href = hrefFor(n);
         const icon = (
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden
-            className={variant === "circle" ? "size-[22px] rounded-full bg-black p-[3px] text-white" : "size-[22px] text-black"}
-            fill="currentColor"
-          >
+          <svg viewBox="0 0 24 24" aria-hidden className="size-[18px]" fill="currentColor">
             {glyph[n]}
           </svg>
         );
         return (
           <li key={n}>
             {href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={labels[n]} className="block transition-opacity hover:opacity-70">
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={labels[n]} className={box}>
                 {icon}
               </a>
             ) : (
-              <span role="img" aria-label={`${labels[n]} (link to be confirmed)`} title="Link to be confirmed" className="block opacity-90">
+              <span role="img" aria-label={t("linkPending", { network: labels[n] })} className={`${box} cursor-default opacity-60`}>
                 {icon}
               </span>
             )}
