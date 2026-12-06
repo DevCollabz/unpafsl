@@ -1,3 +1,4 @@
+import { departmentIds } from "@/data/leadership";
 import { districts, provinces } from "@/data/regions";
 
 /*
@@ -111,6 +112,8 @@ export const forms: Record<FormId, FormDef> = {
         options: ["volunteer", "donate", "member", "organization", "sponsorship"],
         optionSet: "involvement",
       },
+      // Optional: routes the application to a department in the admin area.
+      { name: "department", type: "select", options: departmentIds, optionSet: "department" },
       { name: "family", type: "heading" },
       { name: "fatherName", type: "text", required: true, max: 120 },
       { name: "motherName", type: "text", required: true, max: 120 },

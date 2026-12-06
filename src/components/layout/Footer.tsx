@@ -12,6 +12,8 @@ export async function Footer() {
   const ti = await getTranslations("involve");
   const tc = await getTranslations("common");
   const tct = await getTranslations("contact");
+  const tl = await getTranslations("leadership");
+  const tv = await getTranslations("verify");
 
   const heading = "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-un-300";
   const link = "text-un-100 transition-colors hover:text-white hover:underline";
@@ -43,6 +45,16 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/about/leadership" className={link}>
+                {tl("title")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/verify" className={link}>
+                {tv("title")}
+              </Link>
+            </li>
           </ul>
         </nav>
 

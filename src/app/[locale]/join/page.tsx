@@ -4,6 +4,7 @@ import { DynamicForm } from "@/components/forms/DynamicForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
+import { isDepartmentId } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
 import { publicFeatures } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
@@ -16,7 +17,11 @@ export default async function JoinPage({ searchParams }: PageProps<"/[locale]/jo
   const tc = await getTranslations("common");
   const list = loose(t).list;
   const f = publicFeatures();
-  const interest = (await searchParams).interest === "volunteer" ? { involvement: "volunteer" } : undefined;
+  // Links such as /join?interest=volunteer&department=youth pre-fill the form.
+  const sp = await searchParams;
+  const initial: Record<string, string> = {};
+  if (sp.interest === "volunteer") initial.involvement = "volunteer";
+  if (isDepartmentId(sp.department)) initial.department = sp.department;
 
   return (
     <>
@@ -60,7 +65,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/[locale]/jo
               {t("partnerCta")}
             </ButtonLink>
           </aside>
-          <DynamicForm id="join" features={{ uploads: f.uploads, auth: f.auth }} initial={interest} />
+          <DynamicForm id="join" features={{ uploads: f.uploads, auth: f.auth }} initial={Object.keys(initial).length ? initial : undefined} />
         </div>
       </Section>
     </>

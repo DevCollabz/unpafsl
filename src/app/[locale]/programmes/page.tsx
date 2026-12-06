@@ -1,6 +1,7 @@
 import { BriefcaseBusiness, CalendarDays, ClipboardList, HeartPulse, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { DepartmentGrid } from "@/components/leadership/DepartmentGrid";
 import { StoryCard } from "@/components/news/StoryCard";
 import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
@@ -23,6 +24,7 @@ const topics = [
 export default async function ProgrammesPage() {
   const t = await getTranslations("programmes");
   const ty = await getTranslations("youth");
+  const td = loose(await getTranslations("departments"));
   const tn = await getTranslations("news");
   const tc = await getTranslations("common");
   const list = loose(ty).list;
@@ -32,6 +34,17 @@ export default async function ProgrammesPage() {
   return (
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: t("title") }]} />
+
+      {/* Departments & programme areas (governance manual, section 8) */}
+      <Section id="departments" tone="muted" className="scroll-mt-20">
+        <SectionHeading eyebrow={td("eyebrow")} title={td("title")} lead={td("lead")} />
+        <DepartmentGrid />
+        <div className="mt-8 rounded-xl border-l-4 border-un-500 bg-un-50 p-5 md:p-6">
+          <p className="font-semibold text-un-950">{td("requirementsTitle")}</p>
+          <p className="mt-1 text-sm text-slate-600">{td("requirementsLead")}</p>
+          <p className="mt-1 text-sm text-slate-700">{td.list("requirements").join(" · ")}</p>
+        </div>
+      </Section>
 
       {/* Youth Leadership Program */}
       <Section>

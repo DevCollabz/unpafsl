@@ -1,3 +1,5 @@
+import type { DepartmentId } from "@/data/leadership";
+
 /** Keys of `ambassadors.roles.*` in messages/. */
 export type AmbassadorRole = "peaceAmbassador" | "unAmbassador" | "au6rgGovernor";
 
@@ -63,6 +65,8 @@ export interface Story {
   featured?: boolean;
   /** Story concerns Sri Lanka (shown first in local listings). */
   sriLanka?: boolean;
+  /** Department whose page lists this story under "Activities". */
+  department?: DepartmentId;
 }
 
 export interface GalleryPhoto {

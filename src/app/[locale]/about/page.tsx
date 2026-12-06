@@ -1,12 +1,11 @@
 import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { AmbassadorCard } from "@/components/ambassadors/AmbassadorCard";
-import { toViews } from "@/components/ambassadors/view";
+import { PersonCard } from "@/components/leadership/PersonCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { ambassadorsInTier } from "@/data/ambassadors";
+import { holderOf, nationalOfficers } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,8 +20,8 @@ const SDG_COLORS = [
 export default async function AboutPage() {
   const t = await getTranslations("about");
   const tc = await getTranslations("common");
+  const tl = await getTranslations("leadership");
   const list = loose(t).list;
-  const board = await toViews(ambassadorsInTier("board"), "board");
 
   return (
     <>
@@ -82,24 +81,27 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      {/* Board */}
+      {/* Sri Lanka leadership (the global board is on the Ambassadors page) */}
       <Section>
         <SectionHeading
-          eyebrow={t("leadershipEyebrow")}
-          title={t("leadershipTitle")}
-          action={
-            <ButtonLink href="/ambassadors" variant="secondary">
-              {t("leadershipCta")}
-            </ButtonLink>
-          }
+          eyebrow={tl("officersEyebrow")}
+          title={tl("officersTitle")}
+          lead={tl("officersLead")}
+          action={<ButtonLink href="/about/leadership">{tl("aboutCta")}</ButtonLink>}
         />
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
-          {board.map((a) => (
-            <li key={a.slug} className="flex [&>article]:w-full">
-              <AmbassadorCard a={a} />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {nationalOfficers.map((office) => (
+            <li key={office}>
+              <PersonCard compact office={tl(`offices.${office}`)} person={holderOf(office)} vacantLabel={tl("vacant")} viewIdLabel={tl("viewId")} />
             </li>
           ))}
         </ul>
+        <div className="mt-8 flex flex-col gap-3 rounded-xl bg-un-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-un-950">{tl("globalNote")}</p>
+          <ButtonLink href="/ambassadors" variant="secondary" className="shrink-0">
+            {tl("globalCta")}
+          </ButtonLink>
+        </div>
       </Section>
 
       {/* SDGs */}

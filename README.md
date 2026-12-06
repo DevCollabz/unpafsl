@@ -47,6 +47,12 @@ Content lives in files for now. A database-backed editor can be added later with
 - **News or event:** add an entry to `src/data/news.ts`, then its title/summary/body under `news.items.<slug>` in all three `messages/*.json`. Images go in `public/media/`.
 - **Ambassador:** add an entry to `src/data/ambassadors.ts` (portrait in `public/media/ambassadors/`), with the bio under `ambassadors.people.<slug>`.
 - **Gallery album:** put photos in `public/media/gallery/<id>/01.jpg, 02.jpg…`, add the album to `src/data/gallery.ts` and its title to `gallery.albums.<id>`.
+- **Appointing someone** (officer, Board director, National Executive member, department director, national or district coordinator, Peace Ambassador): add one entry to `appointments` in `src/data/leadership.ts` (instructions at the top of the file). Their card, department or district, verification page `/verify/<ID>` and QR code appear automatically. Offices without an entry show "To be appointed".
+  - ID format: `UNPAFLK/<series>/<year>/<number>`, e.g. `UNPAFLK/DD/2026/001` (series: NO officers, BD board, NE executive, DD department directors, NC national coordinators, DC district coordinators, PA ambassadors). Never reuse an ID.
+  - When an appointment ends, set `status` to `expired`, `suspended` or `revoked` instead of deleting it, so a scanned card shows it is no longer valid.
+  - QR codes for ID cards: open the person's verification page and use **Download QR code** (1024 px PNG). Set `NEXT_PUBLIC_SITE_URL` to the real domain first, because the QR encodes that address.
+  - Photos go in `public/media/leadership/`.
+- **Linking a news story to a department:** add `department: "<id>"` to the story in `src/data/news.ts`; it then appears under "Activities" on that department's page.
 - Run `npm run i18n:check` afterwards.
 
 ## Setting up the services

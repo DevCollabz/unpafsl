@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ambassadors } from "@/data/ambassadors";
 import { albums } from "@/data/gallery";
+import { departmentIds } from "@/data/leadership";
 import { stories } from "@/data/news";
 import { publicPaths } from "@/data/site";
 import { localizedPath, routing } from "@/i18n/routing";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publicPaths,
     ...stories.map((s) => `/news/${s.slug}`),
     ...albums.map((a) => `/gallery/${a.id}`),
+    ...departmentIds.map((d) => `/programmes/${d}`),
     // Profiles are indexed only once a biography is published.
     ...ambassadors.filter((a) => a.bio).map((a) => `/ambassadors/${a.slug}`),
   ];

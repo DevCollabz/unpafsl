@@ -42,4 +42,18 @@ export const involvePaths = [
 ] as const;
 
 /** Public pages listed in the sitemap (with language alternates). */
-export const publicPaths = ["/", "/about", "/ambassadors", "/programmes", "/news", "/gallery", "/get-involved", "/join", "/partners", "/contact"];
+export const publicPaths = [
+  "/",
+  "/about",
+  "/about/leadership",
+  "/ambassadors",
+  "/ambassadors/appointments",
+  "/programmes",
+  "/news",
+  "/gallery",
+  "/get-involved",
+  "/join",
+  "/partners",
+  "/contact",
+  "/verify",
+];

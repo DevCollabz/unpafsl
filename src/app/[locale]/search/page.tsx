@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { ambassadors } from "@/data/ambassadors";
 import { albums } from "@/data/gallery";
+import { appointments, departmentIds, idToCode } from "@/data/leadership";
 import { stories } from "@/data/news";
 import { mainNav } from "@/data/site";
 import { Link } from "@/i18n/navigation";
@@ -29,6 +30,10 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
   const news = loose(await getTranslations("news"));
   const tg = loose(await getTranslations("gallery"));
   const tc = await getTranslations("common");
+  const tl = await getTranslations("leadership");
+  const tv = await getTranslations("verify");
+  const tap = await getTranslations("appointments");
+  const td = await getTranslations("departments");
   const locale = (await getLocale()) as Locale;
 
   const raw = (await searchParams).q;
@@ -50,6 +55,18 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
       detail: news(`items.${s.slug}.excerpt`),
     })),
     ...albums.map((a) => ({ href: `/gallery/${a.id}`, title: tg(`albums.${a.id}`), kind: t("kinds.album") })),
+    { href: "/about/leadership", title: tl("title"), kind: t("kinds.page"), detail: tl("lead") },
+    { href: "/verify", title: tv("title"), kind: t("kinds.page"), detail: tv("lead") },
+    { href: "/ambassadors/appointments", title: tap("title"), kind: t("kinds.page"), detail: tap("lead") },
+    ...departmentIds.map((d) => ({
+      href: `/programmes/${d}`,
+      title: td(`items.${d}.title`),
+      kind: t("kinds.department"),
+      detail: td(`items.${d}.summary`),
+    })),
+    ...appointments
+      .filter((a) => a.status === "active" || a.status === "pending")
+      .map((a) => ({ href: `/verify/${idToCode(a.id)}`, title: a.name, kind: t("kinds.person"), detail: `${tl(`offices.${a.office}`)} · ${a.id}` })),
   ];
   const results = needle
     ? index.filter((r) => `${r.title} ${r.detail ?? ""} ${r.kind}`.toLocaleLowerCase(locale).includes(needle))

@@ -21,7 +21,11 @@
       "admin": "Admin",
       "programmes": "Programmes",
       "news": "News & Events",
-      "getInvolved": "Get involved"
+      "getInvolved": "Get involved",
+      "leadership": "Leadership & Governance",
+      "verify": "Verify an Appointment",
+      "appointments": "Ambassador Appointments",
+      "departments": "Departments & Programme Areas"
     },
     "descriptions": {
       "about": "Who we are: the U.N. Peace Ambassador Foundation in Sri Lanka.",
@@ -34,7 +38,11 @@
       "contact": "Contact UNPAF Sri Lanka.",
       "programmes": "The UNPAF Youth Leadership Program and learning programmes.",
       "news": "News, stories and events from UNPAF in Sri Lanka and around the world.",
-      "getInvolved": "Become a member, register your organization as a partner, or volunteer with UNPAF Sri Lanka."
+      "getInvolved": "Become a member, register your organization as a partner, or volunteer with UNPAF Sri Lanka.",
+      "leadership": "How UNPAF Sri Lanka is governed: Board of Directors, national officers, National Executive, departments and district coordinators.",
+      "verify": "Check that a person holds an appointment with UNPAF Sri Lanka by scanning their QR code or entering their ID.",
+      "appointments": "How UNPAF Sri Lanka appoints Peace Ambassadors: standards, responsibilities and review.",
+      "departments": "The 15 departments and programme areas of UNPAF Sri Lanka."
     }
   },
   "nav": {
@@ -188,7 +196,7 @@
   },
   "ambassadors": {
     "title": "Ambassadors",
-    "board": "The Board of Directors",
+    "board": "UNPAF Global Board",
     "sriLanka": "Sri Lanka Ambassadors",
     "sriLankaLead": "Peace Ambassadors serving communities across Sri Lanka.",
     "sriLankaEmpty": "Profiles will be published once verified by UNPAF Sri Lanka.",
@@ -223,12 +231,12 @@
     "filtersLabel": "Filter ambassadors",
     "filters": {
       "all": "All",
-      "board": "Board of Directors",
+      "board": "Global Board",
       "sriLanka": "Sri Lanka",
       "international": "International"
     },
     "tiers": {
-      "board": "Board of Directors",
+      "board": "UNPAF Global Board",
       "sriLanka": "Sri Lanka",
       "international": "International Peace Ambassador"
     },
@@ -242,7 +250,13 @@
     "role": "Role",
     "group": "Group",
     "whatIsTitle": "What is a Peace Ambassador?",
-    "whatIsBody": "UNPAF brings together dedicated leaders and Peace Ambassadors from around the world to promote peace, human rights awareness, responsible leadership and community development through education, collaboration and humanitarian service."
+    "whatIsBody": "UNPAF brings together dedicated leaders and Peace Ambassadors from around the world to promote peace, human rights awareness, responsible leadership and community development through education, collaboration and humanitarian service.",
+    "disclaimer": "Peace Ambassador appointments are service-oriented recognitions and responsibilities. They are not diplomatic appointments or official United Nations credentials.",
+    "appointmentTitle": "Appointment",
+    "appointmentPending": "Appointment details (ID, scope and term) will be published once confirmed by UNPAF Sri Lanka.",
+    "alsoServes": "Also serves UNPAF Sri Lanka as",
+    "appointmentsCta": "How ambassadors are appointed",
+    "verifyCta": "Verify an ambassador"
   },
   "youth": {
     "eventTitle": "UNPAF Youth Leadership Event",
@@ -509,6 +523,23 @@
         "ratnapura": "Ratnapura",
         "trincomalee": "Trincomalee",
         "vavuniya": "Vavuniya"
+      },
+      "department": {
+        "peace-security": "Peace and Security / Peacebuilding",
+        "human-rights": "Human Rights and Human Dignity",
+        "humanitarian": "Humanitarian Assistance",
+        "women": "Women’s Safety and Empowerment",
+        "children": "Children’s Development and Protection",
+        "youth": "Youth Development and Leadership",
+        "education": "Education and Capacity Building",
+        "elderly": "Elderly Care and Support",
+        "drug-prevention": "Drug Prevention and Counselling",
+        "health": "Medical and Community Health Initiatives",
+        "livelihoods": "Sustainable Development and Livelihoods",
+        "climate": "Climate Change and Environment",
+        "volunteer": "Volunteer Program",
+        "international": "International Relations and Partnerships",
+        "research": "Research, Advocacy and Communications"
       }
     },
     "join": {
@@ -556,7 +587,8 @@
         "linkedin": "LinkedIn",
         "instagram": "Instagram",
         "signature": "Signature (type your full name)",
-        "date": "Date"
+        "date": "Date",
+        "department": "Department you would like to support"
       },
       "placeholders": {
         "phone": "+94 7X XXX XXXX",
@@ -575,7 +607,8 @@
         "facebook": "Facebook",
         "twitter": "Twitter/X",
         "linkedin": "LinkedIn",
-        "instagram": "Instagram"
+        "instagram": "Instagram",
+        "department": "Any / not sure"
       }
     },
     "partners": {
@@ -641,7 +674,9 @@
       "page": "Page",
       "ambassador": "Ambassador",
       "story": "Story",
-      "album": "Album"
+      "album": "Album",
+      "department": "Department",
+      "person": "Leadership"
     }
   },
   "auth": {
@@ -911,5 +946,338 @@
         ]
       }
     }
+  },
+  "leadership": {
+    "eyebrow": "About UNPAF Sri Lanka",
+    "title": "Leadership & governance",
+    "lead": "How UNPAF Sri Lanka is governed, who leads it, and how its departments and districts are organised.",
+    "structureEyebrow": "Governance structure",
+    "structureTitle": "How we are organised",
+    "structureLead": "Five levels, each with a clear responsibility, as set out in our Constitution & Governance Manual.",
+    "levels": {
+      "board": {
+        "title": "Board of Directors",
+        "body": "Governance, oversight, legal and fiduciary stewardship."
+      },
+      "executive": {
+        "title": "Executive leadership",
+        "body": "Implementation and national coordination."
+      },
+      "secretariat": {
+        "title": "Secretariat / Administration",
+        "body": "Records, communication, workflow and reporting."
+      },
+      "departments": {
+        "title": "Departments",
+        "body": "Programmes, plans, activities and performance."
+      },
+      "districts": {
+        "title": "District operations",
+        "body": "Local implementation and monthly reporting."
+      }
+    },
+    "officersEyebrow": "National officers",
+    "officersTitle": "Founding leadership and national officers",
+    "officersLead": "The national officers lead the National Executive and carry out the decisions of the Board.",
+    "offices": {
+      "president": "Founding President / Chairperson",
+      "vicePresident": "Vice President / Deputy President",
+      "secretaryGeneral": "Secretary-General",
+      "treasurer": "National Treasurer / Finance Officer",
+      "boardDirector": "Director, Board of Directors",
+      "executiveMember": "Member, National Executive",
+      "departmentDirector": "National Department Director",
+      "nationalCoordinator": "National Coordinator",
+      "districtCoordinator": "District Coordinator",
+      "peaceAmbassador": "Peace Ambassador"
+    },
+    "duties": {
+      "president": "Strategic leadership; mission protection; authorised representation; convening and guiding national leadership; oversight of implementation.",
+      "vicePresident": "Supports the President, deputises in the President’s absence and helps guide national leadership.",
+      "secretaryGeneral": "National coordination; administration; official records; meeting documentation; communication; coordination of reports and execution of authorised decisions.",
+      "treasurer": "Financial records, budget coordination, reporting and control procedures, under Board oversight."
+    },
+    "vacant": "To be appointed",
+    "toBeAnnounced": "To be announced",
+    "viewId": "View ID & QR",
+    "boardTitle": "Board of Directors",
+    "boardBody": "The Board is responsible for lawful governance, strategic oversight, financial controls, risk oversight, compliance, major decisions, and protection of the organisation’s assets and reputation. It acts in good faith and in the organisation’s best interests.",
+    "boardEmpty": "Directors will be listed here once their appointments are confirmed.",
+    "executiveTitle": "National Executive",
+    "executiveBody": "The National Executive coordinates approved plans, communicates Board decisions, supports departmental delivery, monitors district activity and escalates significant risks or issues.",
+    "executiveEmpty": "Members of the National Executive will be listed here once appointed.",
+    "secretariatTitle": "Secretariat",
+    "secretariatBody": "Led by the Secretary-General, the Secretariat maintains minutes, resolutions, registers, official correspondence, the reporting calendar and meeting notices.",
+    "financeTitle": "Finance function",
+    "financeBody": "Prepares budgets and periodic financial statements, keeps receipts and supporting documents, tracks donor restrictions, reconciles accounts and supports independent review or audit.",
+    "departmentsEyebrow": "Departments",
+    "departmentsTitle": "Department directors",
+    "departmentsLead": "Each department will be led by a National Department Director who develops the annual workplan, coordinates the team, manages the approved budget and reports on progress.",
+    "districtsEyebrow": "District network",
+    "districtsTitle": "National and district coordinators",
+    "districtsLead": "District Coordinators prepare district plans, coordinate volunteers, keep attendance and beneficiary records, protect participants, report incidents and submit monthly reports.",
+    "nationalCoordinatorsTitle": "National Coordinators",
+    "nationalCoordinatorsBody": "National Coordinators link the National Executive with district teams and coordinate programmes across districts.",
+    "districtsCount": "{count} of {total} districts have a coordinator",
+    "documentsEyebrow": "Transparency",
+    "documentsTitle": "Governance documents",
+    "documentsLead": "Key documents will be published here so members, partners and donors can see how we are governed.",
+    "documents": {
+      "constitution": {
+        "title": "Constitution & Governance Manual",
+        "body": "Our structure, offices, responsibilities and procedures."
+      },
+      "annualReport": {
+        "title": "Annual report",
+        "body": "Activities, results and lessons from each year."
+      },
+      "financials": {
+        "title": "Financial statements",
+        "body": "Reviewed or audited accounts for each financial year."
+      },
+      "registration": {
+        "title": "Registration",
+        "body": "NGO registration number: [to be added]"
+      }
+    },
+    "documentPending": "To be published",
+    "note": "Titles identify operational responsibilities. They do not by themselves confer legal powers beyond those granted by the Articles, Board resolutions, written delegations or applicable law.",
+    "verifyTitle": "Verify an appointment",
+    "verifyBody": "Every officer, director, coordinator and ambassador appointed by UNPAF Sri Lanka receives an ID with a QR code. Scan it or enter the ID to check that the appointment is genuine and current.",
+    "verifyCta": "Verify an ID",
+    "aboutCta": "Leadership & governance",
+    "globalNote": "UNPAF Sri Lanka is part of the global UN Peace Ambassador Foundation network.",
+    "globalCta": "Global board and ambassadors"
+  },
+  "verify": {
+    "eyebrow": "Appointment register",
+    "title": "Verify an appointment",
+    "lead": "Check that a person holds an appointment with UNPAF Sri Lanka. Scan the QR code on their ID, or enter the ID below.",
+    "label": "Appointment ID",
+    "placeholder": "UNPAFLK/NO/2026/001",
+    "submit": "Verify",
+    "howTitle": "Where to find the ID",
+    "howBody": "It is printed under the photo on the ID card, for example UNPAFLK/DD/2026/004. Letters can be typed in any case.",
+    "register": "UNPAF Sri Lanka · Appointment register",
+    "status": {
+      "active": "Verified: appointment active",
+      "pending": "Pending confirmation",
+      "expired": "Appointment expired",
+      "suspended": "Appointment suspended",
+      "revoked": "Appointment revoked"
+    },
+    "statusNote": {
+      "active": "This person currently holds the appointment shown below.",
+      "pending": "This record has been created, but its ID and dates have not yet been confirmed by the Board. Treat it as unconfirmed.",
+      "expired": "This appointment has ended. The person no longer represents UNPAF Sri Lanka in this role.",
+      "suspended": "This appointment is under review and is not valid at present.",
+      "revoked": "This appointment has been withdrawn. The person does not represent UNPAF Sri Lanka."
+    },
+    "fields": {
+      "id": "ID",
+      "office": "Office",
+      "department": "Department",
+      "district": "District",
+      "term": "Term",
+      "issuedBy": "Issued by"
+    },
+    "issuer": "UNPAF Sri Lanka",
+    "term": "{from} – {until}",
+    "since": "Since {from}",
+    "termPending": "To be confirmed",
+    "scan": "Scan to verify",
+    "downloadQr": "Download QR code",
+    "qrAlt": "QR code linking to this verification page",
+    "notFoundTitle": "No record found",
+    "notFoundBody": "We could not find {id} in our register. Check the ID and try again. If someone presented this ID to you, please let us know.",
+    "report": "Report a concern",
+    "ambassadorProfile": "Ambassador profile",
+    "leadershipLink": "Leadership & governance",
+    "disclaimer": "Appointments are service-oriented responsibilities within UNPAF Sri Lanka. They are not diplomatic appointments or United Nations credentials."
+  },
+  "departments": {
+    "eyebrow": "What we do",
+    "title": "Departments & programme areas",
+    "lead": "Our work is organised into 15 departments. Each will be led by a National Department Director, with district teams delivering programmes locally.",
+    "viewDepartment": "View department",
+    "director": "Department Director",
+    "focusTitle": "Focus areas",
+    "requirementsTitle": "How every department is run",
+    "requirementsLead": "Each department works to the same standards, set by our Constitution & Governance Manual.",
+    "requirements": [
+      "A written terms of reference",
+      "An annual plan",
+      "A responsible officer",
+      "An approved budget",
+      "Activity indicators",
+      "A reporting schedule",
+      "A risk and safeguarding plan where relevant"
+    ],
+    "activitiesTitle": "Activities",
+    "activitiesEmpty": "Activities and reports from this department will be published here.",
+    "supportTitle": "Support this department",
+    "supportBody": "Volunteer your time, share your expertise or partner with us on this area of work.",
+    "supportCta": "Volunteer with this department",
+    "partnerCta": "Partner with us",
+    "back": "All departments",
+    "items": {
+      "peace-security": {
+        "title": "Peace and Security / Peacebuilding",
+        "summary": "Promoting dialogue, reconciliation and peaceful coexistence between communities.",
+        "focus": [
+          "Peace education and dialogue programmes",
+          "Inter-community and inter-faith understanding",
+          "Conflict-sensitive community initiatives"
+        ]
+      },
+      "human-rights": {
+        "title": "Human Rights and Human Dignity",
+        "summary": "Raising awareness of human rights and the dignity of every person.",
+        "focus": [
+          "Human rights awareness and education",
+          "Support for equal treatment and inclusion",
+          "Referral to appropriate support services"
+        ]
+      },
+      "humanitarian": {
+        "title": "Humanitarian Assistance",
+        "summary": "Helping communities prepare for and recover from emergencies and hardship.",
+        "focus": [
+          "Relief coordination in emergencies",
+          "Disaster preparedness with local partners",
+          "Support for vulnerable families"
+        ]
+      },
+      "women": {
+        "title": "Women’s Safety and Empowerment",
+        "summary": "Advancing the safety, rights and leadership of women and girls.",
+        "focus": [
+          "Safety and awareness programmes",
+          "Skills and leadership for women",
+          "Links to protection and support services"
+        ]
+      },
+      "children": {
+        "title": "Children’s Development and Protection",
+        "summary": "Supporting children’s wellbeing, learning and protection.",
+        "focus": [
+          "Child protection awareness",
+          "Learning and development activities",
+          "Safeguarding in all UNPAF programmes"
+        ]
+      },
+      "youth": {
+        "title": "Youth Development and Leadership",
+        "summary": "Developing young leaders who serve their communities and promote peace.",
+        "focus": [
+          "Youth Leadership Program",
+          "Mentoring and training",
+          "Youth-led community projects"
+        ]
+      },
+      "education": {
+        "title": "Education and Capacity Building",
+        "summary": "Building knowledge and skills through training and learning programmes.",
+        "focus": [
+          "Workshops and training",
+          "Leadership and civic education",
+          "Learning partnerships with institutions"
+        ]
+      },
+      "elderly": {
+        "title": "Elderly Care and Support",
+        "summary": "Caring for and supporting older people in our communities.",
+        "focus": [
+          "Home visits and companionship programmes",
+          "Health and wellbeing support",
+          "Intergenerational activities"
+        ]
+      },
+      "drug-prevention": {
+        "title": "Drug Prevention and Counselling",
+        "summary": "Preventing substance abuse and supporting people and families affected by it.",
+        "focus": [
+          "Prevention awareness in schools and communities",
+          "Counselling and referral support",
+          "Family and community support"
+        ]
+      },
+      "health": {
+        "title": "Medical and Community Health Initiatives",
+        "summary": "Improving community health through medical camps, awareness and access to care.",
+        "focus": [
+          "Medical and health camps",
+          "Health awareness programmes",
+          "Partnerships with health professionals"
+        ]
+      },
+      "livelihoods": {
+        "title": "Sustainable Development and Livelihoods",
+        "summary": "Supporting sustainable livelihoods and community development in line with the SDGs.",
+        "focus": [
+          "Skills for income generation",
+          "Small enterprise support",
+          "Community development projects"
+        ]
+      },
+      "climate": {
+        "title": "Climate Change and Environment",
+        "summary": "Protecting the environment and helping communities adapt to climate change.",
+        "focus": [
+          "Environmental awareness",
+          "Tree planting and clean-up campaigns",
+          "Climate resilience initiatives"
+        ]
+      },
+      "volunteer": {
+        "title": "Volunteer Program",
+        "summary": "Recruiting, training and coordinating volunteers across Sri Lanka.",
+        "focus": [
+          "Volunteer recruitment and orientation",
+          "Training and recognition",
+          "Matching volunteers with programmes"
+        ]
+      },
+      "international": {
+        "title": "International Relations and Partnerships",
+        "summary": "Building partnerships with organisations in Sri Lanka and around the world.",
+        "focus": [
+          "Partnerships with local and international organisations",
+          "Links with the global UNPAF network",
+          "Joint programmes and exchanges"
+        ]
+      },
+      "research": {
+        "title": "Research, Advocacy and Communications",
+        "summary": "Producing research, advocating for our causes and communicating our work.",
+        "focus": [
+          "Research and documentation",
+          "Advocacy on peace and human dignity",
+          "Publications, media and communications"
+        ]
+      }
+    }
+  },
+  "appointments": {
+    "eyebrow": "Peace Ambassadors",
+    "title": "Ambassador appointments",
+    "lead": "Peace Ambassador appointments are service-oriented recognitions and responsibilities, not diplomatic appointments or official United Nations credentials.",
+    "standardsTitle": "Appointment standards",
+    "standards": [
+      "Verified identity and contact details.",
+      "Commitment to UNPAF objectives and code of conduct.",
+      "Relevant community service, leadership, professional contribution or demonstrated potential.",
+      "Reference or verification process where appropriate.",
+      "Written acceptance of duties and policies.",
+      "Defined geographic or programme scope.",
+      "Appointment term, renewal process and reporting expectations."
+    ],
+    "responsibilitiesTitle": "Ambassador responsibilities",
+    "responsibilities": "Promote peaceful coexistence, human dignity, cooperation and community service; represent UNPAF only within written authorisation; avoid false claims of diplomatic or UN status; report activities; disclose conflicts; protect beneficiaries; and refrain from fundraising or commitments without authorisation.",
+    "reviewTitle": "Appointment review",
+    "review": "Appointments may be reviewed, suspended or revoked following documented reasons and fair procedures, including an opportunity to respond where appropriate.",
+    "concernTitle": "Concerned about someone claiming to represent us?",
+    "concernBody": "Check their ID in our register. If it is not listed, or the details do not match, please contact us.",
+    "concernCta": "Report a concern"
   }
 }
