@@ -87,12 +87,12 @@ export default async function AboutPage() {
           eyebrow={tl("officersEyebrow")}
           title={tl("officersTitle")}
           lead={tl("officersLead")}
-          action={<ButtonLink href="/about/leadership">{tl("aboutCta")}</ButtonLink>}
+          action={<ButtonLink href="/about/governing-body">{tl("governingTitle")}</ButtonLink>}
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {nationalOfficers.map((office) => (
             <li key={office}>
-              <PersonCard compact office={tl(`offices.${office}`)} person={holderOf(office)} vacantLabel={tl("vacant")} viewIdLabel={tl("viewId")} />
+              <PersonCard compact office={tl(`offices.${office}`)} person={holderOf(office)} vacantLabel={tl("vacant")} />
             </li>
           ))}
         </ul>

@@ -122,7 +122,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
                 {t("ambassadorProfile")}
               </Link>
             )}
-            <Link href="/about/leadership" className="font-semibold text-un-700 hover:underline">
+            <Link href="/about/governing-body" className="font-semibold text-un-700 hover:underline">
               {t("leadershipLink")}
             </Link>
             <Link href="/contact" className="font-semibold text-un-700 hover:underline">

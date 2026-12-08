@@ -96,7 +96,6 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
                 office={t("director")}
                 person={holderOf("departmentDirector", { department: id })}
                 vacantLabel={tl("vacant")}
-                viewIdLabel={tl("viewId")}
               />
             </div>
             <div className="rounded-xl bg-un-50 p-6">

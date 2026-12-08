@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Emblem } from "@/components/ui/Emblem";
 import { SocialIcons } from "@/components/ui/SocialIcons";
-import { involvePaths, mainNav, site } from "@/data/site";
+import { aboutMenu, involvePaths, mainNav, site } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 
 export async function Footer() {
@@ -12,7 +12,6 @@ export async function Footer() {
   const ti = await getTranslations("involve");
   const tc = await getTranslations("common");
   const tct = await getTranslations("contact");
-  const tl = await getTranslations("leadership");
   const tv = await getTranslations("verify");
 
   const heading = "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-un-300";
@@ -45,11 +44,13 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/about/leadership" className={link}>
-                {tl("title")}
-              </Link>
-            </li>
+            {aboutMenu.slice(1).map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className={link}>
+                  {tn(n.key)}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link href="/verify" className={link}>
                 {tv("title")}

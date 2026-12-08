@@ -24,7 +24,14 @@ export const site = {
   ],
 } as const;
 
-/** Main navigation (labels: messages `nav.<key>`). */
+/** Sub-pages shown under "About" in the header menu (labels: messages `nav.<key>`). */
+export const aboutMenu = [
+  { key: "aboutOverview", href: "/about" },
+  { key: "governingBody", href: "/about/governing-body" },
+  { key: "executiveCouncil", href: "/about/executive-council" },
+] as const;
+
+/** Main navigation (labels: messages `nav.<key>`). The "about" item opens `aboutMenu`. */
 export const mainNav = [
   { key: "about", href: "/about" },
   { key: "ambassadors", href: "/ambassadors" },
@@ -45,7 +52,8 @@ export const involvePaths = [
 export const publicPaths = [
   "/",
   "/about",
-  "/about/leadership",
+  "/about/governing-body",
+  "/about/executive-council",
   "/ambassadors",
   "/ambassadors/appointments",
   "/programmes",

@@ -1,11 +1,11 @@
 "use client";
 
-import { Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { Emblem } from "@/components/ui/Emblem";
-import { mainNav } from "@/data/site";
+import { aboutMenu, mainNav } from "@/data/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localizedPath, type Locale } from "@/i18n/routing";
 import { AccountLink } from "./AccountLink";
@@ -65,21 +65,44 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
   const desktopNav = (
     <nav aria-label="Primary" className={stacked ? "" : "hidden xl:block"}>
       <ul className={`flex items-center gap-0.5 ${stacked ? "-mx-2.5" : ""}`}>
-        {mainNav.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={`relative block whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors hover:bg-un-50 hover:text-un-800 2xl:px-3 2xl:text-[0.9375rem] ${
-                isActive(item.href)
-                  ? `text-un-700 after:absolute after:inset-x-2.5 after:h-[3px] after:rounded-full after:bg-un-500 ${stacked ? "after:-bottom-[7px]" : "after:-bottom-[18px]"}`
-                  : "text-slate-700"
-              }`}
-            >
-              {tn(item.key)}
-            </Link>
-          </li>
-        ))}
+        {mainNav.map((item) => {
+          const hasMenu = item.key === "about";
+          return (
+            // The About submenu opens on hover and on keyboard focus (focus-within), with no script.
+            <li key={item.href} className={hasMenu ? "group/menu relative" : undefined}>
+              <Link
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                aria-haspopup={hasMenu ? "true" : undefined}
+                className={`relative flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors hover:bg-un-50 hover:text-un-800 2xl:px-3 2xl:text-[0.9375rem] ${
+                  isActive(item.href)
+                    ? `text-un-700 after:absolute after:inset-x-2.5 after:h-[3px] after:rounded-full after:bg-un-500 ${stacked ? "after:-bottom-[7px]" : "after:-bottom-[18px]"}`
+                    : "text-slate-700"
+                }`}
+              >
+                {tn(item.key)}
+                {hasMenu && <ChevronDown aria-hidden className="size-3.5 transition-transform group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" />}
+              </Link>
+              {hasMenu && (
+                <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-opacity group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:opacity-100">
+                  <ul aria-label={tn("aboutMenu")} className="w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200/70">
+                    {aboutMenu.map((sub) => (
+                      <li key={sub.href}>
+                        <Link
+                          href={sub.href}
+                          aria-current={pathname === sub.href ? "page" : undefined}
+                          className={`block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-un-50 hover:text-un-800 ${pathname === sub.href ? "bg-un-50 text-un-700" : "text-slate-700"}`}
+                        >
+                          {tn(sub.key)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
@@ -153,6 +176,21 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
                     >
                       {tn(item.key)}
                     </Link>
+                    {item.key === "about" && (
+                      <ul className="mb-3 ml-4 space-y-1 border-l border-slate-200 pl-4">
+                        {aboutMenu.slice(1).map((sub) => (
+                          <li key={sub.href}>
+                            <Link
+                              href={sub.href}
+                              aria-current={pathname === sub.href ? "page" : undefined}
+                              className={`block py-1.5 font-medium ${pathname === sub.href ? "text-un-700" : "text-slate-600"}`}
+                            >
+                              {tn(sub.key)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

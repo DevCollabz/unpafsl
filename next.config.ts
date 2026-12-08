@@ -8,6 +8,7 @@ const moved = [
   ["/join-us", "/join"],
   ["/youth-ambassadors", "/programmes"],
   ["/events", "/news?type=event"],
+  ["/about/leadership", "/about/governing-body"],
 ] as const;
 
 const nextConfig: NextConfig = {

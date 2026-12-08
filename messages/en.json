@@ -25,7 +25,9 @@
       "leadership": "Leadership & Governance",
       "verify": "Verify an Appointment",
       "appointments": "Ambassador Appointments",
-      "departments": "Departments & Programme Areas"
+      "departments": "Departments & Programme Areas",
+      "governingBody": "Governing Body",
+      "executiveCouncil": "Executive Council"
     },
     "descriptions": {
       "about": "Who we are: the U.N. Peace Ambassador Foundation in Sri Lanka.",
@@ -42,7 +44,9 @@
       "leadership": "How UNPAF Sri Lanka is governed: Board of Directors, national officers, National Executive, departments and district coordinators.",
       "verify": "Check that a person holds an appointment with UNPAF Sri Lanka by scanning their QR code or entering their ID.",
       "appointments": "How UNPAF Sri Lanka appoints Peace Ambassadors: standards, responsibilities and review.",
-      "departments": "The 15 departments and programme areas of UNPAF Sri Lanka."
+      "departments": "The 15 departments and programme areas of UNPAF Sri Lanka.",
+      "governingBody": "The Board of Directors and national officers who govern UNPAF Sri Lanka.",
+      "executiveCouncil": "The National Executive Council of UNPAF Sri Lanka: department directors, national coordinators and district coordinators."
     }
   },
   "nav": {
@@ -53,7 +57,11 @@
     "news": "News & Events",
     "gallery": "Gallery",
     "contact": "Contact",
-    "getInvolved": "Get involved"
+    "getInvolved": "Get involved",
+    "aboutOverview": "Overview",
+    "governingBody": "Governing body",
+    "executiveCouncil": "Executive Council",
+    "aboutMenu": "About menu"
   },
   "header": {
     "country": "Sri Lanka",
@@ -1047,7 +1055,22 @@
     "verifyCta": "Verify an ID",
     "aboutCta": "Leadership & governance",
     "globalNote": "UNPAF Sri Lanka is part of the global UN Peace Ambassador Foundation network.",
-    "globalCta": "Global board and ambassadors"
+    "globalCta": "Global board and ambassadors",
+    "governingEyebrow": "About UNPAF Sri Lanka",
+    "governingTitle": "Governing body",
+    "governingLead": "The Board of Directors and the national officers govern UNPAF Sri Lanka, protect its mission and oversee its work.",
+    "councilEyebrow": "About UNPAF Sri Lanka",
+    "councilTitle": "Executive Council",
+    "councilLead": "The National Executive Council carries out the plans approved by the Board through 15 departments and a network of national and district coordinators.",
+    "councilMembersTitle": "Council members",
+    "councilMembersLead": "Members of the National Executive Council.",
+    "directorsLead": "Each department is led by a National Department Director.",
+    "coordinatorsTitle": "National coordinators",
+    "openProfile": "Open full profile",
+    "idOnAppointment": "ID and QR code issued on appointment",
+    "seeCouncil": "Executive Council",
+    "seeGoverning": "Governing body",
+    "cardFor": "ID card for {name}"
   },
   "verify": {
     "eyebrow": "Appointment register",

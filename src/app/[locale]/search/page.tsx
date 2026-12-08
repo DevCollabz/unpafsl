@@ -55,7 +55,8 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
       detail: news(`items.${s.slug}.excerpt`),
     })),
     ...albums.map((a) => ({ href: `/gallery/${a.id}`, title: tg(`albums.${a.id}`), kind: t("kinds.album") })),
-    { href: "/about/leadership", title: tl("title"), kind: t("kinds.page"), detail: tl("lead") },
+    { href: "/about/governing-body", title: tl("governingTitle"), kind: t("kinds.page"), detail: tl("governingLead") },
+    { href: "/about/executive-council", title: tl("councilTitle"), kind: t("kinds.page"), detail: tl("councilLead") },
     { href: "/verify", title: tv("title"), kind: t("kinds.page"), detail: tv("lead") },
     { href: "/ambassadors/appointments", title: tap("title"), kind: t("kinds.page"), detail: tap("lead") },
     ...departmentIds.map((d) => ({
