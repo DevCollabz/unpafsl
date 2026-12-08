@@ -4,7 +4,7 @@ import { DynamicForm } from "@/components/forms/DynamicForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { loose } from "@/i18n/loose";
-import { publicFeatures } from "@/lib/env";
+import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/partners", "partners");
@@ -14,7 +14,6 @@ export default async function PartnersPage() {
   const ti = await getTranslations("involve");
   const tc = await getTranslations("common");
   const list = loose(t).list;
-  const f = publicFeatures();
 
   return (
     <>
@@ -46,7 +45,7 @@ export default async function PartnersPage() {
               </div>
             ))}
           </aside>
-          <DynamicForm id="partners" features={{ uploads: f.uploads, auth: f.auth }} />
+          <DynamicForm id="partners" email={site.email} />
         </div>
       </Section>
     </>

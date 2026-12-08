@@ -12,19 +12,10 @@
       "join": "Join Us",
       "partners": "Become a Partner",
       "contact": "Contact Us",
-      "search": "Search",
-      "signIn": "Sign in",
-      "signUp": "Create account",
-      "forgotPassword": "Forgot password",
-      "resetPassword": "Reset password",
-      "account": "My account",
-      "admin": "Admin",
       "programmes": "Programmes",
       "news": "News & Events",
       "getInvolved": "Get involved",
-      "leadership": "Leadership & Governance",
       "verify": "Verify an Appointment",
-      "appointments": "Ambassador Appointments",
       "departments": "Departments & Programme Areas",
       "governingBody": "Governing Body",
       "executiveCouncil": "Executive Council"
@@ -41,9 +32,7 @@
       "programmes": "The UNPAF Youth Leadership Program and learning programmes.",
       "news": "News, stories and events from UNPAF in Sri Lanka and around the world.",
       "getInvolved": "Become a member, register your organization as a partner, or volunteer with UNPAF Sri Lanka.",
-      "leadership": "How UNPAF Sri Lanka is governed: Board of Directors, national officers, National Executive, departments and district coordinators.",
       "verify": "Check that a person holds an appointment with UNPAF Sri Lanka by scanning their QR code or entering their ID.",
-      "appointments": "How UNPAF Sri Lanka appoints Peace Ambassadors: standards, responsibilities and review.",
       "departments": "The 15 departments and programme areas of UNPAF Sri Lanka.",
       "governingBody": "The Board of Directors and national officers who govern UNPAF Sri Lanka.",
       "executiveCouncil": "The National Executive Council of UNPAF Sri Lanka: department directors, national coordinators and district coordinators."
@@ -68,10 +57,6 @@
     "homeLink": "UNPAF Sri Lanka home",
     "menu": "Menu",
     "language": "Language",
-    "searchLabel": "Search",
-    "searchPlaceholder": "Search...",
-    "logIn": "Log In",
-    "account": "My account",
     "orgName": "UNPAF Sri Lanka",
     "orgFull": "U.N. Peace Ambassador Foundation",
     "closeMenu": "Close menu",
@@ -120,10 +105,10 @@
     "heroImageAlt": "UNPAF Peace Ambassadors together at a gathering",
     "statsLabel": "UNPAF in numbers",
     "stats": {
-      "ambassadors": "Peace Ambassadors",
-      "countries": "Countries represented",
       "provinces": "Provinces served",
-      "launched": "Launched in Colombo"
+      "launched": "Launched in Colombo",
+      "departments": "Departments",
+      "districts": "Districts"
     },
     "whatEyebrow": "What we do",
     "whatTitle": "Building peace, one community at a time",
@@ -141,10 +126,6 @@
         "body": "Humanitarian and community projects with local partners in every province."
       }
     },
-    "ambassadorsEyebrow": "Our ambassadors",
-    "ambassadorsTitle": "Voices for peace",
-    "ambassadorsLead": "Leaders from Sri Lanka and around the world who give their time to promote peace and humanitarian service.",
-    "ambassadorsCta": "Meet all ambassadors",
     "newsEyebrow": "News & events",
     "newsTitle": "Latest from UNPAF",
     "newsCta": "All news & events",
@@ -196,75 +177,15 @@
       "Partnerships for the Goals"
     ],
     "eyebrow": "About us",
-    "leadershipEyebrow": "Leadership",
-    "leadershipTitle": "Board of Directors",
-    "leadershipCta": "See all ambassadors",
     "sdgEyebrow": "Global goals",
     "sdgLead": "Our work contributes to the 17 United Nations Sustainable Development Goals."
   },
   "ambassadors": {
     "title": "Ambassadors",
-    "board": "UNPAF Global Board",
-    "sriLanka": "Sri Lanka Ambassadors",
-    "sriLankaLead": "Peace Ambassadors serving communities across Sri Lanka.",
-    "sriLankaEmpty": "Profiles will be published once verified by UNPAF Sri Lanka.",
-    "international": "International Ambassadors",
-    "bioPending": "A biography will be published once supplied and approved by the ambassador.",
-    "back": "Back to Ambassadors",
-    "roles": {
-      "peaceAmbassador": "Peace Ambassador",
-      "unAmbassador": "Peace Ambassador to the United Nations",
-      "au6rgGovernor": "African Union 6RG Governor of Western Canada"
-    },
-    "countries": {
-      "canada": "Canada",
-      "hongKong": "Hong Kong",
-      "philippines": "Philippines",
-      "jamaica": "Jamaica",
-      "usa": "United States",
-      "india": "India",
-      "sriLanka": "Sri Lanka",
-      "southAfrica": "South Africa",
-      "thailand": "Thailand",
-      "tanzania": "Tanzania",
-      "pakistan": "Pakistan",
-      "saudiArabia": "Saudi Arabia",
-      "malaysia": "Malaysia",
-      "singapore": "Singapore",
-      "switzerland": "Switzerland",
-      "sweden": "Sweden",
-      "china": "China"
-    },
     "eyebrow": "Our people",
-    "filtersLabel": "Filter ambassadors",
-    "filters": {
-      "all": "All",
-      "board": "Global Board",
-      "sriLanka": "Sri Lanka",
-      "international": "International"
-    },
-    "tiers": {
-      "board": "UNPAF Global Board",
-      "sriLanka": "Sri Lanka",
-      "international": "International Peace Ambassador"
-    },
-    "search": "Search by name",
-    "allCountries": "All countries",
-    "country": "Country",
-    "count": "{count, plural, one {# ambassador} other {# ambassadors}}",
-    "empty": "No ambassadors match your search.",
-    "clear": "Clear filters",
-    "viewProfile": "View profile",
-    "role": "Role",
-    "group": "Group",
-    "whatIsTitle": "What is a Peace Ambassador?",
-    "whatIsBody": "UNPAF brings together dedicated leaders and Peace Ambassadors from around the world to promote peace, human rights awareness, responsible leadership and community development through education, collaboration and humanitarian service.",
-    "disclaimer": "Peace Ambassador appointments are service-oriented recognitions and responsibilities. They are not diplomatic appointments or official United Nations credentials.",
-    "appointmentTitle": "Appointment",
-    "appointmentPending": "Appointment details (ID, scope and term) will be published once confirmed by UNPAF Sri Lanka.",
-    "alsoServes": "Also serves UNPAF Sri Lanka as",
-    "appointmentsCta": "How ambassadors are appointed",
-    "verifyCta": "Verify an ambassador"
+    "verifyCta": "Verify an ambassador",
+    "lead": "Peace Ambassadors appointed by UNPAF Sri Lanka to promote peace, human dignity and community service across the country.",
+    "applyCta": "Apply to become an ambassador"
   },
   "youth": {
     "eventTitle": "UNPAF Youth Leadership Event",
@@ -416,17 +337,6 @@
       "body": "[The official indemnity disclaimer text will be published here once supplied by UNPAF Sri Lanka. Please do not submit until you have read it.]",
       "close": "Close"
     },
-    "upload": {
-      "choose": "Upload file",
-      "uploading": "Uploading…",
-      "uploaded": "Uploaded: {name}",
-      "remove": "Remove",
-      "signIn": "Sign in to upload documents online.",
-      "unavailable": "Online uploads are not enabled yet. Documents are verified in person.",
-      "failed": "The upload failed. Please try again.",
-      "tooLarge": "The file is larger than {size} MB.",
-      "badType": "Please choose a JPG, PNG, WEBP or PDF file."
-    },
     "errors": {
       "required": "This field is required.",
       "email": "Enter a valid email address.",
@@ -439,17 +349,16 @@
       "max": "Maximum {max} characters.",
       "nic": "Enter a valid NIC (e.g. 199012345678 or 901234567V) or passport number.",
       "provinceMismatch": "The selected district is not in this province.",
-      "consent": "Please accept the disclaimer to continue.",
-      "upload": "This upload could not be verified. Please upload the file again."
+      "consent": "Please accept the disclaimer to continue."
     },
     "api": {
       "invalid": "Please correct the highlighted fields.",
-      "storage_unconfigured": "Submissions are not available yet because the database is not configured. Nothing was saved.",
       "rate_limited": "Too many submissions. Please try again later.",
       "forbidden": "This request was blocked.",
       "bad_request": "Invalid request.",
-      "save_failed": "We could not save your submission. Please try again later.",
-      "network": "Network error. Please try again."
+      "network": "Network error. Please try again.",
+      "unavailable": "Online forms are not available yet. Please email us at",
+      "send_failed": "We could not send your form. Please try again later, or email us at"
     },
     "options": {
       "organization": {
@@ -585,8 +494,6 @@
         "emergencyName": "Emergency Contact Name",
         "emergencyNumber": "Emergency Contact Number",
         "relation": "Relation",
-        "photoUpload": "Upload Your Passport size photo",
-        "idUpload": "Upload Your National ID (NIC)",
         "nic": "NIC / Passport Number",
         "biography": "Write down your Biography & Inspire us with Social Achievements",
         "value": "What value you will add to UNPAF, if selected as Ambassador",
@@ -636,7 +543,6 @@
         "address": "Address of Organization",
         "district": "District",
         "province": "Province",
-        "logoUpload": "Upload Logo of Organization",
         "projects": "Can you tell us about the projects/Activities or Experiences of your Organization",
         "website": "Website of Organization",
         "facebook": "Facebook",
@@ -670,132 +576,8 @@
         "message": "Message"
       },
       "placeholders": {}
-    }
-  },
-  "search": {
-    "title": "Search",
-    "label": "Search",
-    "submit": "Search",
-    "results": "{count, plural, =0 {No results} one {# result} other {# results}} for “{query}”",
-    "page": "Page",
-    "kinds": {
-      "page": "Page",
-      "ambassador": "Ambassador",
-      "story": "Story",
-      "album": "Album",
-      "department": "Department",
-      "person": "Leadership"
-    }
-  },
-  "auth": {
-    "signInTitle": "Sign in",
-    "signUpTitle": "Create an account",
-    "signInIntro": "Sign in to track your applications and upload documents.",
-    "signUpIntro": "Create an account to apply, track your applications and upload documents.",
-    "google": "Continue with Google",
-    "or": "or",
-    "name": "Full name",
-    "email": "Email",
-    "password": "Password",
-    "passwordHint": "At least {min} characters.",
-    "signIn": "Sign in",
-    "signUp": "Create account",
-    "working": "Please wait…",
-    "haveAccount": "Already have an account? <link>Sign in</link>",
-    "noAccount": "New here? <link>Create an account</link>",
-    "forgot": "Forgot your password?",
-    "forgotTitle": "Reset your password",
-    "forgotIntro": "Enter your email and we'll send you a link to choose a new password.",
-    "sendReset": "Send reset link",
-    "resetSent": "If an account exists for that email, a reset link is on its way.",
-    "resetTitle": "Choose a new password",
-    "newPassword": "New password",
-    "savePassword": "Save password",
-    "resetDone": "Your password was changed. You can sign in now.",
-    "resetInvalid": "This reset link is invalid or has expired.",
-    "checkEmail": "We sent a verification link to {email}. Open it to activate your account.",
-    "verified": "Your email is verified. You can sign in now.",
-    "notConfigured": "Sign-in is not available yet because the database or authentication secret is not configured.",
-    "emailDisabled": "Email and password sign-in is not available yet. Please continue with Google.",
-    "googleDisabled": "Google sign-in is not configured yet.",
-    "nothingEnabled": "No sign-in method is configured yet.",
-    "signOut": "Sign out",
-    "errors": {
-      "invalid": "Incorrect email or password.",
-      "exists": "An account with this email already exists. Try signing in.",
-      "weak": "The password is too short.",
-      "unverified": "Please verify your email first. We sent you a new link.",
-      "rate": "Too many attempts. Please wait a moment and try again.",
-      "unknown": "Something went wrong. Please try again."
-    }
-  },
-  "account": {
-    "title": "My account",
-    "signedInAs": "Signed in as {email}",
-    "role": "Role: {role}",
-    "admin": "Open admin dashboard",
-    "applications": "My applications",
-    "none": "You have not submitted any applications yet.",
-    "submittedOn": "Submitted {date}"
-  },
-  "roles": {
-    "member": "Member",
-    "viewer": "Viewer",
-    "editor": "Editor",
-    "admin": "Administrator"
-  },
-  "admin": {
-    "title": "Admin dashboard",
-    "signedInAs": "Signed in as {name} ({role})",
-    "dbMissing": "The database is not configured (DATABASE_URL). Nothing can be listed or saved yet.",
-    "forbidden": "Your account does not have access to this area.",
-    "overview": "Overview",
-    "submissions": "Submissions",
-    "users": "Users",
-    "back": "Back",
-    "formNames": {
-      "join": "Membership applications",
-      "partners": "Partnership applications",
-      "contact": "Contact inquiries"
     },
-    "count": "{count, plural, =0 {None yet} one {# submission} other {# submissions}}",
-    "newCount": "{count} new",
-    "viewAll": "View all",
-    "columns": {
-      "received": "Received",
-      "name": "Name",
-      "email": "Email",
-      "status": "Status",
-      "language": "Language",
-      "role": "Role",
-      "joined": "Joined"
-    },
-    "empty": "No submissions yet.",
-    "status": {
-      "new": "New",
-      "reviewed": "Reviewed",
-      "accepted": "Accepted",
-      "rejected": "Rejected"
-    },
-    "changeStatus": "Change status",
-    "save": "Save",
-    "saved": "Saved.",
-    "delete": "Delete",
-    "confirmDelete": "Delete this submission permanently?",
-    "deleted": "Submission deleted.",
-    "detailTitle": "Submission details",
-    "attachment": "View file",
-    "attachmentMissing": "File storage is not configured.",
-    "pagination": "Page {page} of {pages}",
-    "older": "Older",
-    "newer": "Newer",
-    "changeRole": "Change role",
-    "ownRole": "You cannot change your own role.",
-    "roleSaved": "Role updated.",
-    "sections": {
-      "content": "Website content (ambassadors, events, gallery)",
-      "contentNote": "Content is managed in the code repository (src/data and messages/). A content editor can be added on the same database."
-    }
+    "documentsNote": "Please do not upload documents here. We will contact you to verify your identity documents."
   },
   "notFound": {
     "title": "Page not found",
@@ -956,9 +738,6 @@
     }
   },
   "leadership": {
-    "eyebrow": "About UNPAF Sri Lanka",
-    "title": "Leadership & governance",
-    "lead": "How UNPAF Sri Lanka is governed, who leads it, and how its departments and districts are organised.",
     "structureEyebrow": "Governance structure",
     "structureTitle": "How we are organised",
     "structureLead": "Five levels, each with a clear responsibility, as set out in our Constitution & Governance Manual.",
@@ -1010,10 +789,7 @@
     "viewId": "View ID & QR",
     "boardTitle": "Board of Directors",
     "boardBody": "The Board is responsible for lawful governance, strategic oversight, financial controls, risk oversight, compliance, major decisions, and protection of the organisation’s assets and reputation. It acts in good faith and in the organisation’s best interests.",
-    "boardEmpty": "Directors will be listed here once their appointments are confirmed.",
-    "executiveTitle": "National Executive",
     "executiveBody": "The National Executive coordinates approved plans, communicates Board decisions, supports departmental delivery, monitors district activity and escalates significant risks or issues.",
-    "executiveEmpty": "Members of the National Executive will be listed here once appointed.",
     "secretariatTitle": "Secretariat",
     "secretariatBody": "Led by the Secretary-General, the Secretariat maintains minutes, resolutions, registers, official correspondence, the reporting calendar and meeting notices.",
     "financeTitle": "Finance function",
@@ -1049,13 +825,8 @@
       }
     },
     "documentPending": "To be published",
-    "note": "Titles identify operational responsibilities. They do not by themselves confer legal powers beyond those granted by the Articles, Board resolutions, written delegations or applicable law.",
     "verifyTitle": "Verify an appointment",
     "verifyBody": "Every officer, director, coordinator and ambassador appointed by UNPAF Sri Lanka receives an ID with a QR code. Scan it or enter the ID to check that the appointment is genuine and current.",
-    "verifyCta": "Verify an ID",
-    "aboutCta": "Leadership & governance",
-    "globalNote": "UNPAF Sri Lanka is part of the global UN Peace Ambassador Foundation network.",
-    "globalCta": "Global board and ambassadors",
     "governingEyebrow": "About UNPAF Sri Lanka",
     "governingTitle": "Governing body",
     "governingLead": "The Board of Directors and the national officers govern UNPAF Sri Lanka, protect its mission and oversee its work.",
@@ -1114,9 +885,7 @@
     "notFoundTitle": "No record found",
     "notFoundBody": "We could not find {id} in our register. Check the ID and try again. If someone presented this ID to you, please let us know.",
     "report": "Report a concern",
-    "ambassadorProfile": "Ambassador profile",
-    "leadershipLink": "Leadership & governance",
-    "disclaimer": "Appointments are service-oriented responsibilities within UNPAF Sri Lanka. They are not diplomatic appointments or United Nations credentials."
+    "leadershipLink": "Leadership & governance"
   },
   "departments": {
     "eyebrow": "What we do",
@@ -1284,7 +1053,6 @@
   "appointments": {
     "eyebrow": "Peace Ambassadors",
     "title": "Ambassador appointments",
-    "lead": "Peace Ambassador appointments are service-oriented recognitions and responsibilities, not diplomatic appointments or official United Nations credentials.",
     "standardsTitle": "Appointment standards",
     "standards": [
       "Verified identity and contact details.",
@@ -1298,9 +1066,6 @@
     "responsibilitiesTitle": "Ambassador responsibilities",
     "responsibilities": "Promote peaceful coexistence, human dignity, cooperation and community service; represent UNPAF only within written authorisation; avoid false claims of diplomatic or UN status; report activities; disclose conflicts; protect beneficiaries; and refrain from fundraising or commitments without authorisation.",
     "reviewTitle": "Appointment review",
-    "review": "Appointments may be reviewed, suspended or revoked following documented reasons and fair procedures, including an opportunity to respond where appropriate.",
-    "concernTitle": "Concerned about someone claiming to represent us?",
-    "concernBody": "Check their ID in our register. If it is not listed, or the details do not match, please contact us.",
-    "concernCta": "Report a concern"
+    "review": "Appointments may be reviewed, suspended or revoked following documented reasons and fair procedures, including an opportunity to respond where appropriate."
   }
 }

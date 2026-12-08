@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { isDepartmentId } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
-import { publicFeatures } from "@/lib/env";
+import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/join", "join");
@@ -15,8 +15,8 @@ export default async function JoinPage({ searchParams }: PageProps<"/[locale]/jo
   const t = await getTranslations("join");
   const ti = await getTranslations("involve");
   const tc = await getTranslations("common");
+  const tf = await getTranslations("forms");
   const list = loose(t).list;
-  const f = publicFeatures();
   // Links such as /join?interest=volunteer&department=youth pre-fill the form.
   const sp = await searchParams;
   const initial: Record<string, string> = {};
@@ -60,12 +60,13 @@ export default async function JoinPage({ searchParams }: PageProps<"/[locale]/jo
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 rounded-lg bg-un-50 p-3 text-sm text-un-950">{tf("documentsNote")}</p>
             </div>
             <ButtonLink href="/partners" variant="secondary" className="w-full">
               {t("partnerCta")}
             </ButtonLink>
           </aside>
-          <DynamicForm id="join" features={{ uploads: f.uploads, auth: f.auth }} initial={Object.keys(initial).length ? initial : undefined} />
+          <DynamicForm id="join" email={site.email} initial={Object.keys(initial).length ? initial : undefined} />
         </div>
       </Section>
     </>

@@ -22,7 +22,6 @@ export type FieldType =
   | "radio"
   | "checkboxes"
   | "consent"
-  | "upload"
   // Presentation only (never submitted):
   | "heading"
   | "disclaimer";
@@ -44,8 +43,6 @@ export interface FieldDef {
   past?: boolean;
   /** Only render/validate when another field has a given value. */
   showIf?: { field: string; equals: string };
-  /** Upload kind: decides allowed file types. */
-  accept?: "image" | "document";
 }
 
 export const formIds = ["join", "partners", "contact"] as const;
@@ -128,8 +125,6 @@ export const forms: Record<FormId, FormDef> = {
       { name: "emergencyNumber", type: "tel", required: true },
       { name: "relation", type: "text", required: true, max: 60 },
       { name: "identity", type: "heading" },
-      { name: "photoUpload", type: "upload", accept: "image" },
-      { name: "idUpload", type: "upload", accept: "document" },
       { name: "nic", type: "text", required: true, max: 12, pattern: { regex: NIC_OR_PASSPORT, code: "nic" } },
       { name: "biography", type: "textarea", required: true, wide: true, max: 3000 },
       { name: "value", type: "textarea", required: true, wide: true, max: 2000 },
@@ -157,7 +152,6 @@ export const forms: Record<FormId, FormDef> = {
       { name: "email", type: "email", required: true, max: 160 },
       { name: "address", type: "text", required: true, max: 300 },
       ...location,
-      { name: "logoUpload", type: "upload", accept: "image", wide: true },
       { name: "projects", type: "textarea", required: true, wide: true, max: 3000 },
       { name: "social", type: "heading" },
       { name: "website", type: "url", max: 200 },

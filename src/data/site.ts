@@ -12,6 +12,8 @@ export const site = {
     "V6X 0J8. CANADA",
   ],
   hqContact: { phone: "+236 867 1549", email: "H.E.Anba@unpaf.info" },
+  /** PLACEHOLDER: replace with the Sri Lanka office email. Shown on forms and in the footer. */
+  email: "H.E.Anba@unpaf.info",
   /** Year UNPAF launched in Sri Lanka (Colombo, 3 November 2023). */
   launchedInSriLanka: 2023,
   provinces: 9,
@@ -55,7 +57,6 @@ export const publicPaths = [
   "/about/governing-body",
   "/about/executive-council",
   "/ambassadors",
-  "/ambassadors/appointments",
   "/programmes",
   "/news",
   "/gallery",

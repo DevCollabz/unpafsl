@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { site } from "@/data/site";
-import { publicFeatures } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/contact", "contact");
@@ -14,7 +13,6 @@ export const generateMetadata = () => pageMetadata("/contact", "contact");
 export default async function ContactPage() {
   const t = await getTranslations("contact");
   const tc = await getTranslations("common");
-  const f = publicFeatures();
   const row = "flex gap-3 text-slate-700";
   const icon = "mt-0.5 size-5 shrink-0 text-un-700";
 
@@ -77,7 +75,7 @@ export default async function ContactPage() {
             </div>
             <MapBox query="Sri Lanka" label={tc("openMap")} className="h-36 rounded-xl border border-slate-200" />
           </aside>
-          <DynamicForm id="contact" features={{ uploads: f.uploads, auth: f.auth }} />
+          <DynamicForm id="contact" email={site.email} />
         </div>
       </Section>
     </>

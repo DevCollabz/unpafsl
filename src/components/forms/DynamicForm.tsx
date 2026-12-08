@@ -8,17 +8,10 @@ import { provinceDistricts, provinceOf, type Province } from "@/data/regions";
 import { loose } from "@/i18n/loose";
 import { forms, type FieldDef, type FormId } from "@/lib/forms/definitions";
 import { splitMulti, validate, type FieldError, type FieldErrors } from "@/lib/forms/validate";
-import { UploadField } from "./UploadField";
-
-export interface FormFeatures {
-  uploads: boolean;
-  auth: boolean;
-}
-
-type ApiCode = "invalid" | "storage_unconfigured" | "rate_limited" | "forbidden" | "bad_request" | "save_failed" | "network";
+type ApiCode = "invalid" | "unavailable" | "rate_limited" | "forbidden" | "bad_request" | "send_failed" | "network";
 
 /** Renders a form definition: translated labels, options and errors, client + server validation. */
-export function DynamicForm({ id, features, initial }: { id: FormId; features: FormFeatures; initial?: Record<string, string> }) {
+export function DynamicForm({ id, initial, email }: { id: FormId; initial?: Record<string, string>; /** Shown when the form cannot be sent. */ email: string }) {
   const def = forms[id];
   const locale = useLocale();
   const t = loose(useTranslations("forms"));
@@ -63,7 +56,7 @@ export function DynamicForm({ id, features, initial }: { id: FormId; features: F
     e.preventDefault();
     const honeypot = (new FormData(e.currentTarget).get("company_fax") as string) || "";
     // Client-side check for fast feedback; the server validates everything again.
-    const { errors: errs } = validate(def, values, { verifyUpload: () => true });
+    const { errors: errs } = validate(def, values);
     setErrors(errs);
     if (Object.keys(errs).length) {
       setStatus("error");
@@ -79,7 +72,7 @@ export function DynamicForm({ id, features, initial }: { id: FormId; features: F
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, company_fax: honeypot, locale }),
       });
-      const json = await res.json().catch(() => ({ ok: false, code: "save_failed" }));
+      const json = await res.json().catch(() => ({ ok: false, code: "send_failed" }));
       if (json.ok) {
         setStatus("done");
         setValues({});
@@ -87,7 +80,7 @@ export function DynamicForm({ id, features, initial }: { id: FormId; features: F
       }
       setErrors(json.fields ?? {});
       setStatus("error");
-      setApiCode((json.code as ApiCode) ?? "save_failed");
+      setApiCode((json.code as ApiCode) ?? "send_failed");
     } catch {
       setStatus("error");
       setApiCode("network");
@@ -115,22 +108,6 @@ export function DynamicForm({ id, features, initial }: { id: FormId; features: F
           <h3 key={f.name} className={`${span} border-t border-slate-200 pt-6 text-lg first:border-0 first:pt-0`}>
             {t(`${id}.headings.${f.name}`)}
           </h3>
-        );
-      case "upload":
-        return (
-          <div key={f.name} className={span}>
-            <UploadField
-              id={fid}
-              label={label(f)}
-              required={f.required}
-              kind={f.accept ?? "document"}
-              value={values[f.name] ?? ""}
-              onChange={(v) => set(f.name, v)}
-              error={err}
-              uploadsEnabled={features.uploads}
-              authEnabled={features.auth}
-            />
-          </div>
         );
       case "disclaimer":
         return (
@@ -265,6 +242,14 @@ export function DynamicForm({ id, features, initial }: { id: FormId; features: F
           {status === "error" && apiCode && (
             <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
               {t(`api.${apiCode}`)}
+              {(apiCode === "unavailable" || apiCode === "send_failed") && (
+                <>
+                  {" "}
+                  <a href={`mailto:${email}`} className="font-semibold underline">
+                    {email}
+                  </a>
+                </>
+              )}
             </p>
           )}
           <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "mt-8 w-full sm:w-auto")}>

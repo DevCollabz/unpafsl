@@ -1,11 +1,11 @@
 import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { PersonCard } from "@/components/leadership/PersonCard";
+import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { holderOf, nationalOfficers } from "@/data/leadership";
+import { holdersOf, nationalOfficers } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
 import { pageMetadata } from "@/lib/seo";
 
@@ -89,18 +89,10 @@ export default async function AboutPage() {
           lead={tl("officersLead")}
           action={<ButtonLink href="/about/governing-body">{tl("governingTitle")}</ButtonLink>}
         />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {nationalOfficers.map((office) => (
-            <li key={office}>
-              <PersonCard compact office={tl(`offices.${office}`)} person={holderOf(office)} vacantLabel={tl("vacant")} />
-            </li>
+            <PeopleGrid key={office} columns="" office={tl(`offices.${office}`)} people={holdersOf(office)} />
           ))}
-        </ul>
-        <div className="mt-8 flex flex-col gap-3 rounded-xl bg-un-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-un-950">{tl("globalNote")}</p>
-          <ButtonLink href="/ambassadors" variant="secondary" className="shrink-0">
-            {tl("globalCta")}
-          </ButtonLink>
         </div>
       </Section>
 

@@ -33,8 +33,6 @@ export async function PersonCard({
   person?: Appointment;
   duty?: string;
   vacantLabel: string;
-  /** Kept for existing callers; the label now comes from messages. */
-  viewIdLabel?: string;
   compact?: boolean;
   /** Department colour for the eyebrow bar. */
   accent?: string;
@@ -67,6 +65,7 @@ export async function PersonCard({
   const tv = await getTranslations("verify");
   const tc = await getTranslations("common");
   const code = idToCode(person.id);
+  const role = person.title ?? office;
   const url = `${env.siteUrl}/verify/${code}`;
   const qrSvg = await QRCode.toString(url, { type: "svg", errorCorrectionLevel: "M", margin: 1, color: { dark: "#072538", light: "#ffffff" } });
 
@@ -78,7 +77,7 @@ export async function PersonCard({
           {person.photo ? <Image src={person.photo} alt="" fill sizes="64px" className="object-cover object-top" /> : initials(person.name)}
         </span>
         <div className="min-w-0">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-un-600">{office}</p>
+          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-un-600">{role}</p>
           <h3 className="mt-1 text-base leading-snug group-hover:text-un-700">{person.name}</h3>
           {person.credentials && <p className="mt-0.5 text-xs text-slate-500">{person.credentials}</p>}
         </div>
@@ -92,7 +91,7 @@ export async function PersonCard({
         </span>
       </div>
       <IdCardDialog
-        data={{ id: person.id, code, name: person.name, office, credentials: person.credentials, photo: person.photo, qrSvg, url }}
+        data={{ id: person.id, code, name: person.name, office: role, credentials: person.credentials, photo: person.photo, qrSvg, url }}
         labels={{
           open: t("cardFor", { name: person.name }),
           register: tv("register"),

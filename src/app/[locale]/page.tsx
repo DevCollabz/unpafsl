@@ -1,14 +1,14 @@
 import { ArrowRight, BookOpen, HandHeart, Handshake, HeartHandshake, Sparkles, UserPlus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { AmbassadorCard } from "@/components/ambassadors/AmbassadorCard";
-import { toViews } from "@/components/ambassadors/view";
+import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { StoryCard } from "@/components/news/StoryCard";
 import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { ambassadors, rosterStats } from "@/data/ambassadors";
 import { albums } from "@/data/gallery";
+import { departmentIds, holdersOf, nationalOfficers } from "@/data/leadership";
+import { districts } from "@/data/regions";
 import { sortedStories } from "@/data/news";
 import { involvePaths, site } from "@/data/site";
 import { loose } from "@/i18n/loose";
@@ -19,8 +19,6 @@ export const generateMetadata = () => pageMetadata("/");
 
 const pillarIcons = { education: BookOpen, youth: Sparkles, service: HeartHandshake } as const;
 const involveIcons = { member: UserPlus, partner: Handshake, volunteer: HandHeart } as const;
-/** People shown in the home spotlight (Board chair, a Sri Lanka ambassador, two board members). */
-const SPOTLIGHT = ["his-excellency-dr-anba-kunjayah", "dr-b-h-saiyadeen", "joy-case", "dr-jay-lees"];
 
 export default async function HomePage() {
   const t = await getTranslations("home");
@@ -28,16 +26,14 @@ export default async function HomePage() {
   const tn = await getTranslations("news");
   const tg = loose(await getTranslations("gallery"));
   const tc = await getTranslations("common");
-
-  const stats = rosterStats();
-  const spotlight = await toViews(ambassadors.filter((a) => SPOTLIGHT.includes(a.slug)).sort((a, b) => SPOTLIGHT.indexOf(a.slug) - SPOTLIGHT.indexOf(b.slug)));
+  const tl = await getTranslations("leadership");
   const [lead, ...rest] = await storyViews(
     [sortedStories.find((s) => s.featured && s.sriLanka) ?? sortedStories[0], ...sortedStories.filter((s) => !(s.featured && s.sriLanka))].slice(0, 3),
   );
 
   const figures = [
-    { value: stats.ambassadors, label: t("stats.ambassadors") },
-    { value: stats.countries, label: t("stats.countries") },
+    { value: departmentIds.length, label: t("stats.departments") },
+    { value: districts.length, label: t("stats.districts") },
     { value: site.provinces, label: t("stats.provinces") },
     { value: site.launchedInSriLanka, label: t("stats.launched") },
   ];
@@ -101,22 +97,20 @@ export default async function HomePage() {
       {/* Ambassadors spotlight */}
       <Section tone="muted">
         <SectionHeading
-          eyebrow={t("ambassadorsEyebrow")}
-          title={t("ambassadorsTitle")}
-          lead={t("ambassadorsLead")}
+          eyebrow={tl("officersEyebrow")}
+          title={tl("officersTitle")}
+          lead={tl("officersLead")}
           action={
-            <ButtonLink href="/ambassadors" variant="secondary">
-              {t("ambassadorsCta")}
+            <ButtonLink href="/about/governing-body" variant="secondary">
+              {tl("governingTitle")}
             </ButtonLink>
           }
         />
-        <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-          {spotlight.map((a) => (
-            <li key={a.slug} className="flex [&>article]:w-full">
-              <AmbassadorCard a={a} />
-            </li>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {nationalOfficers.map((office) => (
+            <PeopleGrid key={office} columns="" office={tl(`offices.${office}`)} people={holdersOf(office)} />
           ))}
-        </ul>
+        </div>
       </Section>
 
       {/* News & events */}

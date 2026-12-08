@@ -2,12 +2,12 @@ import { ArrowLeft, Check, ClipboardCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { departmentIcons } from "@/components/leadership/departments";
-import { PersonCard } from "@/components/leadership/PersonCard";
+import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { StoryCard } from "@/components/news/StoryCard";
 import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { departmentColor, departmentIds, holderOf, isDepartmentId } from "@/data/leadership";
+import { departmentColor, departmentIds, holdersOf, isDepartmentId } from "@/data/leadership";
 import { sortedStories } from "@/data/news";
 import { Link } from "@/i18n/navigation";
 import { loose } from "@/i18n/loose";
@@ -30,7 +30,6 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
   const { department: id } = await params;
   if (!isDepartmentId(id)) notFound();
   const t = await getTranslations("departments");
-  const tl = await getTranslations("leadership");
   const tp = await getTranslations("programmes");
   const tn = await getTranslations("news");
   const tc = await getTranslations("common");
@@ -91,13 +90,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
           </div>
 
           <aside className="space-y-6">
-            <div>
-              <PersonCard
-                office={t("director")}
-                person={holderOf("departmentDirector", { department: id })}
-                vacantLabel={tl("vacant")}
-              />
-            </div>
+            <PeopleGrid columns="" compact={false} accent={color} office={t("director")} people={holdersOf("departmentDirector", { department: id })} />
             <div className="rounded-xl bg-un-50 p-6">
               <div className="flex items-center gap-2">
                 <ClipboardCheck aria-hidden className="size-5 text-un-700" />

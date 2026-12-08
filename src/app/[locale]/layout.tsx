@@ -7,7 +7,7 @@ import "../globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { isLocale, routing } from "@/i18n/routing";
-import { env, publicFeatures } from "@/lib/env";
+import { env } from "@/lib/env";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], weight: ["400", "500", "600", "700"], variable: "--font-noto-sinhala", display: "swap" });
@@ -42,7 +42,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <a href="#main" className="sr-only z-50 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:rounded-md focus:bg-white focus:p-3 focus:shadow">
             {t("skip")}
           </a>
-          <Header authEnabled={publicFeatures().auth} />
+          <Header />
           <main id="main" className="flex-1">
             {children}
           </main>

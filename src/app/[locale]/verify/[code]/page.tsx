@@ -117,11 +117,6 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
           </div>
 
           <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 px-6 py-4 text-sm md:px-9">
-            {a.ambassador && (
-              <Link href={`/ambassadors/${a.ambassador}`} className="font-semibold text-un-700 hover:underline">
-                {t("ambassadorProfile")}
-              </Link>
-            )}
             <Link href="/about/governing-body" className="font-semibold text-un-700 hover:underline">
               {t("leadershipLink")}
             </Link>
@@ -131,7 +126,6 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
           </footer>
         </article>
 
-        <p className="mt-6 text-center text-sm text-slate-500">{t("disclaimer")}</p>
         <div className="mt-10 flex flex-col items-center gap-3">
           <VerifyForm id="verify-again" />
           <ButtonLink href="/verify" variant="ghost" size="sm">

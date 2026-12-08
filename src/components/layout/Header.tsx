@@ -1,29 +1,14 @@
 "use client";
 
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { Emblem } from "@/components/ui/Emblem";
 import { aboutMenu, mainNav } from "@/data/site";
 import { Link, usePathname } from "@/i18n/navigation";
-import { localizedPath, type Locale } from "@/i18n/routing";
-import { AccountLink } from "./AccountLink";
+import type { Locale } from "@/i18n/routing";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-
-function SearchForm({ id, className = "" }: { id: string; className?: string }) {
-  const t = useTranslations("header");
-  const locale = useLocale() as Locale;
-  return (
-    <form action={localizedPath(locale, "/search")} role="search" className={`relative ${className}`}>
-      <label htmlFor={id} className="sr-only">
-        {t("searchLabel")}
-      </label>
-      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-      <input id={id} name="q" type="search" maxLength={100} placeholder={t("searchPlaceholder")} className="input h-10 pl-9" />
-    </form>
-  );
-}
 
 /**
  * Locales whose menu labels are too long for one row beside the logo get the
@@ -31,7 +16,7 @@ function SearchForm({ id, className = "" }: { id: string; className?: string }) 
  */
 const STACKED_NAV: readonly Locale[] = ["ta"];
 
-export function Header({ authEnabled }: { authEnabled: boolean }) {
+export function Header() {
   const locale = useLocale() as Locale;
   const stacked = STACKED_NAV.includes(locale);
   const t = useTranslations("header");
@@ -113,10 +98,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
       <div className="hidden bg-un-900 text-un-50 md:block">
         <div className="container-page flex h-9 items-center justify-between text-[0.8125rem]">
           <p className="truncate">{t("orgFull")} · {t("country")}</p>
-          <div className="flex items-center gap-5">
-            <LanguageSwitcher tone="dark" />
-            <AccountLink authEnabled={authEnabled} tone="dark" />
-          </div>
+          <LanguageSwitcher tone="dark" />
         </div>
       </div>
 
@@ -134,9 +116,6 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
         {!stacked && desktopNav}
 
         <div className="flex items-center gap-2">
-          <Link href="/search" aria-label={t("searchLabel")} className="hidden size-10 items-center justify-center rounded-lg text-slate-600 hover:bg-un-50 hover:text-un-800 xl:flex">
-            <Search aria-hidden className="size-5" />
-          </Link>
           <Link href="/get-involved" className={buttonClass("primary", "md", "whitespace-nowrap max-sm:hidden")}>
             {t("getInvolved")}
           </Link>
@@ -164,8 +143,7 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
       {open && (
         <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-slate-200 bg-white md:top-[108px] xl:hidden">
           <div className="container-page py-5">
-            <SearchForm id="mobile-search" />
-            <nav aria-label="Mobile" className="mt-4">
+            <nav aria-label="Mobile">
               <ul className="divide-y divide-slate-100">
                 {mainNav.map((item) => (
                   <li key={item.href}>
@@ -198,9 +176,8 @@ export function Header({ authEnabled }: { authEnabled: boolean }) {
             <Link href="/get-involved" className={buttonClass("primary", "lg", "mt-6 w-full")}>
               {t("getInvolved")}
             </Link>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+            <div className="mt-6 border-t border-slate-100 pt-5">
               <LanguageSwitcher />
-              <AccountLink authEnabled={authEnabled} />
             </div>
           </div>
         </div>

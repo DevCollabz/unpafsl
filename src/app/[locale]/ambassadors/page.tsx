@@ -1,31 +1,30 @@
-import { Info, ShieldCheck } from "lucide-react";
+import { Check, Scale, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { AmbassadorDirectory } from "@/components/ambassadors/AmbassadorDirectory";
+import { PeopleGrid } from "@/components/leadership/PeopleGrid";
+import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { ButtonLink } from "@/components/ui/Button";
-import { toViews } from "@/components/ambassadors/view";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Section } from "@/components/ui/Section";
-import { ambassadors } from "@/data/ambassadors";
+import { Section, SectionHeading } from "@/components/ui/Section";
+import { holdersOf } from "@/data/leadership";
+import { loose } from "@/i18n/loose";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/ambassadors", "ambassadors");
 
+/** Sri Lanka's Peace Ambassadors and how they are appointed (manual section 7). */
 export default async function AmbassadorsPage() {
   const t = await getTranslations("ambassadors");
+  const tp = await getTranslations("appointments");
+  const tl = await getTranslations("leadership");
   const tc = await getTranslations("common");
-  const people = await toViews(ambassadors);
+  const list = loose(tp).list;
 
   return (
     <>
-      <PageHeader
-        eyebrow={t("eyebrow")}
-        title={t("title")}
-        lead={t("whatIsBody")}
-        crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: t("title") }]}
-      >
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: t("title") }]}>
         <div className="mt-7 flex flex-wrap gap-3">
-          <ButtonLink href="/ambassadors/appointments" variant="onDark">
-            {t("appointmentsCta")}
+          <ButtonLink href="/join" variant="onDark">
+            {t("applyCta")}
           </ButtonLink>
           <ButtonLink href="/verify" variant="onDarkOutline">
             <ShieldCheck aria-hidden className="size-4" />
@@ -33,13 +32,41 @@ export default async function AmbassadorsPage() {
           </ButtonLink>
         </div>
       </PageHeader>
+
       <Section>
-        <p className="mb-8 flex gap-3 rounded-xl border-l-4 border-un-500 bg-un-50 p-4 text-sm text-un-950">
-          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-un-700" />
-          {t("disclaimer")}
-        </p>
-        <AmbassadorDirectory people={people} />
+        <PeopleGrid columns="sm:grid-cols-2 lg:grid-cols-4" office={tl("offices.peaceAmbassador")} people={holdersOf("peaceAmbassador")} />
       </Section>
+
+      <Section tone="muted" id="appointments" className="scroll-mt-20">
+        <SectionHeading eyebrow={tp("eyebrow")} title={tp("title")} />
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+          <div>
+            <h3 className="text-xl">{tp("standardsTitle")}</h3>
+            <ol className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+              {list("standards").map((s, i) => (
+                <li key={s} className="flex gap-4 py-3.5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-un-800 ring-1 ring-slate-200">{i + 1}</span>
+                  <span className="text-slate-700">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="space-y-5">
+            <article className="rounded-xl border border-slate-200 bg-white p-6">
+              <Check aria-hidden className="size-6 text-un-700" />
+              <h3 className="mt-3 text-lg">{tp("responsibilitiesTitle")}</h3>
+              <p className="mt-2 text-slate-600">{tp("responsibilities")}</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-6">
+              <Scale aria-hidden className="size-6 text-un-700" />
+              <h3 className="mt-3 text-lg">{tp("reviewTitle")}</h3>
+              <p className="mt-2 text-slate-600">{tp("review")}</p>
+            </article>
+          </div>
+        </div>
+      </Section>
+
+      <VerifyBand id="ambassadors-verify" />
     </>
   );
 }

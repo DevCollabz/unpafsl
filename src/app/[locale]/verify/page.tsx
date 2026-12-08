@@ -29,7 +29,6 @@ export default async function VerifyPage({ params, searchParams }: PageProps<"/[
       <Section narrow>
         <h2 className="text-2xl">{t("howTitle")}</h2>
         <p className="mt-3 text-slate-600">{t("howBody")}</p>
-        <p className="mt-8 rounded-xl border-l-4 border-un-500 bg-un-50 p-5 text-sm text-un-950">{t("disclaimer")}</p>
       </Section>
     </>
   );

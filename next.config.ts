@@ -13,11 +13,7 @@ const moved = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    // Google profile pictures for signed-in users.
-    remotePatterns: [{ protocol: "https", hostname: "lh3.googleusercontent.com" }],
-  },
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return moved.flatMap(([from, to]) => [
       { source: from, destination: to, permanent: true },

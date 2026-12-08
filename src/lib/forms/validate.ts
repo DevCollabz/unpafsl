@@ -17,8 +17,7 @@ export type ErrorCode =
   | "max"
   | "nic"
   | "provinceMismatch"
-  | "consent"
-  | "upload";
+  | "consent";
 
 export interface FieldError {
   code: ErrorCode;
@@ -43,8 +42,6 @@ function isRealDate(v: string) {
 }
 
 export interface ValidateOptions {
-  /** Checks an upload value (a signed reference). Missing = uploads not accepted. */
-  verifyUpload?: (value: string) => boolean;
   now?: Date;
 }
 
@@ -76,7 +73,6 @@ export function validate(def: FormDef, input: Record<string, unknown>, opts: Val
     else if ((f.type === "select" || f.type === "radio") && !f.options?.includes(v)) error = { code: "option" };
     else if (f.type === "checkboxes" && !splitMulti(v).every((x) => f.options?.includes(x))) error = { code: "options" };
     else if (f.type === "consent" && v !== "true") error = { code: "consent" };
-    else if (f.type === "upload" && !(opts.verifyUpload?.(v) ?? false)) error = { code: "upload" };
     else if (f.pattern && !f.pattern.regex.test(v)) error = { code: f.pattern.code };
 
     if (error) errors[f.name] = error;

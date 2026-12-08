@@ -106,8 +106,4 @@ describe("validate", () => {
     expect(validate(forms.partners, { ...base, registered: "yes" }, { now }).errors.registrationNumber?.code).toBe("required");
   });
 
-  it("rejects upload values that cannot be verified", () => {
-    const { errors } = validate(forms.join, { ...validJoin, photoUpload: "forged" }, { now, verifyUpload: () => false });
-    expect(errors.photoUpload?.code).toBe("upload");
-  });
 });

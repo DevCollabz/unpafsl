@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ambassadors, rosterStats } from "@/data/ambassadors";
+import { appointments, departmentIds } from "@/data/leadership";
 import { albums } from "@/data/gallery";
 import { splitEvents, stories } from "@/data/news";
 import { forms } from "@/lib/forms/definitions";
@@ -31,14 +31,15 @@ describe("translations", () => {
 });
 
 describe("content files", () => {
-  it("ambassador slugs are unique and photos and flags exist", () => {
-    expect(new Set(ambassadors.map((a) => a.slug)).size).toBe(ambassadors.length);
-    for (const a of ambassadors) {
+  it("appointment IDs are unique, well formed, and photos exist", () => {
+    const ids = appointments.map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const a of appointments) {
+      expect(a.id, a.id).toMatch(/^UNPAFLK\/[A-Z]{2}\/\d{4}\/\d{3}$/);
       if (a.photo) expect(publicFile(a.photo), a.photo).toBe(true);
-      if (a.flag) expect(publicFile(a.flag.src), a.flag.src).toBe(true);
+      if (a.department) expect(departmentIds).toContain(a.department);
     }
   });
-
   it("story and album images exist and links resolve", () => {
     for (const s of stories) {
       if (s.image) expect(publicFile(s.image), s.image).toBe(true);
@@ -49,12 +50,6 @@ describe("content files", () => {
       for (const p of a.photos) expect(publicFile(p.src), p.src).toBe(true);
       if (a.story) expect(stories.some((s) => s.slug === a.story)).toBe(true);
     }
-  });
-
-  it("computes stats from the roster", () => {
-    const s = rosterStats();
-    expect(s.ambassadors).toBe(ambassadors.length);
-    expect(s.countries).toBeGreaterThan(10);
   });
 
   it("splits events by end date", () => {

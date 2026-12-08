@@ -1,12 +1,12 @@
 import { ArrowRight, FileText, Landmark } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { PersonCard } from "@/components/leadership/PersonCard";
+import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { governanceLevels, holderOf, holdersOf, nationalOfficers, type GovernanceLevel } from "@/data/leadership";
+import { governanceLevels, holdersOf, nationalOfficers, type GovernanceLevel } from "@/data/leadership";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,12 +22,11 @@ const levelHref: Record<GovernanceLevel, string> = {
 };
 const documents = ["constitution", "annualReport", "financials", "registration"] as const;
 
-/** Governing body: Board of Directors and the national officers (manual sections 1, 4 and 5). */
+/** Governing body: national officers and the Board of Directors (manual sections 1, 4 and 5). */
 export default async function GoverningBodyPage() {
   const t = await getTranslations("leadership");
   const tc = await getTranslations("common");
   const ta = await getTranslations("about");
-  const board = holdersOf("boardDirector");
 
   return (
     <>
@@ -37,6 +36,26 @@ export default async function GoverningBodyPage() {
         lead={t("governingLead")}
         crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: ta("title"), href: "/about" }, { label: t("governingTitle") }]}
       />
+
+      {/* National officers */}
+      <Section id="officers" className="scroll-mt-20">
+        <SectionHeading eyebrow={t("officersEyebrow")} title={t("officersTitle")} lead={t("officersLead")} />
+        <div className="grid gap-5 md:grid-cols-2">
+          {nationalOfficers.map((office) => (
+            <PeopleGrid key={office} compact={false} columns="" office={t(`offices.${office}`)} people={holdersOf(office)} duty={t(`duties.${office}`)} />
+          ))}
+        </div>
+      </Section>
+
+      {/* Board of Directors */}
+      <Section tone="muted" id="board" className="scroll-mt-20">
+        <div className="mb-10 max-w-3xl">
+          <Landmark aria-hidden className="size-8 text-un-700" />
+          <h2 className="mt-4 text-3xl md:text-[2.5rem]">{t("boardTitle")}</h2>
+          <p className="mt-4 text-lg text-slate-600">{t("boardBody")}</p>
+        </div>
+        <PeopleGrid office={t("offices.boardDirector")} people={holdersOf("boardDirector")} vacantLabel={t("toBeAnnounced")} />
+      </Section>
 
       {/* Structure */}
       <Section>
@@ -58,42 +77,6 @@ export default async function GoverningBodyPage() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      {/* National officers */}
-      <Section tone="muted" id="officers" className="scroll-mt-20">
-        <SectionHeading eyebrow={t("officersEyebrow")} title={t("officersTitle")} lead={t("officersLead")} />
-        <ul className="grid gap-5 md:grid-cols-2">
-          {nationalOfficers.map((office) => (
-            <li key={office}>
-              <PersonCard office={t(`offices.${office}`)} person={holderOf(office)} duty={t(`duties.${office}`)} vacantLabel={t("vacant")} />
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-3xl text-sm text-slate-500">{t("note")}</p>
-      </Section>
-
-      {/* Board of Directors */}
-      <Section id="board" className="scroll-mt-20">
-        <div className="mb-10 max-w-3xl">
-          <Landmark aria-hidden className="size-8 text-un-700" />
-          <h2 className="mt-4 text-3xl md:text-[2.5rem]">{t("boardTitle")}</h2>
-          <p className="mt-4 text-lg text-slate-600">{t("boardBody")}</p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {board.length > 0 ? (
-            board.map((p) => (
-              <li key={p.id}>
-                <PersonCard compact office={t("offices.boardDirector")} person={p} vacantLabel={t("vacant")} />
-              </li>
-            ))
-          ) : (
-            <li className="sm:col-span-2 lg:col-span-3">
-              <PersonCard compact office={t("offices.boardDirector")} vacantLabel={t("toBeAnnounced")} />
-              <p className="mt-2 text-sm text-slate-500">{t("boardEmpty")}</p>
-            </li>
-          )}
-        </ul>
       </Section>
 
       {/* Secretariat and finance */}
