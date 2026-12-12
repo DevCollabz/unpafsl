@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Inter, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
+import { Abhaya_Libre, Gemunu_Libre, Inter, Noto_Sans_Tamil } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/layout/Footer";
@@ -10,7 +10,9 @@ import { isLocale, routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], weight: ["400", "500", "600", "700"], variable: "--font-noto-sinhala", display: "swap" });
+// Sinhala: Abhaya Libre for reading text, Gemunu Libre for headings.
+const sinhalaText = Abhaya_Libre({ subsets: ["sinhala"], weight: ["400", "500", "700"], variable: "--font-abhaya", display: "swap" });
+const sinhalaDisplay = Gemunu_Libre({ subsets: ["sinhala"], variable: "--font-gemunu", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "500", "600", "700"], variable: "--font-noto-tamil", display: "swap" });
 
 export function generateStaticParams() {
@@ -36,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations("common");
 
   return (
-    <html lang={locale} className={`${inter.variable} ${sinhala.variable} ${tamil.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${sinhalaText.variable} ${sinhalaDisplay.variable} ${tamil.variable}`}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <a href="#main" className="sr-only z-50 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:rounded-md focus:bg-white focus:p-3 focus:shadow">

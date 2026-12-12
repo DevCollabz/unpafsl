@@ -22,7 +22,9 @@
   --color-ink: #13212e;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-sinhala: var(--font-noto-sinhala), var(--font-inter), sans-serif;
+  /* Inter first so Latin letters (names, numbers) stay in Inter; Sinhala letters use the Sinhala font. */
+  --font-sinhala: var(--font-inter), var(--font-abhaya), serif;
+  --font-sinhala-display: var(--font-inter), var(--font-gemunu), sans-serif;
   --font-tamil: var(--font-noto-tamil), var(--font-inter), sans-serif;
 
   --container-page: 1180px;
@@ -60,6 +62,10 @@
   html[lang="si"] body {
     font-family: var(--font-sinhala);
     line-height: 1.75;
+  }
+  /* Sinhala headings use Gemunu Libre; all other Sinhala text uses Abhaya Libre. */
+  html[lang="si"] :is(h1, h2, h3, h4) {
+    font-family: var(--font-sinhala-display);
   }
   html[lang="ta"] body {
     font-family: var(--font-tamil);
@@ -168,4 +174,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Letter-spacing breaks up Sinhala and Tamil letters, so small uppercase-style labels drop it.
+   Unlayered so it overrides Tailwind's tracking utilities. */
+html:is([lang="si"], [lang="ta"]) .uppercase {
+  letter-spacing: 0;
 }
