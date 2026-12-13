@@ -31,6 +31,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
   if (!isDepartmentId(id)) notFound();
   const t = await getTranslations("departments");
   const tp = await getTranslations("programmes");
+  const tl = await getTranslations("leadership");
   const tn = await getTranslations("news");
   const tc = await getTranslations("common");
   const list = loose(t).list;
@@ -90,7 +91,10 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
           </div>
 
           <aside className="space-y-6">
-            <PeopleGrid columns="" compact={false} accent={color} office={t("director")} people={holdersOf("departmentDirector", { department: id })} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              <PeopleGrid inline accent={color} office={tl("offices.departmentDirector")} people={holdersOf("departmentDirector", { department: id })} />
+              <PeopleGrid inline accent={color} office={tl("offices.deputyDirector")} people={holdersOf("deputyDirector", { department: id })} />
+            </div>
             <div className="rounded-xl bg-un-50 p-6">
               <div className="flex items-center gap-2">
                 <ClipboardCheck aria-hidden className="size-5 text-un-700" />

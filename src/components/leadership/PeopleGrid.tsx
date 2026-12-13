@@ -3,38 +3,32 @@ import type { Appointment } from "@/data/leadership";
 import { PersonCard } from "./PersonCard";
 
 /**
- * Everyone in one group (a board, a department, a district...). Shows a single
- * "To be appointed" card while the group is empty, so adding people to the
- * register is all it takes to fill the page.
+ * Cards for everyone holding one office. Shows a single "To be appointed" card
+ * while nobody holds it, so adding people to the register fills the page.
+ * With `inline`, the cards are returned without a wrapper so they flow into
+ * the parent grid.
  */
 export async function PeopleGrid({
   people,
   office,
   duty,
   accent,
-  compact = true,
-  columns = "sm:grid-cols-2 lg:grid-cols-3",
-  vacantLabel,
+  inline = false,
+  columns = "sm:grid-cols-2 lg:grid-cols-4",
 }: {
   people: Appointment[];
-  /** Default title on each card (a person's own `title` overrides it). */
   office: string;
   duty?: string;
   accent?: string;
-  compact?: boolean;
+  inline?: boolean;
   columns?: string;
-  vacantLabel?: string;
 }) {
   const t = await getTranslations("leadership");
-  const vacant = vacantLabel ?? t("vacant");
-  if (people.length === 0) return <PersonCard compact={compact} office={office} duty={duty} accent={accent} vacantLabel={vacant} />;
-  return (
-    <ul className={`grid gap-4 ${columns}`}>
-      {people.map((p) => (
-        <li key={p.id}>
-          <PersonCard compact={compact} office={office} person={p} duty={duty} accent={accent} vacantLabel={vacant} />
-        </li>
-      ))}
-    </ul>
-  );
+  const vacant = t("vacant");
+  const cards =
+    people.length === 0
+      ? [<PersonCard key="vacant" office={office} duty={duty} accent={accent} vacantLabel={vacant} />]
+      : people.map((p) => <PersonCard key={p.id} office={office} person={p} duty={duty} accent={accent} vacantLabel={vacant} />);
+  if (inline) return <>{cards}</>;
+  return <div className={`grid gap-4 ${columns}`}>{cards}</div>;
 }

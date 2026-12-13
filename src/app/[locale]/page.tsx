@@ -7,7 +7,7 @@ import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { albums } from "@/data/gallery";
-import { departmentIds, holdersOf, nationalOfficers } from "@/data/leadership";
+import { departmentIds, holdersOf, boardOffices } from "@/data/leadership";
 import { districts } from "@/data/regions";
 import { sortedStories } from "@/data/news";
 import { involvePaths, site } from "@/data/site";
@@ -97,18 +97,18 @@ export default async function HomePage() {
       {/* Ambassadors spotlight */}
       <Section tone="muted">
         <SectionHeading
-          eyebrow={tl("officersEyebrow")}
-          title={tl("officersTitle")}
-          lead={tl("officersLead")}
+          eyebrow={tl("governingTitle")}
+          title={tl("boardTitle")}
+          lead={tl("governingLead")}
           action={
             <ButtonLink href="/about/governing-body" variant="secondary">
               {tl("governingTitle")}
             </ButtonLink>
           }
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {nationalOfficers.map((office) => (
-            <PeopleGrid key={office} columns="" office={tl(`offices.${office}`)} people={holdersOf(office)} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {boardOffices.map((office) => (
+            <PeopleGrid key={office} inline office={tl(`offices.${office}`)} people={holdersOf(office)} />
           ))}
         </div>
       </Section>

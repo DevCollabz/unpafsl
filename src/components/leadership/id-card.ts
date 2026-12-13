@@ -1,0 +1,41 @@
+import "server-only";
+import { getTranslations } from "next-intl/server";
+import QRCode from "qrcode";
+import { idToCode, type Appointment } from "@/data/leadership";
+import { env } from "@/lib/env";
+import type { IdCardData, IdCardLabels } from "./IdCardDialog";
+
+/** QR code (inline SVG) pointing at a person's public verification page. */
+export async function qrSvgFor(id: string) {
+  return QRCode.toString(`${env.siteUrl}/verify/${idToCode(id)}`, { type: "svg", errorCorrectionLevel: "M", margin: 1, color: { dark: "#072538", light: "#ffffff" } });
+}
+
+/** Everything the ID-card pop-up needs for one person. */
+export async function idCardProps(person: Appointment, role: string, withPhoto: boolean): Promise<{ data: IdCardData; labels: IdCardLabels }> {
+  const t = await getTranslations("leadership");
+  const tv = await getTranslations("verify");
+  const tc = await getTranslations("common");
+  const code = idToCode(person.id);
+  return {
+    data: {
+      id: person.id,
+      code,
+      name: person.name,
+      office: role,
+      credentials: person.credentials,
+      photo: withPhoto ? person.photo : undefined,
+      withPhoto,
+      qrSvg: await qrSvgFor(person.id),
+      url: `${env.siteUrl}/verify/${code}`,
+    },
+    labels: {
+      open: t("cardFor", { name: person.name }),
+      register: tv("register"),
+      scan: tv("scan"),
+      download: tv("downloadQr"),
+      profile: t("openProfile"),
+      close: tc("close"),
+      qrAlt: tv("qrAlt"),
+    },
+  };
+}

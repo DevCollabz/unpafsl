@@ -20,36 +20,40 @@ npm run dev                  # http://localhost:3000
 
 | Menu | Content |
 | --- | --- |
-| About → Overview | Who we are, national officers, SDGs |
-| About → Governing body | National officers, Board of Directors, governance structure, Secretariat, documents |
-| About → Executive Council | Council members, department directors, national coordinators, district coordinators |
+| About → Overview | Who we are, Board of Directors, SDGs |
+| About → Governing body | Board of Directors (President, Secretary-General, Finance Directors) and Executive Leadership (Vice President, Deputy Secretary, Finance Officer, National Executive Director) |
+| About → Directors & Coordinators | Director and Deputy Director of each department, Provincial Coordinators, District Coordinators (5 roles per district) |
 | Ambassadors | Sri Lanka's Peace Ambassadors and how they are appointed |
 | Programmes | The 15 departments, each with its own page, and the Youth Leadership Program |
 | News & Events, Gallery, Contact | As named |
 | Get involved | Become a member, partner with us, volunteer (forms) |
 | /verify | Opened by the QR code on an ID card; also lets anyone type an ID |
 
-## Adding people (officers, directors, coordinators, ambassadors)
+## Adding people
 
-Everyone is in **`src/data/leadership.ts`**, in one list per group:
+Everyone is in **`src/data/leadership.ts`**, in one list per group (following *UNPAFLK – Board and Executive Responsibilities*):
 
-1. National officers (President, Vice President, Secretary-General, Treasurer)
-2. Board of Directors
-3. Executive Council
-4. Department directors (under their department)
-5. National coordinators
-6. District coordinators (under their district)
-7. Peace Ambassadors
+| List | Shown with | ID series |
+| --- | --- | --- |
+| President, Secretary-General, Finance Directors | photo + QR | `BD` |
+| Vice President, Deputy Secretary, Finance Officer, National Executive Director | photo + QR | `EL` |
+| Department directors (`role: "director"` or `"deputy"`, plus `department`) | photo + QR | `DD` |
+| Provincial coordinators (`province`) | QR only | `PC` |
+| District team (`district`, `role`: coordinator, secretary, finance, programme, volunteer) | QR only | `DC` |
+| Members (verifiable by ID, not listed) | QR only | `MB` |
+| Peace Ambassadors | photo + QR | `PA` |
 
-Add a line such as
+Examples:
 
 ```ts
-{ id: "UNPAFLK/BD/2026/001", name: "Full Name", photo: "/media/people/full-name.jpg" },
+{ id: "UNPAFLK/EL/2026/001", name: "Full Name", photo: "/media/people/full-name.jpg" },
+{ id: "UNPAFLK/DD/2026/001", name: "Full Name", department: "youth", role: "deputy", photo: "/media/people/full-name.jpg" },
+{ id: "UNPAFLK/DC/2026/001", name: "Full Name", district: "kandy", role: "secretary" },
 ```
 
-to the right list. Each list can hold any number of people. The person's card, ID card, QR code and verification page appear automatically. Empty lists show "To be appointed".
+Every list can hold any number of people. Their card, QR code and verification page appear automatically; empty positions show "To be appointed".
 
-- **ID format:** `UNPAFLK/<series>/<year>/<number>`. Series: NO officers, BD Board, NE Executive Council, DD department directors, NC national coordinators, DC district coordinators, PA Peace Ambassadors. Never reuse an ID.
+- **ID format:** `UNPAFLK/<series>/<year>/<number>`. Never reuse an ID.
 - **Photos:** portrait, at least 600 px wide, in `public/media/people/`.
 - **When someone leaves:** set `status: "expired"` (or `"revoked"`) instead of deleting them, so their old QR code shows the card is no longer valid.
 - **QR for printing:** click the person's card, then **Download QR code** (1024 px PNG). Set `NEXT_PUBLIC_SITE_URL` to the real domain first; the QR encodes that address.

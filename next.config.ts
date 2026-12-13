@@ -9,6 +9,7 @@ const moved = [
   ["/youth-ambassadors", "/programmes"],
   ["/events", "/news?type=event"],
   ["/about/leadership", "/about/governing-body"],
+  ["/about/executive-council", "/about/officials"],
 ] as const;
 
 const nextConfig: NextConfig = {

@@ -37,8 +37,8 @@ describe("submitForm", () => {
 
 describe("appointment IDs", () => {
   it("accepts typed and scanned forms of an ID", () => {
-    expect(normalizeCode(" unpaflk/no/2026/001 ")).toBe("UNPAFLK-NO-2026-001");
-    expect(findAppointment("UNPAFLK NO 2026 001")?.office).toBe("president");
+    expect(normalizeCode(" unpaflk/bd/2026/001 ")).toBe("UNPAFLK-BD-2026-001");
+    expect(findAppointment("UNPAFLK BD 2026 001")?.office).toBe("president");
     expect(findAppointment("UNPAFLK-XX-0000-000")).toBeUndefined();
   });
 });

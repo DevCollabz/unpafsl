@@ -18,7 +18,7 @@
       "verify": "Verify an Appointment",
       "departments": "Departments & Programme Areas",
       "governingBody": "Governing Body",
-      "executiveCouncil": "Executive Council"
+      "officials": "Directors & Coordinators"
     },
     "descriptions": {
       "about": "Who we are: the U.N. Peace Ambassador Foundation in Sri Lanka.",
@@ -35,7 +35,7 @@
       "verify": "Check that a person holds an appointment with UNPAF Sri Lanka by scanning their QR code or entering their ID.",
       "departments": "The 15 departments and programme areas of UNPAF Sri Lanka.",
       "governingBody": "The Board of Directors and national officers who govern UNPAF Sri Lanka.",
-      "executiveCouncil": "The National Executive Council of UNPAF Sri Lanka: department directors, national coordinators and district coordinators."
+      "officials": "UNPAF Sri Lanka's National Department Directors, Provincial Coordinators and District Coordinators."
     }
   },
   "nav": {
@@ -49,8 +49,8 @@
     "getInvolved": "Get involved",
     "aboutOverview": "Overview",
     "governingBody": "Governing body",
-    "executiveCouncil": "Executive Council",
-    "aboutMenu": "About menu"
+    "aboutMenu": "About menu",
+    "officials": "Directors & Coordinators"
   },
   "header": {
     "country": "Sri Lanka",
@@ -741,67 +741,18 @@
     "structureEyebrow": "Governance structure",
     "structureTitle": "How we are organised",
     "structureLead": "Five levels, each with a clear responsibility, as set out in our Constitution & Governance Manual.",
-    "levels": {
-      "board": {
-        "title": "Board of Directors",
-        "body": "Governance, oversight, legal and fiduciary stewardship."
-      },
-      "executive": {
-        "title": "Executive leadership",
-        "body": "Implementation and national coordination."
-      },
-      "secretariat": {
-        "title": "Secretariat / Administration",
-        "body": "Records, communication, workflow and reporting."
-      },
-      "departments": {
-        "title": "Departments",
-        "body": "Programmes, plans, activities and performance."
-      },
-      "districts": {
-        "title": "District operations",
-        "body": "Local implementation and monthly reporting."
-      }
-    },
-    "officersEyebrow": "National officers",
-    "officersTitle": "Founding leadership and national officers",
-    "officersLead": "The national officers lead the National Executive and carry out the decisions of the Board.",
-    "offices": {
-      "president": "Founding President / Chairperson",
-      "vicePresident": "Vice President / Deputy President",
-      "secretaryGeneral": "Secretary-General",
-      "treasurer": "National Treasurer / Finance Officer",
-      "boardDirector": "Director, Board of Directors",
-      "executiveMember": "Member, National Executive",
-      "departmentDirector": "National Department Director",
-      "nationalCoordinator": "National Coordinator",
-      "districtCoordinator": "District Coordinator",
-      "peaceAmbassador": "Peace Ambassador"
-    },
     "duties": {
       "president": "Strategic leadership; mission protection; authorised representation; convening and guiding national leadership; oversight of implementation.",
-      "vicePresident": "Supports the President, deputises in the President’s absence and helps guide national leadership.",
-      "secretaryGeneral": "National coordination; administration; official records; meeting documentation; communication; coordination of reports and execution of authorised decisions.",
-      "treasurer": "Financial records, budget coordination, reporting and control procedures, under Board oversight."
+      "secretaryGeneral": "National coordination; administration; official records; meeting documentation; communication; coordination of reports and execution of authorised decisions."
     },
     "vacant": "To be appointed",
-    "toBeAnnounced": "To be announced",
-    "viewId": "View ID & QR",
     "boardTitle": "Board of Directors",
     "boardBody": "The Board is responsible for lawful governance, strategic oversight, financial controls, risk oversight, compliance, major decisions, and protection of the organisation’s assets and reputation. It acts in good faith and in the organisation’s best interests.",
     "executiveBody": "The National Executive coordinates approved plans, communicates Board decisions, supports departmental delivery, monitors district activity and escalates significant risks or issues.",
-    "secretariatTitle": "Secretariat",
-    "secretariatBody": "Led by the Secretary-General, the Secretariat maintains minutes, resolutions, registers, official correspondence, the reporting calendar and meeting notices.",
-    "financeTitle": "Finance function",
-    "financeBody": "Prepares budgets and periodic financial statements, keeps receipts and supporting documents, tracks donor restrictions, reconciles accounts and supports independent review or audit.",
     "departmentsEyebrow": "Departments",
-    "departmentsTitle": "Department directors",
-    "departmentsLead": "Each department will be led by a National Department Director who develops the annual workplan, coordinates the team, manages the approved budget and reports on progress.",
+    "departmentsLead": "Each department has a Director and a Deputy Director.",
     "districtsEyebrow": "District network",
-    "districtsTitle": "National and district coordinators",
-    "districtsLead": "District Coordinators prepare district plans, coordinate volunteers, keep attendance and beneficiary records, protect participants, report incidents and submit monthly reports.",
-    "nationalCoordinatorsTitle": "National Coordinators",
-    "nationalCoordinatorsBody": "National Coordinators link the National Executive with district teams and coordinate programmes across districts.",
+    "districtsLead": "Every district has a team of five: Coordinator, Secretary, Finance Coordinator, Programme Coordinator and Volunteer Coordinator.",
     "districtsCount": "{count} of {total} districts have a coordinator",
     "documentsEyebrow": "Transparency",
     "documentsTitle": "Governance documents",
@@ -829,19 +780,55 @@
     "verifyBody": "Every officer, director, coordinator and ambassador appointed by UNPAF Sri Lanka receives an ID with a QR code. Scan it or enter the ID to check that the appointment is genuine and current.",
     "governingEyebrow": "About UNPAF Sri Lanka",
     "governingTitle": "Governing body",
-    "governingLead": "The Board of Directors and the national officers govern UNPAF Sri Lanka, protect its mission and oversee its work.",
-    "councilEyebrow": "About UNPAF Sri Lanka",
-    "councilTitle": "Executive Council",
-    "councilLead": "The National Executive Council carries out the plans approved by the Board through 15 departments and a network of national and district coordinators.",
-    "councilMembersTitle": "Council members",
-    "councilMembersLead": "Members of the National Executive Council.",
-    "directorsLead": "Each department is led by a National Department Director.",
-    "coordinatorsTitle": "National coordinators",
+    "governingLead": "The Board of Directors governs UNPAF Sri Lanka; the Executive Leadership carries out its decisions across the country.",
     "openProfile": "Open full profile",
     "idOnAppointment": "ID and QR code issued on appointment",
-    "seeCouncil": "Executive Council",
-    "seeGoverning": "Governing body",
-    "cardFor": "ID card for {name}"
+    "cardFor": "ID card for {name}",
+    "executiveTitle": "Executive Leadership",
+    "officialsTitle": "Directors & Coordinators",
+    "officialsLead": "National Department Directors lead our programmes; Provincial and District Coordinators deliver them across Sri Lanka.",
+    "provincesLead": "Provincial Coordinators coordinate programmes and district teams in each of the nine provinces.",
+    "levels": {
+      "board": {
+        "title": "Board of Directors",
+        "body": "Governance, oversight, legal and financial stewardship."
+      },
+      "executive": {
+        "title": "Executive Leadership",
+        "body": "Implementation and national coordination."
+      },
+      "departments": {
+        "title": "National Department Directors",
+        "body": "Programmes, plans, activities and performance."
+      },
+      "provinces": {
+        "title": "Provincial Coordinators",
+        "body": "Coordination across each province."
+      },
+      "districts": {
+        "title": "District Coordinators",
+        "body": "Local implementation and monthly reporting."
+      }
+    },
+    "offices": {
+      "president": "President / Chairperson",
+      "secretaryGeneral": "Secretary-General",
+      "financeDirector": "Finance Director",
+      "vicePresident": "Vice President / Deputy President",
+      "deputySecretary": "Deputy Secretary / Secretary Coordinator",
+      "financeOfficer": "Finance Officer",
+      "nationalExecutiveDirector": "National Executive Director",
+      "departmentDirector": "Director",
+      "deputyDirector": "Deputy Director",
+      "provincialCoordinator": "Provincial Coordinator",
+      "districtCoordinator": "District Coordinator",
+      "districtSecretary": "District Secretary",
+      "districtFinanceCoordinator": "District Finance Coordinator",
+      "districtProgrammeCoordinator": "District Programme Coordinator",
+      "districtVolunteerCoordinator": "District Volunteer Coordinator",
+      "member": "Member",
+      "peaceAmbassador": "Peace Ambassador"
+    }
   },
   "verify": {
     "eyebrow": "Appointment register",
@@ -871,9 +858,9 @@
       "id": "ID",
       "office": "Office",
       "department": "Department",
-      "district": "District",
       "term": "Term",
-      "issuedBy": "Issued by"
+      "issuedBy": "Issued by",
+      "area": "Area"
     },
     "issuer": "UNPAF Sri Lanka",
     "term": "{from} – {until}",
@@ -885,7 +872,7 @@
     "notFoundTitle": "No record found",
     "notFoundBody": "We could not find {id} in our register. Check the ID and try again. If someone presented this ID to you, please let us know.",
     "report": "Report a concern",
-    "leadershipLink": "Leadership & governance"
+    "leadershipLink": "Governing body"
   },
   "departments": {
     "eyebrow": "What we do",

@@ -1,32 +1,33 @@
-import type { District } from "@/data/regions";
+import type { District, Province } from "@/data/regions";
 
 /*
   ============================================================================
   UNPAF SRI LANKA – PEOPLE REGISTER
   ============================================================================
-  Everyone shown on the website lives in this one file: national officers,
-  Board of Directors, Executive Council, department directors, national and
-  district coordinators, and Peace Ambassadors.
+  Follows "UNPAFLK – Board and Executive Responsibilities":
+    01 Board of Directors      President / Chairperson, Secretary-General, Finance Directors
+    02 Executive Leadership    Vice President, Deputy Secretary, Finance Officer, National Executive Director
+    03 Department Directors    a Director and a Deputy Director for each department
+       Provincial Coordinators one or more for each of the 9 provinces
+       District Coordinators   5 roles in each of the 25 districts
+       Members, Peace Ambassadors
 
-  TO ADD A PERSON: copy an example line into the right list below and fill it
-  in. Each list can hold as many people as you need. The website then shows
-  their card, ID card, QR code and verification page automatically. Lists
-  that are empty show "To be appointed".
+  TO ADD A PERSON: copy an example line into the right list and fill it in.
+  Lists can hold any number of people. The site then shows their card, QR code
+  and verification page. Empty positions show "To be appointed".
 
-    { id: "UNPAFLK/BD/2026/001", name: "Full Name", photo: "/media/people/full-name.jpg" },
+  Officials (Board, Executive Leadership, Department Directors, Ambassadors)
+  are shown with a photo and QR code. Coordinators are shown with a QR code only.
 
-  Optional fields:
-    credentials: "Ph.D"              shown under the name
-    photo: "/media/people/x.jpg"     portrait, at least 600px wide (put the file in public/media/people/)
-    since: "2026-01-01"              start of term
-    until: "2028-12-31"              end of term
-    status: "active"                 active (default) | pending | expired | suspended | revoked
-    title: "Deputy Director"         replaces the default title on the card
+  Optional fields: credentials, photo (officials only), since / until
+  ("2026-01-01"), status ("active" by default; "pending", "expired",
+  "suspended" or "revoked").
 
-  ID FORMAT  UNPAFLK/<series>/<year>/<number>, e.g. UNPAFLK/DD/2026/004.
-  Never reuse an ID. When someone leaves, set status to "expired" (or
-  "revoked") instead of deleting them, so their old QR code shows the card
-  is no longer valid.
+  ID FORMAT  UNPAFLK/<series>/<year>/<number>, e.g. UNPAFLK/DD/2026/004
+  Series: BD Board · EL Executive Leadership · DD Department Directors ·
+          PC Provincial · DC District · MB Member · PA Peace Ambassador
+  Never reuse an ID. When someone leaves, set status: "expired" (or "revoked")
+  instead of deleting them, so their old QR code shows it is no longer valid.
 
   Entries marked PLACEHOLDER still need their real ID and dates confirmed.
 */
@@ -39,62 +40,65 @@ type Person = {
   since?: string;
   until?: string;
   status?: AppointmentStatus;
-  /** Custom title instead of the office name (e.g. "Deputy Director"). */
-  title?: string;
 };
+/** Coordinators are shown with a QR code only, so they have no photo. */
+type Coordinator = Omit<Person, "photo" | "credentials">;
 
 // ---------------------------------------------------------------------------
-// 1. NATIONAL OFFICERS (series NO) – one list per office
+// 01 BOARD OF DIRECTORS (series BD)
 // ---------------------------------------------------------------------------
 const president: Person[] = [
   // PLACEHOLDER ID
-  { id: "UNPAFLK/NO/2026/001", name: "Dr. Badurdeen Hameed Saiyadeen", credentials: "D. Hum, Ph.D", photo: "/media/people/dr-b-h-saiyadeen.jpg", status: "pending" },
+  { id: "UNPAFLK/BD/2026/001", name: "Dr. Badurdeen Hameed Saiyadeen", credentials: "D. Hum, Ph.D", photo: "/media/people/dr-b-h-saiyadeen.jpg", status: "pending" },
 ];
-const vicePresident: Person[] = [];
 const secretaryGeneral: Person[] = [
   // PLACEHOLDER ID
-  { id: "UNPAFLK/NO/2026/002", name: "Dr. G K Manoj Nishantha Ganepalla", status: "pending" },
+  { id: "UNPAFLK/BD/2026/002", name: "Dr. G K Manoj Nishantha Ganepalla", status: "pending" },
 ];
-const treasurer: Person[] = [];
-
-// ---------------------------------------------------------------------------
-// 2. BOARD OF DIRECTORS (series BD)
-// ---------------------------------------------------------------------------
-const boardOfDirectors: Person[] = [
-  // { id: "UNPAFLK/BD/2026/001", name: "Full Name" },
+const financeDirectors: Person[] = [
+  // { id: "UNPAFLK/BD/2026/003", name: "Full Name", photo: "/media/people/full-name.jpg" },
 ];
 
 // ---------------------------------------------------------------------------
-// 3. EXECUTIVE COUNCIL / NATIONAL EXECUTIVE (series NE)
+// 02 EXECUTIVE LEADERSHIP (series EL)
 // ---------------------------------------------------------------------------
-const executiveCouncil: Person[] = [
-  // { id: "UNPAFLK/NE/2026/001", name: "Full Name" },
+const vicePresident: Person[] = [];
+const deputySecretary: Person[] = [];
+const financeOfficer: Person[] = [];
+const nationalExecutiveDirector: Person[] = [];
+
+// ---------------------------------------------------------------------------
+// 03 NATIONAL DEPARTMENT DIRECTORS (series DD)
+//    role: "director" or "deputy"
+// ---------------------------------------------------------------------------
+const departmentDirectors: (Person & { department: DepartmentId; role: "director" | "deputy" })[] = [
+  // { id: "UNPAFLK/DD/2026/001", name: "Full Name", department: "youth", role: "director", photo: "/media/people/full-name.jpg" },
 ];
 
 // ---------------------------------------------------------------------------
-// 4. DEPARTMENT DIRECTORS (series DD) – add people under their department.
-//    More than one person per department is fine (e.g. title: "Deputy Director").
+// PROVINCIAL COORDINATORS (series PC) – QR only
 // ---------------------------------------------------------------------------
-const departmentDirectors: Partial<Record<DepartmentId, Person[]>> = {
-  // youth: [{ id: "UNPAFLK/DD/2026/001", name: "Full Name" }],
-};
-
-// ---------------------------------------------------------------------------
-// 5. NATIONAL COORDINATORS (series NC)
-// ---------------------------------------------------------------------------
-const nationalCoordinators: Person[] = [
-  // { id: "UNPAFLK/NC/2026/001", name: "Full Name" },
+const provincialCoordinators: (Coordinator & { province: Province })[] = [
+  // { id: "UNPAFLK/PC/2026/001", name: "Full Name", province: "western" },
 ];
 
 // ---------------------------------------------------------------------------
-// 6. DISTRICT COORDINATORS (series DC) – add people under their district.
+// DISTRICT COORDINATORS (series DC) – QR only
+//    role: "coordinator" | "secretary" | "finance" | "programme" | "volunteer"
 // ---------------------------------------------------------------------------
-const districtCoordinators: Partial<Record<District, Person[]>> = {
-  // kandy: [{ id: "UNPAFLK/DC/2026/001", name: "Full Name" }],
-};
+const districtTeam: (Coordinator & { district: District; role: DistrictRole })[] = [
+  // { id: "UNPAFLK/DC/2026/001", name: "Full Name", district: "colombo", role: "coordinator" },
+];
 
 // ---------------------------------------------------------------------------
-// 7. PEACE AMBASSADORS – Sri Lanka (series PA)
+// MEMBERS (series MB) – only verifiable by ID / QR, not listed on the site
+// ---------------------------------------------------------------------------
+const members: Coordinator[] = [
+  // { id: "UNPAFLK/MB/2026/001", name: "Full Name" },
+];
+
+// ---------------------------------------------------------------------------
+// PEACE AMBASSADORS (series PA)
 // ---------------------------------------------------------------------------
 const peaceAmbassadors: Person[] = [
   // PLACEHOLDER ID
@@ -105,29 +109,50 @@ const peaceAmbassadors: Person[] = [
 // Nothing below needs editing when adding people.
 // ============================================================================
 
-/** Offices. Labels: messages `leadership.offices.<office>`. */
+/** Office titles. Labels: messages `leadership.offices.<office>`. */
 export const offices = [
   "president",
-  "vicePresident",
   "secretaryGeneral",
-  "treasurer",
-  "boardDirector",
-  "executiveMember",
+  "financeDirector",
+  "vicePresident",
+  "deputySecretary",
+  "financeOfficer",
+  "nationalExecutiveDirector",
   "departmentDirector",
-  "nationalCoordinator",
+  "deputyDirector",
+  "provincialCoordinator",
   "districtCoordinator",
+  "districtSecretary",
+  "districtFinanceCoordinator",
+  "districtProgrammeCoordinator",
+  "districtVolunteerCoordinator",
+  "member",
   "peaceAmbassador",
 ] as const;
 export type Office = (typeof offices)[number];
 
-/** The four national officers, in display order. */
-export const nationalOfficers = ["president", "vicePresident", "secretaryGeneral", "treasurer"] as const satisfies readonly Office[];
+export const boardOffices = ["president", "secretaryGeneral", "financeDirector"] as const satisfies readonly Office[];
+export const executiveOffices = ["vicePresident", "deputySecretary", "financeOfficer", "nationalExecutiveDirector"] as const satisfies readonly Office[];
 
-/** Governance levels from the manual (section 1). Text: messages `leadership.levels.<level>`. */
-export const governanceLevels = ["board", "executive", "secretariat", "departments", "districts"] as const;
+/** The five positions in every district team, in display order. */
+export const districtRoles = ["coordinator", "secretary", "finance", "programme", "volunteer"] as const;
+export type DistrictRole = (typeof districtRoles)[number];
+export const districtRoleOffice: Record<DistrictRole, Office> = {
+  coordinator: "districtCoordinator",
+  secretary: "districtSecretary",
+  finance: "districtFinanceCoordinator",
+  programme: "districtProgrammeCoordinator",
+  volunteer: "districtVolunteerCoordinator",
+};
+
+/** Coordinators are shown with a QR code only (no photo). */
+export const qrOnlyOffices: readonly Office[] = ["provincialCoordinator", ...Object.values(districtRoleOffice), "member"];
+
+/** Governance levels (Board and Executive Responsibilities). Text: messages `leadership.levels.<level>`. */
+export const governanceLevels = ["board", "executive", "departments", "provinces", "districts"] as const;
 export type GovernanceLevel = (typeof governanceLevels)[number];
 
-/** Departments and programme areas (manual section 8). Text: messages `departments.items.<id>`. */
+/** Departments and programme areas. Text: messages `departments.items.<id>`. */
 export const departmentIds = [
   "peace-security",
   "human-rights",
@@ -163,6 +188,7 @@ export interface Appointment extends Person {
   status: AppointmentStatus;
   department?: DepartmentId;
   district?: District;
+  province?: Province;
 }
 
 const inOffice = (office: Office, people: Person[], extra: Partial<Appointment> = {}): Appointment[] =>
@@ -171,18 +197,20 @@ const inOffice = (office: Office, people: Person[], extra: Partial<Appointment> 
 /** Every appointment, built from the lists above. */
 export const appointments: Appointment[] = [
   ...inOffice("president", president),
-  ...inOffice("vicePresident", vicePresident),
   ...inOffice("secretaryGeneral", secretaryGeneral),
-  ...inOffice("treasurer", treasurer),
-  ...inOffice("boardDirector", boardOfDirectors),
-  ...inOffice("executiveMember", executiveCouncil),
-  ...Object.entries(departmentDirectors).flatMap(([d, people]) => inOffice("departmentDirector", people ?? [], { department: d as DepartmentId })),
-  ...inOffice("nationalCoordinator", nationalCoordinators),
-  ...Object.entries(districtCoordinators).flatMap(([d, people]) => inOffice("districtCoordinator", people ?? [], { district: d as District })),
+  ...inOffice("financeDirector", financeDirectors),
+  ...inOffice("vicePresident", vicePresident),
+  ...inOffice("deputySecretary", deputySecretary),
+  ...inOffice("financeOfficer", financeOfficer),
+  ...inOffice("nationalExecutiveDirector", nationalExecutiveDirector),
+  ...departmentDirectors.map(({ role, ...p }) => ({ ...p, office: (role === "deputy" ? "deputyDirector" : "departmentDirector") as Office, status: p.status ?? "active" })),
+  ...provincialCoordinators.map((p) => ({ ...p, office: "provincialCoordinator" as Office, status: p.status ?? "active" })),
+  ...districtTeam.map(({ role, ...p }) => ({ ...p, office: districtRoleOffice[role], status: p.status ?? "active" })),
+  ...inOffice("member", members),
   ...inOffice("peaceAmbassador", peaceAmbassadors),
 ];
 
-/** URL-safe form of an ID: "UNPAFLK/NO/2026/001" -> "UNPAFLK-NO-2026-001". */
+/** URL-safe form of an ID: "UNPAFLK/BD/2026/001" -> "UNPAFLK-BD-2026-001". */
 export const idToCode = (id: string) => id.replace(/\//g, "-");
 
 /** Accepts what people type or scan (any case, "/", "-", spaces) and returns the URL code. */
@@ -203,9 +231,14 @@ export function findAppointment(code: string): Appointment | undefined {
 
 const current = (a: Appointment) => a.status === "active" || a.status === "pending";
 
-/** People currently holding an office, optionally for one department or district. */
-export function holdersOf(office: Office, where: { department?: DepartmentId; district?: District } = {}): Appointment[] {
+/** People currently holding an office, optionally for one department, province or district. */
+export function holdersOf(office: Office, where: { department?: DepartmentId; district?: District; province?: Province } = {}): Appointment[] {
   return appointments.filter(
-    (a) => a.office === office && current(a) && (!where.department || a.department === where.department) && (!where.district || a.district === where.district),
+    (a) =>
+      a.office === office &&
+      current(a) &&
+      (!where.department || a.department === where.department) &&
+      (!where.district || a.district === where.district) &&
+      (!where.province || a.province === where.province),
   );
 }

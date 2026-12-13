@@ -30,7 +30,7 @@ export const site = {
 export const aboutMenu = [
   { key: "aboutOverview", href: "/about" },
   { key: "governingBody", href: "/about/governing-body" },
-  { key: "executiveCouncil", href: "/about/executive-council" },
+  { key: "officials", href: "/about/officials" },
 ] as const;
 
 /** Main navigation (labels: messages `nav.<key>`). The "about" item opens `aboutMenu`. */
@@ -55,7 +55,7 @@ export const publicPaths = [
   "/",
   "/about",
   "/about/governing-body",
-  "/about/executive-council",
+  "/about/officials",
   "/ambassadors",
   "/programmes",
   "/news",

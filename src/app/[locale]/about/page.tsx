@@ -5,7 +5,7 @@ import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { holdersOf, nationalOfficers } from "@/data/leadership";
+import { holdersOf, boardOffices } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
 import { pageMetadata } from "@/lib/seo";
 
@@ -84,14 +84,14 @@ export default async function AboutPage() {
       {/* Sri Lanka leadership (the global board is on the Ambassadors page) */}
       <Section>
         <SectionHeading
-          eyebrow={tl("officersEyebrow")}
-          title={tl("officersTitle")}
-          lead={tl("officersLead")}
+          eyebrow={tl("governingTitle")}
+          title={tl("boardTitle")}
+          lead={tl("governingLead")}
           action={<ButtonLink href="/about/governing-body">{tl("governingTitle")}</ButtonLink>}
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {nationalOfficers.map((office) => (
-            <PeopleGrid key={office} columns="" office={tl(`offices.${office}`)} people={holdersOf(office)} />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {boardOffices.map((office) => (
+            <PeopleGrid key={office} inline office={tl(`offices.${office}`)} people={holdersOf(office)} />
           ))}
         </div>
       </Section>

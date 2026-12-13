@@ -12,6 +12,8 @@ export interface IdCardData {
   office: string;
   credentials?: string;
   photo?: string;
+  /** Officials show a photo; coordinators and members show the QR code only. */
+  withPhoto: boolean;
   /** Inline SVG of the QR code (rendered on the server). */
   qrSvg: string;
   url: string;
@@ -60,9 +62,11 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
         </div>
         <div className="grid gap-6 bg-white p-6 sm:grid-cols-[1fr_220px]">
           <div className="flex gap-5">
-            <div className="relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200">
-              {data.photo && <Image src={data.photo} alt={data.name} fill sizes="112px" className="object-cover object-top" />}
-            </div>
+            {data.withPhoto && (
+              <div className="relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200">
+                {data.photo && <Image src={data.photo} alt={data.name} fill sizes="112px" className="object-cover object-top" />}
+              </div>
+            )}
             <div className="min-w-0">
               <p className="text-xl font-bold leading-snug text-un-950">{data.name}</p>
               <p className="mt-1 font-semibold text-un-700">{data.office}</p>

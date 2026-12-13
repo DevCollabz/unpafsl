@@ -6,7 +6,7 @@ import { QrCode } from "@/components/leadership/QrCode";
 import { VerifyForm } from "@/components/leadership/VerifyForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { appointments, findAppointment, idToCode, type AppointmentStatus } from "@/data/leadership";
+import { appointments, findAppointment, idToCode, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
@@ -55,7 +55,8 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
     [t("fields.id"), a.id],
     [t("fields.office"), tl(`offices.${a.office}`)],
     ...(a.department ? ([[t("fields.department"), td(`items.${a.department}.title`)]] as [string, string][]) : []),
-    ...(a.district ? ([[t("fields.district"), tf(`options.district.${a.district}`)]] as [string, string][]) : []),
+    ...(a.district ? ([[t("fields.area"), tf(`options.district.${a.district}`)]] as [string, string][]) : []),
+    ...(a.province ? ([[t("fields.area"), tf(`options.province.${a.province}`)]] as [string, string][]) : []),
     [t("fields.term"), term],
     [t("fields.issuedBy"), t("issuer")],
   ];
@@ -81,15 +82,18 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
 
           <div className="grid gap-8 p-6 md:grid-cols-[1fr_240px] md:p-9">
             <div className="flex flex-col gap-6 sm:flex-row">
-              <div className="relative aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200">
-                {a.photo ? (
-                  <Image src={a.photo} alt={a.name} fill priority sizes="144px" className="object-cover object-top" />
-                ) : (
-                  <span className="flex h-full items-center justify-center text-un-300">
-                    <UserRound aria-hidden className="size-14" />
-                  </span>
-                )}
-              </div>
+              {/* Coordinators and members have no photo, only the QR code. */}
+              {!qrOnlyOffices.includes(a.office) && (
+                <div className="relative aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200">
+                  {a.photo ? (
+                    <Image src={a.photo} alt={a.name} fill priority sizes="144px" className="object-cover object-top" />
+                  ) : (
+                    <span className="flex h-full items-center justify-center text-un-300">
+                      <UserRound aria-hidden className="size-14" />
+                    </span>
+                  )}
+                </div>
+              )}
               <div className="min-w-0">
                 <h1 className="text-2xl md:text-3xl">{a.name}</h1>
                 <p className="mt-1 font-semibold text-un-700">{tl(`offices.${a.office}`)}</p>
