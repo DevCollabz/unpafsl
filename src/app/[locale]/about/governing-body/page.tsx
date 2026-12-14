@@ -5,12 +5,15 @@ import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { Badge } from "@/components/ui/Badge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { boardOffices, executiveOffices, governanceLevels, holdersOf, type GovernanceLevel } from "@/data/leadership";
+import { boardOffices, executiveOffices, governanceLevels, type GovernanceLevel } from "@/data/leadership";
 import { Link } from "@/i18n/navigation";
 import { loose } from "@/i18n/loose";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/about/governing-body", "governingBody");
+// Re-read officials from the database at most once a minute.
+export const revalidate = 60;
 
 /** Where each level of the structure is shown. */
 const levelHref: Record<GovernanceLevel, string> = {
@@ -21,18 +24,20 @@ const levelHref: Record<GovernanceLevel, string> = {
   districts: "/about/officials#districts",
 };
 const documents = ["constitution", "annualReport", "financials", "registration"] as const;
+const principles = ["legality", "accountability", "transparency", "separation", "participation", "safeguarding", "evidence"] as const;
 
 /** Governing body: Board of Directors and Executive Leadership. */
 export default async function GoverningBodyPage() {
   const t = await getTranslations("leadership");
   const tc = await getTranslations("common");
   const ta = await getTranslations("about");
+  const reg = await getRegister();
   const duty = (office: string) => (loose(t).has(`duties.${office}`) ? loose(t)(`duties.${office}`) : undefined);
 
   const group = (offices: readonly (typeof boardOffices)[number][] | readonly (typeof executiveOffices)[number][]) => (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {offices.map((office) => (
-        <PeopleGrid key={office} inline office={t(`offices.${office}`)} people={holdersOf(office)} duty={duty(office)} />
+        <PeopleGrid key={office} inline office={t(`offices.${office}`)} seats={reg.seatsOf(office)} duty={duty(office)} />
       ))}
     </div>
   );
@@ -66,8 +71,21 @@ export default async function GoverningBodyPage() {
         {group(executiveOffices)}
       </Section>
 
-      {/* Structure */}
+      {/* Governance principles (Constitution & Governance Manual, section 3) */}
       <Section>
+        <SectionHeading title={t("principlesTitle")} />
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map((k) => (
+            <li key={k} className="rounded-xl border border-slate-200 bg-white p-5">
+              <p className="font-semibold text-un-950">{t(`principles.${k}.title`)}</p>
+              <p className="mt-1.5 text-sm text-slate-600">{t(`principles.${k}.body`)}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Structure */}
+      <Section tone="muted">
         <SectionHeading eyebrow={t("structureEyebrow")} title={t("structureTitle")} lead={t("structureLead")} />
         <ol className="grid gap-3 md:grid-cols-5">
           {governanceLevels.map((level, i) => (
@@ -86,7 +104,7 @@ export default async function GoverningBodyPage() {
       </Section>
 
       {/* Documents */}
-      <Section tone="muted">
+      <Section>
         <SectionHeading eyebrow={t("documentsEyebrow")} title={t("documentsTitle")} lead={t("documentsLead")} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {documents.map((d) => (

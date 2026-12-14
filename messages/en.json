@@ -178,7 +178,40 @@
     ],
     "eyebrow": "About us",
     "sdgEyebrow": "Global goals",
-    "sdgLead": "Our work contributes to the 17 United Nations Sustainable Development Goals."
+    "sdgLead": "Our work contributes to the 17 United Nations Sustainable Development Goals.",
+    "visionTitle": "Vision",
+    "vision": "A peaceful, dignified, inclusive and sustainable society in Sri Lanka and across communities, where people cooperate, respect human rights and work toward shared wellbeing.",
+    "missionTitle": "Mission",
+    "missionText": "To mobilize peace ambassadors, volunteers, leaders, institutions and community partners to promote peace, human dignity, human rights, humanitarian support, social development, and sustainable community initiatives.",
+    "objectivesTitle": "Our objectives",
+    "objectives": [
+      "Inner peace of individuals.",
+      "World peace campaigns.",
+      "Multicultural, multinational and multigenerational acceptance.",
+      "Friendly relations.",
+      "Social enterprises.",
+      "Environmentally friendly initiatives, programs and projects.",
+      "Renewable and regenerative energies.",
+      "Economic sustainability and quality of life.",
+      "Social security, social safety, dignity, decency and equality.",
+      "Liberty and respect for personal freedoms.",
+      "Human rights.",
+      "Child rights.",
+      "Relief, development and rehabilitation."
+    ],
+    "valuesTitle": "Core values",
+    "values": [
+      "Peace",
+      "Dignity",
+      "Integrity",
+      "Equality",
+      "Compassion",
+      "Accountability",
+      "Inclusion",
+      "Cooperation",
+      "Sustainability",
+      "Service"
+    ]
   },
   "ambassadors": {
     "title": "Ambassadors",
@@ -782,7 +815,6 @@
     "governingTitle": "Governing body",
     "governingLead": "The Board of Directors governs UNPAF Sri Lanka; the Executive Leadership carries out its decisions across the country.",
     "openProfile": "Open full profile",
-    "idOnAppointment": "ID and QR code issued on appointment",
     "cardFor": "ID card for {name}",
     "executiveTitle": "Executive Leadership",
     "officialsTitle": "Directors & Coordinators",
@@ -828,6 +860,37 @@
       "districtVolunteerCoordinator": "District Volunteer Coordinator",
       "member": "Member",
       "peaceAmbassador": "Peace Ambassador"
+    },
+    "principlesTitle": "Governance principles",
+    "principles": {
+      "legality": {
+        "title": "Legality",
+        "body": "Decisions and activities must comply with law and the Articles."
+      },
+      "accountability": {
+        "title": "Accountability",
+        "body": "Officers report to the authority that appoints or supervises them."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "body": "Decisions, finances and projects are documented."
+      },
+      "separation": {
+        "title": "Separation of duties",
+        "body": "Financial approval, payment, recording and review should not rest with one person alone."
+      },
+      "participation": {
+        "title": "Participation",
+        "body": "Members and district teams are consulted through defined channels."
+      },
+      "safeguarding": {
+        "title": "Safeguarding",
+        "body": "All programs protect beneficiaries, especially children and vulnerable adults."
+      },
+      "evidence": {
+        "title": "Evidence",
+        "body": "Projects and claims of impact should be supported by records."
+      }
     }
   },
   "verify": {
@@ -845,14 +908,16 @@
       "pending": "Pending confirmation",
       "expired": "Appointment expired",
       "suspended": "Appointment suspended",
-      "revoked": "Appointment revoked"
+      "revoked": "Appointment revoked",
+      "vacant": "Position vacant"
     },
     "statusNote": {
       "active": "This person currently holds the appointment shown below.",
       "pending": "This record has been created, but its ID and dates have not yet been confirmed by the Board. Treat it as unconfirmed.",
       "expired": "This appointment has ended. The person no longer represents UNPAF Sri Lanka in this role.",
       "suspended": "This appointment is under review and is not valid at present.",
-      "revoked": "This appointment has been withdrawn. The person does not represent UNPAF Sri Lanka."
+      "revoked": "This appointment has been withdrawn. The person does not represent UNPAF Sri Lanka.",
+      "vacant": "This is an official UNPAF Sri Lanka position. Nobody holds it at present."
     },
     "fields": {
       "id": "ID",

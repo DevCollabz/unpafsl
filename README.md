@@ -29,34 +29,60 @@ npm run dev                  # http://localhost:3000
 | Get involved | Become a member, partner with us, volunteer (forms) |
 | /verify | Opened by the QR code on an ID card; also lets anyone type an ID |
 
-## Adding people
+## Officials, IDs and QR codes
 
-Everyone is in **`src/data/leadership.ts`**, in one list per group (following *UNPAFLK – Board and Executive Responsibilities*):
+Every position in *UNPAFLK – Board and Executive Responsibilities* has a **fixed ID and QR code**, whether or not someone holds it. When a person changes, only the name and photo change; the ID and the printed QR code stay the same.
 
-| List | Shown with | ID series |
+| Positions | IDs | Shown with |
 | --- | --- | --- |
-| President, Secretary-General, Finance Directors | photo + QR | `BD` |
-| Vice President, Deputy Secretary, Finance Officer, National Executive Director | photo + QR | `EL` |
-| Department directors (`role: "director"` or `"deputy"`, plus `department`) | photo + QR | `DD` |
-| Provincial coordinators (`province`) | QR only | `PC` |
-| District team (`district`, `role`: coordinator, secretary, finance, programme, volunteer) | QR only | `DC` |
-| Members (verifiable by ID, not listed) | QR only | `MB` |
-| Peace Ambassadors | photo + QR | `PA` |
+| President, Secretary-General, 2 Finance Directors | `UNPAFLK/BD/001`–`004` | photo + QR |
+| Vice President, Deputy Secretary, Finance Officer, National Executive Director | `UNPAFLK/EL/001`–`004` | photo + QR |
+| Director and Deputy Director of each of the 15 departments | `UNPAFLK/DD/<dept 01–15><1 Director, 2 Deputy>`, e.g. `DD/061` | photo + QR |
+| Provincial Coordinator per province | `UNPAFLK/PC/<province 01–09><seat>`, e.g. `PC/011` Western | QR only |
+| 5 district roles in each of the 25 districts | `UNPAFLK/DC/<district 01–25><role 1–5>`, e.g. `DC/042` Kandy Secretary | QR only |
+| Peace Ambassadors, Members | `UNPAFLK/PA/001`, `UNPAFLK/MB/0001`… (numbered as appointed) | photo + QR / QR only |
 
-Examples:
+The full list (172 positions) is produced by `npm run qr:export` in `qr-codes/index.csv`. Seat numbers are defined in `src/data/leadership.ts`; to add a seat (e.g. a third Finance Director), raise the count in `SEATS`. Existing IDs never change.
 
-```ts
-{ id: "UNPAFLK/EL/2026/001", name: "Full Name", photo: "/media/people/full-name.jpg" },
-{ id: "UNPAFLK/DD/2026/001", name: "Full Name", department: "youth", role: "deputy", photo: "/media/people/full-name.jpg" },
-{ id: "UNPAFLK/DC/2026/001", name: "Full Name", district: "kandy", role: "secretary" },
-```
+### How the database is used
 
-Every list can hold any number of people. Their card, QR code and verification page appear automatically; empty positions show "To be appointed".
+- **Neon (Postgres)** holds one table, `officials`: one row per position with the holder's name, credentials, photo URL, term and status.
+- **`src/data/officials.ts`** is where you write the details. **`npm run db:seed`** copies that file into Neon (creating the table on the first run). Run it whenever you change the file; it is safe to repeat.
+- **The website reads Neon** and refreshes officials pages every 60 seconds, so changes appear within about a minute **without redeploying**.
+- Without `DATABASE_URL` (e.g. local development), the site reads `src/data/officials.ts` directly.
+- If the database cannot be reached, pages keep showing the last good version.
 
-- **ID format:** `UNPAFLK/<series>/<year>/<number>`. Never reuse an ID.
-- **Photos:** portrait, at least 600 px wide, in `public/media/people/`.
-- **When someone leaves:** set `status: "expired"` (or `"revoked"`) instead of deleting them, so their old QR code shows the card is no longer valid.
-- **QR for printing:** click the person's card, then **Download QR code** (1024 px PNG). Set `NEXT_PUBLIC_SITE_URL` to the real domain first; the QR encodes that address.
+### Setting up Neon
+
+1. In the Neon console, open your project → **Connect** → copy the connection string (`postgresql://…@….neon.tech/neondb?sslmode=require`).
+2. Put it in `.env.local` (never commit it):
+
+   ```
+   DATABASE_URL=postgresql://user:password@ep-xxxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+   ```
+3. Run `npm run db:seed`. It prints how many positions were written.
+4. In **Vercel → Project → Settings → Environment Variables**, add the same `DATABASE_URL` and redeploy once.
+
+### Appointing or replacing someone
+
+1. Upload the photo to **Cloudinary** (Media Library → Upload). Open it, copy the URL, and add `c_fill,g_face,w_600,h_750/` after `/upload/` so every photo is cropped to the same portrait size, e.g.
+   `https://res.cloudinary.com/<cloud>/image/upload/c_fill,g_face,w_600,h_750/v1712/unpaf/full-name.jpg`
+2. In `src/data/officials.ts`, fill in the position's entry:
+
+   ```ts
+   "UNPAFLK/EL/001": { name: "Full Name", credentials: "Ph.D", photo: "https://res.cloudinary.com/…" },
+   "UNPAFLK/DC/042": { name: "Full Name" },  // coordinators: no photo
+   ```
+3. Run `npm run db:seed`.
+
+To suspend or end an appointment, set `status: "suspended"`, `"revoked"` or `"expired"`; the person's QR code then shows that. Removing the entry makes the position vacant again.
+
+### Printing QR codes
+
+1. Set `NEXT_PUBLIC_SITE_URL` in `.env.local` to the real domain (e.g. `https://unpaf.lk`). The QR codes encode this address.
+2. Run `npm run qr:export`. It writes a 1024 px PNG for every position to `qr-codes/`, named by ID, plus `index.csv` listing each ID, position, holder and link.
+
+A single QR code can also be downloaded from the person's card on the site (click the card → **Download QR code**).
 
 ## Other content
 

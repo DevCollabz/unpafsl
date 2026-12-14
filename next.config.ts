@@ -14,7 +14,11 @@ const moved = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Officials' photos are hosted on Cloudinary.
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+  },
   async redirects() {
     return moved.flatMap(([from, to]) => [
       { source: from, destination: to, permanent: true },

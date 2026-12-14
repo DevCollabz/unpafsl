@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { appointments, departmentIds } from "@/data/leadership";
+import { buildRecords, departmentIds, positions } from "@/data/leadership";
+import { ambassadors, holders, members } from "@/data/officials";
 import { albums } from "@/data/gallery";
 import { splitEvents, stories } from "@/data/news";
 import { forms } from "@/lib/forms/definitions";
@@ -31,14 +32,24 @@ describe("translations", () => {
 });
 
 describe("content files", () => {
-  it("appointment IDs are unique, well formed, and photos exist", () => {
-    const ids = appointments.map((a) => a.id);
+  it("every position has a fixed, unique ID", () => {
+    const ids = positions().map((p) => p.id);
+    // 4 Board + 4 Executive + 30 department + 9 provincial + 125 district seats
+    expect(ids).toHaveLength(172);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const a of appointments) {
-      expect(a.id, a.id).toMatch(/^UNPAFLK\/[A-Z]{2}\/\d{4}\/\d{3}$/);
-      if (a.photo) expect(publicFile(a.photo), a.photo).toBe(true);
-      if (a.department) expect(departmentIds).toContain(a.department);
+    for (const id of ids) expect(id).toMatch(/^UNPAFLK\/(BD|EL|DD|PC|DC)\/\d{3}$/);
+    expect(ids).toContain("UNPAFLK/DD/061"); // Youth – Director
+    expect(ids).toContain("UNPAFLK/DC/042"); // Kandy – District Secretary
+  });
+
+  it("officials data refers to real positions and local photos exist", () => {
+    const records = buildRecords(holders, { ambassadors, members });
+    expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
+    for (const r of records) {
+      if (r.photo?.startsWith("/")) expect(publicFile(r.photo), r.photo).toBe(true);
+      if (r.department) expect(departmentIds).toContain(r.department);
     }
+    expect(() => buildRecords({ "UNPAFLK/XX/999": { name: "x" } }, { ambassadors: [], members: [] })).toThrow();
   });
   it("story and album images exist and links resolve", () => {
     for (const s of stories) {

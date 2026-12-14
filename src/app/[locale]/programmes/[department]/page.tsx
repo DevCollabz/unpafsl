@@ -7,17 +7,20 @@ import { StoryCard } from "@/components/news/StoryCard";
 import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { departmentColor, departmentIds, holdersOf, isDepartmentId } from "@/data/leadership";
+import { departmentColor, departmentIds, isDepartmentId } from "@/data/leadership";
 import { sortedStories } from "@/data/news";
 import { Link } from "@/i18n/navigation";
 import { loose } from "@/i18n/loose";
 import { routing } from "@/i18n/routing";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => departmentIds.map((department) => ({ locale, department })));
 }
 export const dynamicParams = false;
+// Re-read officials from the database at most once a minute.
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/programmes/[department]">) {
   const { department } = await params;
@@ -32,6 +35,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
   const t = await getTranslations("departments");
   const tp = await getTranslations("programmes");
   const tl = await getTranslations("leadership");
+  const reg = await getRegister();
   const tn = await getTranslations("news");
   const tc = await getTranslations("common");
   const list = loose(t).list;
@@ -92,8 +96,8 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
 
           <aside className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <PeopleGrid inline accent={color} office={tl("offices.departmentDirector")} people={holdersOf("departmentDirector", { department: id })} />
-              <PeopleGrid inline accent={color} office={tl("offices.deputyDirector")} people={holdersOf("deputyDirector", { department: id })} />
+              <PeopleGrid inline accent={color} office={tl("offices.departmentDirector")} seats={reg.seatsOf("departmentDirector", { department: id })} />
+              <PeopleGrid inline accent={color} office={tl("offices.deputyDirector")} seats={reg.seatsOf("deputyDirector", { department: id })} />
             </div>
             <div className="rounded-xl bg-un-50 p-6">
               <div className="flex items-center gap-2">

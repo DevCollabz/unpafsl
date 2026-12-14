@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
-import { findAppointment, idToCode } from "@/data/leadership";
+import { idToCode } from "@/data/leadership";
 import { env } from "@/lib/env";
+import { getRegister } from "@/lib/officials";
 
 /**
  * Print-quality PNG of an appointment's QR code (for ID cards and letters).
@@ -9,7 +10,7 @@ import { env } from "@/lib/env";
  */
 export async function GET(_req: Request, ctx: RouteContext<"/api/qr/[code]">) {
   const { code } = await ctx.params;
-  const a = findAppointment(code);
+  const a = (await getRegister()).find(code);
   if (!a) return new Response("Not found", { status: 404 });
   const canonical = idToCode(a.id);
   const png = await QRCode.toBuffer(`${env.siteUrl}/verify/${canonical}`, {

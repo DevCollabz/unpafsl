@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { normalizeCode, findAppointment } from "@/data/leadership";
+import { buildRecords, makeRegister, normalizeCode } from "@/data/leadership";
+import { ambassadors, holders, members } from "@/data/officials";
 import { rateLimited, submitForm } from "@/lib/forms/submit";
 
 const headers = (origin?: string, ip = "1.2.3.4") => new Headers({ host: "unpaf.lk", "x-forwarded-for": ip, ...(origin ? { origin } : {}) });
@@ -37,8 +38,10 @@ describe("submitForm", () => {
 
 describe("appointment IDs", () => {
   it("accepts typed and scanned forms of an ID", () => {
-    expect(normalizeCode(" unpaflk/bd/2026/001 ")).toBe("UNPAFLK-BD-2026-001");
-    expect(findAppointment("UNPAFLK BD 2026 001")?.office).toBe("president");
-    expect(findAppointment("UNPAFLK-XX-0000-000")).toBeUndefined();
+    expect(normalizeCode(" unpaflk/bd/001 ")).toBe("UNPAFLK-BD-001");
+    const reg = makeRegister(buildRecords(holders, { ambassadors, members }));
+    expect(reg.find("unpaflk bd 001")?.office).toBe("president");
+    expect(reg.find("UNPAFLK-DC-255")?.status).toBe("vacant");
+    expect(reg.find("UNPAFLK-XX-999")).toBeUndefined();
   });
 });

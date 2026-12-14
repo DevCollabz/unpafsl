@@ -7,15 +7,18 @@ import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { albums } from "@/data/gallery";
-import { departmentIds, holdersOf, boardOffices } from "@/data/leadership";
+import { boardOffices, departmentIds } from "@/data/leadership";
 import { districts } from "@/data/regions";
 import { sortedStories } from "@/data/news";
 import { involvePaths, site } from "@/data/site";
 import { loose } from "@/i18n/loose";
 import { Link } from "@/i18n/navigation";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/");
+// Re-read officials from the database at most once a minute.
+export const revalidate = 60;
 
 const pillarIcons = { education: BookOpen, youth: Sparkles, service: HeartHandshake } as const;
 const involveIcons = { member: UserPlus, partner: Handshake, volunteer: HandHeart } as const;
@@ -27,6 +30,7 @@ export default async function HomePage() {
   const tg = loose(await getTranslations("gallery"));
   const tc = await getTranslations("common");
   const tl = await getTranslations("leadership");
+  const reg = await getRegister();
   const [lead, ...rest] = await storyViews(
     [sortedStories.find((s) => s.featured && s.sriLanka) ?? sortedStories[0], ...sortedStories.filter((s) => !(s.featured && s.sriLanka))].slice(0, 3),
   );
@@ -108,7 +112,7 @@ export default async function HomePage() {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {boardOffices.map((office) => (
-            <PeopleGrid key={office} inline office={tl(`offices.${office}`)} people={holdersOf(office)} />
+            <PeopleGrid key={office} inline office={tl(`offices.${office}`)} seats={reg.seatsOf(office)} />
           ))}
         </div>
       </Section>

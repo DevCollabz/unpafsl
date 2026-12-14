@@ -5,11 +5,14 @@ import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { holdersOf, boardOffices } from "@/data/leadership";
+import { boardOffices } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/about", "about");
+// Re-read officials from the database at most once a minute.
+export const revalidate = 60;
 
 /** Official UN Sustainable Development Goal colours, goals 1–17. */
 const SDG_COLORS = [
@@ -21,6 +24,7 @@ export default async function AboutPage() {
   const t = await getTranslations("about");
   const tc = await getTranslations("common");
   const tl = await getTranslations("leadership");
+  const reg = await getRegister();
   const list = loose(t).list;
 
   return (
@@ -52,6 +56,43 @@ export default async function AboutPage() {
                     <Check aria-hidden className="size-3.5" strokeWidth={3} />
                   </span>
                   {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Vision, mission, objectives, values (Constitution & Governance Manual, section 2) */}
+      <Section tone="tint">
+        <div className="grid gap-6 md:grid-cols-2">
+          <article className="rounded-xl border-l-4 border-un-500 bg-white p-6 md:p-8">
+            <h2 className="text-2xl">{t("visionTitle")}</h2>
+            <p className="mt-3 text-lg text-slate-700">{t("vision")}</p>
+          </article>
+          <article className="rounded-xl border-l-4 border-emerald-600 bg-white p-6 md:p-8">
+            <h2 className="text-2xl">{t("missionTitle")}</h2>
+            <p className="mt-3 text-lg text-slate-700">{t("missionText")}</p>
+          </article>
+        </div>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 className="text-2xl">{t("objectivesTitle")}</h2>
+            <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              {list("objectives").map((o) => (
+                <li key={o} className="flex gap-2.5 text-slate-700">
+                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-un-700" />
+                  {o}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-2xl">{t("valuesTitle")}</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-2">
+              {list("values").map((v, i) => (
+                <li key={v} className="rounded-lg px-3 py-2.5 text-center text-sm font-semibold text-white" style={{ backgroundColor: ["#0b3a57", "#0e7c6b", "#1f6fbf", "#6b3fb8", "#c2410c"][i % 5] }}>
+                  {v}
                 </li>
               ))}
             </ul>
@@ -91,7 +132,7 @@ export default async function AboutPage() {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {boardOffices.map((office) => (
-            <PeopleGrid key={office} inline office={tl(`offices.${office}`)} people={holdersOf(office)} />
+            <PeopleGrid key={office} inline office={tl(`offices.${office}`)} seats={reg.seatsOf(office)} />
           ))}
         </div>
       </Section>

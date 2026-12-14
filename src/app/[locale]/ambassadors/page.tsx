@@ -5,11 +5,13 @@ import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { holdersOf } from "@/data/leadership";
 import { loose } from "@/i18n/loose";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/ambassadors", "ambassadors");
+// Re-read officials from the database at most once a minute.
+export const revalidate = 60;
 
 /** Sri Lanka's Peace Ambassadors and how they are appointed (manual section 7). */
 export default async function AmbassadorsPage() {
@@ -34,7 +36,7 @@ export default async function AmbassadorsPage() {
       </PageHeader>
 
       <Section>
-        <PeopleGrid columns="sm:grid-cols-2 lg:grid-cols-4" office={tl("offices.peaceAmbassador")} people={holdersOf("peaceAmbassador")} />
+        <PeopleGrid columns="sm:grid-cols-2 lg:grid-cols-4" office={tl("offices.peaceAmbassador")} seats={(await getRegister()).holdersOf("peaceAmbassador")} />
       </Section>
 
       <Section tone="muted" id="appointments" className="scroll-mt-20">

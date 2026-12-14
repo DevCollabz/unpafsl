@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local research notes and screenshots
 /.ref/
+
+# exported QR codes (npm run qr:export)
+/qr-codes/

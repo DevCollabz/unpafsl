@@ -20,7 +20,7 @@ export async function idCardProps(person: Appointment, role: string, withPhoto: 
     data: {
       id: person.id,
       code,
-      name: person.name,
+      name: person.name ?? person.id,
       office: role,
       credentials: person.credentials,
       photo: withPhoto ? person.photo : undefined,
@@ -29,7 +29,7 @@ export async function idCardProps(person: Appointment, role: string, withPhoto: 
       url: `${env.siteUrl}/verify/${code}`,
     },
     labels: {
-      open: t("cardFor", { name: person.name }),
+      open: t("cardFor", { name: person.name ?? person.id }),
       register: tv("register"),
       scan: tv("scan"),
       download: tv("downloadQr"),

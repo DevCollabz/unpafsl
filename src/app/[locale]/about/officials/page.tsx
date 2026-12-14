@@ -7,12 +7,15 @@ import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { Badge } from "@/components/ui/Badge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { departmentColor, departmentIds, districtRoleOffice, districtRoles, holdersOf } from "@/data/leadership";
+import { departmentColor, departmentIds, districtRoleOffice, districtRoles } from "@/data/leadership";
 import { districts, provinceDistricts, provinces } from "@/data/regions";
 import { Link } from "@/i18n/navigation";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/about/officials", "officials");
+// Re-read officials from the database at most once a minute.
+export const revalidate = 60;
 
 /**
  * National Department Directors (photo + QR), Provincial Coordinators and
@@ -24,7 +27,8 @@ export default async function OfficialsPage() {
   const tf = await getTranslations("forms");
   const tc = await getTranslations("common");
   const ta = await getTranslations("about");
-  const covered = districts.filter((d) => holdersOf("districtCoordinator", { district: d }).length > 0).length;
+  const reg = await getRegister();
+  const covered = districts.filter((d) => reg.holdersOf("districtCoordinator", { district: d }).length > 0).length;
 
   const jump = [
     ["#departments", t("levels.departments.title")],
@@ -68,8 +72,8 @@ export default async function OfficialsPage() {
                   <ArrowRight aria-hidden className="size-4 text-slate-400 group-hover:text-un-700 rtl:rotate-180" />
                 </Link>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <PeopleGrid inline accent={color} office={t("offices.departmentDirector")} people={holdersOf("departmentDirector", { department: id })} />
-                  <PeopleGrid inline accent={color} office={t("offices.deputyDirector")} people={holdersOf("deputyDirector", { department: id })} />
+                  <PeopleGrid inline accent={color} office={t("offices.departmentDirector")} seats={reg.seatsOf("departmentDirector", { department: id })} />
+                  <PeopleGrid inline accent={color} office={t("offices.deputyDirector")} seats={reg.seatsOf("deputyDirector", { department: id })} />
                 </div>
               </section>
             );
@@ -88,7 +92,7 @@ export default async function OfficialsPage() {
                 {tf(`options.province.${p}`)}
               </p>
               <ul className="mt-1 divide-y divide-slate-100">
-                <CoordinatorRow role={t("offices.provincialCoordinator")} people={holdersOf("provincialCoordinator", { province: p })} />
+                <CoordinatorRow role={t("offices.provincialCoordinator")} seats={reg.seatsOf("provincialCoordinator", { province: p })} />
               </ul>
             </li>
           ))}
@@ -116,7 +120,7 @@ export default async function OfficialsPage() {
                     <p className="font-semibold text-un-950">{tf(`options.district.${d}`)}</p>
                     <ul className="mt-1 divide-y divide-slate-100">
                       {districtRoles.map((r) => (
-                        <CoordinatorRow key={r} role={t(`offices.${districtRoleOffice[r]}`)} people={holdersOf(districtRoleOffice[r], { district: d })} />
+                        <CoordinatorRow key={r} role={t(`offices.${districtRoleOffice[r]}`)} seats={reg.seatsOf(districtRoleOffice[r], { district: d })} />
                       ))}
                     </ul>
                   </li>

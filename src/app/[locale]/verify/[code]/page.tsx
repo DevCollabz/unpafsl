@@ -1,4 +1,4 @@
-import { BadgeCheck, Ban, Clock, Download, ShieldAlert, UserRound } from "lucide-react";
+import { BadgeCheck, Ban, CircleDashed, Clock, Download, ShieldAlert, UserRound } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -6,26 +6,31 @@ import { QrCode } from "@/components/leadership/QrCode";
 import { VerifyForm } from "@/components/leadership/VerifyForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { appointments, findAppointment, idToCode, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
+import { idToCode, positions, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
+import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => appointments.map((a) => ({ locale, code: idToCode(a.id) })));
+  // Every fixed position is prerendered; ambassadors and members render on first visit.
+  return routing.locales.flatMap((locale) => positions().map((a) => ({ locale, code: idToCode(a.id) })));
 }
+// Re-read the record from the database at most once a minute.
+export const revalidate = 60;
 // Unknown IDs reach this page and call notFound(), which shows this folder's
 // "No record found" message (a 404) instead of the generic not-found page.
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/verify/[code]">) {
   const { code } = await params;
-  const a = findAppointment(code);
-  return pageMetadata(`/verify/${code}`, "verify", { title: a ? `${a.name} · ${a.id}` : undefined, index: false });
+  const a = (await getRegister()).find(code);
+  return pageMetadata(`/verify/${code}`, "verify", { title: a ? `${a.name ?? a.id} · ${a.id}` : undefined, index: false });
 }
 
 const statusStyle: Record<AppointmentStatus, { box: string; icon: typeof BadgeCheck }> = {
+  vacant: { box: "bg-slate-50 text-slate-800 ring-slate-200", icon: CircleDashed },
   active: { box: "bg-emerald-50 text-emerald-900 ring-emerald-200", icon: BadgeCheck },
   pending: { box: "bg-amber-50 text-amber-900 ring-amber-200", icon: Clock },
   expired: { box: "bg-slate-100 text-slate-800 ring-slate-300", icon: Clock },
@@ -36,7 +41,7 @@ const statusStyle: Record<AppointmentStatus, { box: string; icon: typeof BadgeCh
 /** Public record for one appointment: what a QR code on an ID card opens. */
 export default async function VerifyRecord({ params }: PageProps<"/[locale]/verify/[code]">) {
   const { code } = await params;
-  const a = findAppointment(code);
+  const a = (await getRegister()).find(code);
   if (!a) notFound();
 
   const t = await getTranslations("verify");
@@ -86,7 +91,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
               {!qrOnlyOffices.includes(a.office) && (
                 <div className="relative aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200">
                   {a.photo ? (
-                    <Image src={a.photo} alt={a.name} fill priority sizes="144px" className="object-cover object-top" />
+                    <Image src={a.photo} alt={a.name ?? ""} fill priority sizes="144px" className="object-cover object-top" />
                   ) : (
                     <span className="flex h-full items-center justify-center text-un-300">
                       <UserRound aria-hidden className="size-14" />
@@ -95,7 +100,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
                 </div>
               )}
               <div className="min-w-0">
-                <h1 className="text-2xl md:text-3xl">{a.name}</h1>
+                <h1 className="text-2xl md:text-3xl">{a.name ?? tl("vacant")}</h1>
                 <p className="mt-1 font-semibold text-un-700">{tl(`offices.${a.office}`)}</p>
                 {a.credentials && <p className="mt-1 text-sm text-slate-500">{a.credentials}</p>}
                 <dl className="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
