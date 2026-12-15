@@ -46,3 +46,6 @@ next-env.d.ts
 
 # exported QR codes (npm run qr:export)
 /qr-codes/
+
+# details collected for the site (may contain personal data)
+/details/
