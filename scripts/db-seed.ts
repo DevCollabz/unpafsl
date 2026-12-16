@@ -10,10 +10,11 @@ import { loadEnvConfig } from "@next/env";
 import { neon } from "@neondatabase/serverless";
 import { buildRecords, qrOnlyOffices } from "../src/data/leadership";
 import { ambassadors, holders, members } from "../src/data/officials";
+import { readDatabaseUrl } from "../src/lib/database-url";
 import { DELETE_VACANT_STALE_SQL, OFFICIALS_SETUP_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
 
 loadEnvConfig(process.cwd());
-const url = process.env.DATABASE_URL;
+const url = readDatabaseUrl();
 if (!url) {
   console.error("DATABASE_URL is not set. Add your Neon connection string to .env.local first.");
   process.exit(1);

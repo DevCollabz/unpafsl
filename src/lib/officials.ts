@@ -4,6 +4,7 @@ import { cache } from "react";
 import { ambassadors, holders, members } from "@/data/officials";
 import { buildRecords, makeRegister, positions, type Appointment, type AppointmentStatus, type Office } from "@/data/leadership";
 import type { District, Province } from "@/data/regions";
+import { readDatabaseUrl } from "./database-url";
 import { SELECT_OFFICIALS_SQL, type OfficialRow } from "./db-schema";
 
 /** How often pages that show officials re-read the database (seconds). */
@@ -33,7 +34,7 @@ const toAppointment = (r: OfficialRow): Appointment => ({
  * last good version instead of wrong data.
  */
 async function loadRecords(): Promise<Appointment[]> {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = readDatabaseUrl();
   if (!url) return buildRecords(holders, { ambassadors, members });
   const sql = neon(url);
   const rows = (await sql.query(SELECT_OFFICIALS_SQL)) as OfficialRow[];
