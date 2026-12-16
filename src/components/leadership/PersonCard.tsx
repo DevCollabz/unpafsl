@@ -53,7 +53,7 @@ export async function PersonCard({ office, seat, duty, accent }: { office: strin
           <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-un-600">{office}</p>
           <h3 className="mt-1 text-base leading-snug group-hover:text-un-700">{seat.name}</h3>
           {seat.credentials && <p className="mt-0.5 text-xs text-slate-500">{seat.credentials}</p>}
-          {duty && <p className="mt-2 text-sm text-slate-600">{duty}</p>}
+          {(seat.bio ?? duty) && <p className="mt-2 text-sm text-slate-600">{seat.bio ?? duty}</p>}
         </div>
         <div aria-hidden className="size-14 shrink-0 self-end rounded-md bg-white p-0.5 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: card.data.qrSvg }} />
       </div>

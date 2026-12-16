@@ -17,6 +17,7 @@ const toAppointment = (r: OfficialRow): Appointment => ({
   district: (r.district ?? undefined) as District | undefined,
   name: r.name ?? undefined,
   credentials: r.credentials ?? undefined,
+  bio: r.bio ?? undefined,
   photo: r.photo_url ?? undefined,
   since: r.since ?? undefined,
   until: r.until ?? undefined,
@@ -32,7 +33,7 @@ const toAppointment = (r: OfficialRow): Appointment => ({
  * last good version instead of wrong data.
  */
 async function loadRecords(): Promise<Appointment[]> {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL?.trim();
   if (!url) return buildRecords(holders, { ambassadors, members });
   const sql = neon(url);
   const rows = (await sql.query(SELECT_OFFICIALS_SQL)) as OfficialRow[];
@@ -42,7 +43,9 @@ async function loadRecords(): Promise<Appointment[]> {
     byId.delete(p.id);
     return row ? { ...row, ...p } : { ...p, status: "vacant" as const };
   });
-  return [...seats, ...byId.values()];
+  // Besides the fixed seats, only ambassadors and members come from the database.
+  const appointed = [...byId.values()].filter((r) => r.office === "peaceAmbassador" || r.office === "member");
+  return [...seats, ...appointed];
 }
 
 /** The register for this request (read once per render). */

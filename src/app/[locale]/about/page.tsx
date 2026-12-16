@@ -26,6 +26,7 @@ export default async function AboutPage() {
   const tl = await getTranslations("leadership");
   const reg = await getRegister();
   const list = loose(t).list;
+  const description = list("description");
 
   return (
     <>
@@ -43,22 +44,16 @@ export default async function AboutPage() {
           <div>
             <h2 className="text-3xl md:text-[2.25rem]">{t("orgTitle")}</h2>
             <div className="mt-6 space-y-4 text-lg text-slate-700">
-              <p>{t("p2")}</p>
-              <p>{t("p3")}</p>
+              {description.slice(0, 2).map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
             <p className="mt-8 border-l-4 border-un-500 pl-5 text-xl font-semibold text-un-900">{t("motto")}</p>
           </div>
-          <div className="rounded-2xl bg-un-50 p-7 md:p-9">
-            <ul className="space-y-4">
-              {list("facts").map((f) => (
-                <li key={f} className="flex gap-3 text-slate-700">
-                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-un-700 text-white">
-                    <Check aria-hidden className="size-3.5" strokeWidth={3} />
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
+          <div className="space-y-4 rounded-2xl bg-un-50 p-7 text-lg text-slate-700 md:p-9">
+            {description.slice(2).map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
         </div>
       </Section>

@@ -34,8 +34,8 @@ describe("translations", () => {
 describe("content files", () => {
   it("every position has a fixed, unique ID", () => {
     const ids = positions().map((p) => p.id);
-    // 4 Board + 4 Executive + 30 department + 9 provincial + 125 district seats
-    expect(ids).toHaveLength(172);
+    // 3 Board + 4 Executive + 30 department + 9 provincial + 125 district seats
+    expect(ids).toHaveLength(171);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^UNPAFLK\/(BD|EL|DD|PC|DC)\/\d{3}$/);
     expect(ids).toContain("UNPAFLK/DD/061"); // Youth – Director

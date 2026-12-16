@@ -10,9 +10,15 @@ const read = (name: string) => {
   return v ? v : undefined;
 };
 
+/** "www.unpaf.lk" or "https://www.unpaf.lk/" -> "https://www.unpaf.lk". */
+export function normalizeSiteUrl(value: string): string {
+  const v = value.trim().replace(/\/+$/, "");
+  return /^https?:\/\//i.test(v) ? v : `https://${v}`;
+}
+
 function siteUrl(): string {
   const explicit = read("NEXT_PUBLIC_SITE_URL");
-  if (explicit) return explicit.replace(/\/$/, "");
+  if (explicit) return normalizeSiteUrl(explicit);
   const vercel = read("VERCEL_PROJECT_PRODUCTION_URL") ?? read("VERCEL_URL");
   if (vercel) return `https://${vercel}`;
   return "http://localhost:3000";

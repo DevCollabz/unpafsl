@@ -3,13 +3,14 @@
  *   npm run db:seed
  * Creates the table on first run, then inserts or updates every position.
  * Safe to run as often as you like. Rows that are no longer in the file are
- * reported, never deleted (set their status to "expired" or "revoked" instead).
+ * removed only if nobody holds them; held rows are reported and kept
+ * (set their status to "expired" or "revoked" instead of deleting).
  */
 import { loadEnvConfig } from "@next/env";
 import { neon } from "@neondatabase/serverless";
 import { buildRecords, qrOnlyOffices } from "../src/data/leadership";
 import { ambassadors, holders, members } from "../src/data/officials";
-import { OFFICIALS_TABLE_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
+import { DELETE_VACANT_STALE_SQL, OFFICIALS_SETUP_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
 
 loadEnvConfig(process.cwd());
 const url = process.env.DATABASE_URL;
@@ -33,9 +34,10 @@ const rows = records.map((r) => ({
   department: r.department ?? null,
   province: r.province ?? null,
   district: r.district ?? null,
-  name: r.name ?? null,
-  credentials: r.credentials ?? null,
-  photo_url: r.photo ?? null,
+  name: r.name || null,
+  credentials: r.credentials || null,
+  bio: r.bio || null,
+  photo_url: r.photo || null,
   since: r.since ?? null,
   until: r.until ?? null,
   status: r.status,
@@ -43,9 +45,11 @@ const rows = records.map((r) => ({
 }));
 
 async function main() {
-  await sql.query(OFFICIALS_TABLE_SQL);
+  for (const statement of OFFICIALS_SETUP_SQL) await sql.query(statement);
   await sql.query(UPSERT_OFFICIALS_SQL, [JSON.stringify(rows)]);
 
+  const removed = (await sql.query(DELETE_VACANT_STALE_SQL, [ids])) as { id: string }[];
+  if (removed.length) console.log(`Removed empty positions no longer in the structure: ${removed.map((r) => r.id).join(", ")}`);
   const stale = (await sql.query(STALE_OFFICIALS_SQL, [ids])) as { id: string }[];
   const filled = records.filter((r) => r.status !== "vacant").length;
   console.log(`Seeded ${records.length} positions (${filled} filled, ${records.length - filled} vacant).`);

@@ -10,20 +10,20 @@ import type { District, Province } from "@/data/regions";
     BD/001  President / Chairperson          EL/001  Vice President / Deputy President
     BD/002  Secretary-General                EL/002  Deputy Secretary / Secretary Coordinator
     BD/003  Finance Director                 EL/003  Finance Officer
-    BD/004  Finance Director                 EL/004  National Executive Director
+                                             EL/004  National Executive Director
     DD/<department 01-15><1 Director | 2 Deputy Director>   e.g. DD/061 = Youth, Director
     PC/<province 01-09><seat>                               e.g. PC/011 = Western
     DC/<district 01-25><1 Coordinator | 2 Secretary | 3 Finance | 4 Programme | 5 Volunteer>
                                                             e.g. DC/042 = Kandy, District Secretary
     PA/<number>  Peace Ambassadors, MB/<number> Members (numbered as they are appointed)
 
-  Numbers never change. To add a seat (e.g. a third Finance Director), raise
+  Numbers never change. To add a seat (e.g. a second Finance Director, BD/004), raise
   the count in SEATS below; existing IDs stay the same.
 */
 
 /** How many seats some positions have. Raising a number adds seats; it never renumbers existing ones. */
 export const SEATS = {
-  financeDirectors: 2,
+  financeDirectors: 1,
   provincialCoordinatorsPerProvince: 1,
 } as const;
 
@@ -125,6 +125,8 @@ export interface Appointment {
   /** Empty while the position is vacant. */
   name?: string;
   credentials?: string;
+  /** One or two sentences about the person (English). Shown on the card and verification page. */
+  bio?: string;
   /** Cloudinary URL (or a /media/... path). Not used for coordinators. */
   photo?: string;
   since?: string;
@@ -166,6 +168,7 @@ export function positions(): Position[] {
 export interface Holder {
   name: string;
   credentials?: string;
+  bio?: string;
   photo?: string;
   since?: string;
   until?: string;

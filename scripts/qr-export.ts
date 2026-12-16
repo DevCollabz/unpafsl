@@ -13,7 +13,8 @@ import { buildRecords, idToCode } from "../src/data/leadership";
 import { ambassadors, holders, members } from "../src/data/officials";
 
 loadEnvConfig(process.cwd());
-const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
+const site = !raw || /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
 if (!site || site.includes("localhost")) {
   console.error("Set NEXT_PUBLIC_SITE_URL to the real domain (e.g. https://unpaf.lk) in .env.local before exporting QR codes.");
   process.exit(1);

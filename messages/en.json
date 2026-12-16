@@ -58,7 +58,7 @@
     "menu": "Menu",
     "language": "Language",
     "orgName": "UNPAF Sri Lanka",
-    "orgFull": "U.N. Peace Ambassador Foundation",
+    "orgFull": "United Nations Peace Ambassador Foundation",
     "closeMenu": "Close menu",
     "getInvolved": "Get involved"
   },
@@ -139,19 +139,9 @@
   "about": {
     "title": "About Us",
     "headline": "Connecting People. Developing Leaders. Building Peace.",
-    "p1": "UNPAF is an independent nongovernmental organization committed to peace education, human rights awareness and community service.",
-    "p2": "We believe that lasting peace begins with informed individuals, respectful relationships and opportunities to contribute. Our purpose is to educate, empower and connect people who want to make a positive difference in their communities.",
-    "p3": "We welcome people from diverse cultures, backgrounds and beliefs who share a commitment to human dignity, compassion and responsible leadership.",
+    "p1": "An international peace-focused foundation promoting peacebuilding, humanitarian service, human rights, interfaith harmony, social development and international cooperation.",
     "motto": "One Voice. One Dream. One Network.",
-    "orgTitle": "About the organization",
-    "facts": [
-      "Headquarters in Vancouver, Canada",
-      "Thousands of learning assets",
-      "In-house digital design studio",
-      "In-house learning design team",
-      "In-house enterprise solution management",
-      "Global content delivery team"
-    ],
+    "orgTitle": "United Nations Peace Ambassador Foundation (UNPAF)",
     "learning": "Learning is essential to life",
     "learningText": "At UNPAF, we hold a fundamental belief that learning is not just a phase, but an integral part of life's journey. Our courses are designed to facilitate continuous learning, enabling individuals to adapt, evolve, and thrive in an ever-changing world. Whether you're a student, a professional, or an aspiring leader, our learning opportunities empower you to stay curious, expand your horizons, and achieve your goals.",
     "diverse": "We believe in diverse thinking",
@@ -211,6 +201,12 @@
       "Cooperation",
       "Sustainability",
       "Service"
+    ],
+    "description": [
+      "The United Nations Peace Ambassador Foundation (UNPAF) is an international peace-focused foundation committed to promoting peacebuilding, humanitarian service, human rights, interfaith harmony, social development and international cooperation.",
+      "UNPAF seeks to encourage dialogue, strengthen relationships among nations and communities, promote mutual respect across religious and cultural differences, and support initiatives that contribute to a more peaceful, inclusive and sustainable world.",
+      "Through collaboration with peace advocates, community leaders, religious representatives, professionals, volunteers and humanitarian partners, the Foundation aims to advance the values of human dignity, equality, solidarity and peaceful coexistence.",
+      "Guided by its commitment to global peace and social responsibility, UNPAF strives to build bridges between communities, empower future generations and contribute positively to humanity."
     ]
   },
   "ambassadors": {
@@ -843,7 +839,7 @@
       }
     },
     "offices": {
-      "president": "President / Chairperson",
+      "president": "Founder & Founding President / Chairperson",
       "secretaryGeneral": "Secretary-General",
       "financeDirector": "Finance Director",
       "vicePresident": "Vice President / Deputy President",

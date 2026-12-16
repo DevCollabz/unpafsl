@@ -103,6 +103,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
                 <h1 className="text-2xl md:text-3xl">{a.name ?? tl("vacant")}</h1>
                 <p className="mt-1 font-semibold text-un-700">{tl(`offices.${a.office}`)}</p>
                 {a.credentials && <p className="mt-1 text-sm text-slate-500">{a.credentials}</p>}
+                {a.bio && <p className="mt-3 max-w-prose text-slate-700">{a.bio}</p>}
                 <dl className="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
                   {rows.map(([k, v]) => (
                     <div key={k}>
