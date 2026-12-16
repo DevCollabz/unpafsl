@@ -64,11 +64,11 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
         </div>
 
         <div className="grid gap-6 bg-white p-5 sm:grid-cols-[1fr_210px] sm:p-7">
-          <div className={data.withPhoto ? "grid gap-5 sm:grid-cols-[160px_1fr]" : ""}>
+          <div className={data.withPhoto ? "grid gap-5 sm:grid-cols-[180px_1fr]" : ""}>
             {data.withPhoto && (
               <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200 sm:mx-0 sm:w-full">
                 {data.photo ? (
-                  <Image src={portraitUrl(data.photo, 480)} alt={data.name} fill unoptimized={isCloudinary(data.photo)} sizes="176px" className="object-cover" />
+                  <Image src={portraitUrl(data.photo, 480)} alt={data.name} fill unoptimized={isCloudinary(data.photo)} sizes="180px" className="object-cover" />
                 ) : (
                   <span className="flex h-full items-center justify-center text-un-200">
                     <UserRound aria-hidden className="size-14" strokeWidth={1.5} />

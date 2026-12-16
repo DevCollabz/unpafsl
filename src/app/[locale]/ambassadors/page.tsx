@@ -36,7 +36,7 @@ export default async function AmbassadorsPage() {
       </PageHeader>
 
       <Section>
-        <PeopleGrid columns="sm:grid-cols-2 lg:grid-cols-4" office={tl("offices.peaceAmbassador")} seats={(await getRegister()).holdersOf("peaceAmbassador")} />
+        <PeopleGrid columns="sm:grid-cols-2 lg:grid-cols-3" office={tl("offices.peaceAmbassador")} seats={(await getRegister()).holdersOf("peaceAmbassador")} />
       </Section>
 
       <Section tone="muted" id="appointments" className="scroll-mt-20">

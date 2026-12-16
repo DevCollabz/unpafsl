@@ -35,7 +35,7 @@ export default async function GoverningBodyPage() {
   const duty = (office: string) => (loose(t).has(`duties.${office}`) ? loose(t)(`duties.${office}`) : undefined);
 
   const group = (offices: readonly (typeof boardOffices)[number][] | readonly (typeof executiveOffices)[number][]) => (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {offices.map((office) => (
         <PeopleGrid key={office} inline office={t(`offices.${office}`)} seats={reg.seatsOf(office)} duty={duty(office)} />
       ))}

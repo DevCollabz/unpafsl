@@ -12,7 +12,7 @@ export function PeopleGrid({
   duty,
   accent,
   inline = false,
-  columns = "sm:grid-cols-2 lg:grid-cols-4",
+  columns = "sm:grid-cols-2 lg:grid-cols-3",
 }: {
   seats: Appointment[];
   office: string;
