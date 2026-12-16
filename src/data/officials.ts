@@ -29,16 +29,16 @@ export const holders: Record<string, Holder> = {
     name: "Ambassador Dr. Badurdeen H. Saiyadeen",
     credentials: "D. Hum, Ph.D",
     bio: "Committed to advancing peacebuilding, humanitarian service, interfaith harmony, human dignity and international cooperation.",
-    photo: "/media/people/dr-b-h-saiyadeen.jpg", // PLACEHOLDER: replace with the Cloudinary URL
+    photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/hameed.jpg",
   }, // Founder & Founding President / Chairperson
   "UNPAFLK/BD/002": {
     name: "Dr. G K Manoj Nishantha Ganepalla",
-    photo: "", // paste Cloudinary URL
+    photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/ganepalla.jpg",
   }, // Secretary-General
   "UNPAFLK/BD/003": {
     name: "Dr. W.A.A. Sampath Indrajith",
     credentials: "Dip in Law / BSc. Psychology / Dip in Human Rights",
-    photo: "", // paste Cloudinary URL
+    photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/inrajith.jpg",
   }, // Finance Director
 
   // ==========================================================================
@@ -330,7 +330,7 @@ export const ambassadors: (Holder & { id: string })[] = [
     id: "UNPAFLK/PA/001",
     name: "Ambassador Dr. Badurdeen H. Saiyadeen",
     credentials: "D. Hum, Ph.D",
-    photo: "/media/people/dr-b-h-saiyadeen.jpg", // PLACEHOLDER: replace with the Cloudinary URL
+    photo: "/media/people/dr-b-h-saiyadeen.jpg",
   },
   {
     id: "UNPAFLK/PA/002",

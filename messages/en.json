@@ -63,7 +63,7 @@
     "getInvolved": "Get involved"
   },
   "footer": {
-    "motto": "One Voice, One Dream, One Network.",
+    "motto": "Promoting Peace, Human Rights & Human Dignity",
     "ngo": "UNPAF is an independent NGO supporting the UN Sustainable Development Goals",
     "rights": "© {year} UNPAF Sri Lanka. All rights reserved.",
     "about": "UNPAF Sri Lanka nurtures youth leaders and promotes peace, human dignity and community service.",
@@ -343,16 +343,14 @@
   },
   "contact": {
     "title": "Contact Us",
-    "address": "Address",
+    "address": "UNPAF – Sri Lanka",
     "contact": "Contact",
     "social": "Social",
     "sriLankaOffice": "UN Peace Ambassador Foundation — Sri Lanka",
-    "pendingAddress": "[Sri Lanka office address — to be confirmed]",
-    "pendingPhone": "[+94 — to be confirmed]",
-    "pendingEmail": "[Email — to be confirmed]",
     "headquarters": "International Headquarters",
     "lead": "Get in touch with UNPAF Sri Lanka. We usually reply within a few working days.",
-    "formTitle": "Send us a message"
+    "formTitle": "Send us a message",
+    "founderTitle": "Founder & CEO"
   },
   "forms": {
     "select": "Select…",

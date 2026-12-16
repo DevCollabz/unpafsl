@@ -77,16 +77,18 @@ export async function Footer() {
           <ul className="space-y-3 text-sm">
             <li className="flex gap-2.5">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
-              <span>{tct("pendingAddress")}</span>
+              <span>{tct("address")}</span>
             </li>
             <li className="flex gap-2.5">
               <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
-              <span>{tct("pendingPhone")}</span>
+              <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={link} dir="ltr">
+                {site.contact.phone}
+              </a>
             </li>
             <li className="flex gap-2.5">
               <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
-              <a href={`mailto:${site.hqContact.email}`} className={link}>
-                {site.hqContact.email}
+              <a href={`mailto:${site.contact.email}`} className={link}>
+                {site.contact.email}
               </a>
             </li>
           </ul>

@@ -1,6 +1,6 @@
 /**
  * Language-independent site facts. Translatable text lives in messages/*.json.
- * Sri Lanka contact details are still placeholders (messages: contact.pending*).
+ * Sri Lanka contact details are the Founder & CEO's (from his business card) until the office has its own.
  */
 export const site = {
   // International HQ details as published on unpaf.info (addresses stay in English).
@@ -12,8 +12,15 @@ export const site = {
     "V6X 0J8. CANADA",
   ],
   hqContact: { phone: "+236 867 1549", email: "H.E.Anba@unpaf.info" },
-  /** PLACEHOLDER: replace with the Sri Lanka office email. Shown on forms and in the footer. */
-  email: "H.E.Anba@unpaf.info",
+  /** Sri Lanka contact (Founder & CEO, Dr. B. H. Saiyadeen). Shown on the Contact page, in the footer and on forms. */
+  contact: {
+    name: "Dr. B. H. Saiyadeen",
+    phone: "+94 777 346 990",
+    email: "deen@unpaf.info",
+    website: "https://www.unpaf.info",
+  },
+  /** Email for questions and form fallback. */
+  email: "deen@unpaf.info",
   /** Year UNPAF launched in Sri Lanka (Colombo, 3 November 2023). */
   launchedInSriLanka: 2023,
   provinces: 9,
