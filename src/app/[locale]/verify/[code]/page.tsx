@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import { getRegister } from "@/lib/officials";
+import { isCloudinary, portraitUrl } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -55,6 +56,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
   const date = (d: string) => format.dateTime(new Date(`${d}T12:00:00Z`), { day: "numeric", month: "long", year: "numeric" });
   const term = a.since && a.until ? t("term", { from: date(a.since), until: date(a.until) }) : a.since ? t("since", { from: date(a.since) }) : t("termPending");
   const S = statusStyle[a.status];
+  const withPhoto = !qrOnlyOffices.includes(a.office);
 
   const rows: [string, string][] = [
     [t("fields.id"), a.id],
@@ -85,47 +87,51 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
             </div>
           </div>
 
-          <div className="grid gap-8 p-6 md:grid-cols-[1fr_240px] md:p-9">
-            <div className="flex flex-col gap-6 sm:flex-row">
-              {/* Coordinators and members have no photo, only the QR code. */}
-              {!qrOnlyOffices.includes(a.office) && (
-                <div className="relative aspect-[4/5] w-36 shrink-0 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200">
-                  {a.photo ? (
-                    <Image src={a.photo} alt={a.name ?? ""} fill priority sizes="144px" className="object-cover object-top" />
-                  ) : (
-                    <span className="flex h-full items-center justify-center text-un-300">
-                      <UserRound aria-hidden className="size-14" />
-                    </span>
-                  )}
-                </div>
-              )}
-              <div className="min-w-0">
-                <h1 className="text-2xl md:text-3xl">{a.name ?? tl("vacant")}</h1>
-                <p className="mt-1 font-semibold text-un-700">{tl(`offices.${a.office}`)}</p>
-                {a.credentials && <p className="mt-1 text-sm text-slate-500">{a.credentials}</p>}
-                {a.bio && <p className="mt-3 max-w-prose text-slate-700">{a.bio}</p>}
-                <dl className="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-                  {rows.map(([k, v]) => (
-                    <div key={k}>
-                      <dt className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{k}</dt>
-                      <dd className={`mt-0.5 font-medium text-un-950 ${k === t("fields.id") ? "font-mono" : ""}`}>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+          <div className={`grid gap-8 p-6 md:p-9 ${withPhoto ? "md:grid-cols-[220px_1fr_220px]" : "md:grid-cols-[1fr_220px]"}`}>
+            {/* Officials have a portrait; coordinators and members are shown with the QR code only. */}
+            {withPhoto && (
+              <div className="relative mx-auto aspect-[4/5] w-56 overflow-hidden rounded-2xl bg-un-50 shadow-md ring-1 ring-slate-200 md:mx-0 md:w-full">
+                {a.photo ? (
+                  <Image
+                    src={portraitUrl(a.photo, 560)}
+                    alt={a.name ?? ""}
+                    fill
+                    priority
+                    unoptimized={isCloudinary(a.photo)}
+                    sizes="224px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <span className="flex h-full items-center justify-center text-un-200">
+                    <UserRound aria-hidden className="size-16" strokeWidth={1.5} />
+                  </span>
+                )}
               </div>
+            )}
+            <div className="min-w-0 text-center md:text-start">
+              <p className="font-semibold text-un-700">{tl(`offices.${a.office}`)}</p>
+              <h1 className="mt-1 text-3xl md:text-4xl">{a.name ?? tl("vacant")}</h1>
+              {a.credentials && <p className="mt-2 text-slate-500">{a.credentials}</p>}
+              {a.bio && <p className="mt-4 max-w-prose text-lg leading-relaxed text-slate-700">{a.bio}</p>}
             </div>
-
-            <aside className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-5 text-center">
-              <QrCode value={url} label={t("qrAlt")} className="size-44 rounded-lg bg-white p-2" />
-              <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-600">{t("scan")}</p>
+            <aside className="flex flex-col items-center self-start rounded-xl border border-slate-200 bg-slate-50 p-5 text-center">
+              <QrCode value={url} label={t("qrAlt")} className="size-44 rounded-lg bg-white p-2 ring-1 ring-slate-200" />
+              <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{t("scan")}</p>
               <p className="mt-1 break-all text-xs text-slate-500">{url}</p>
               <a href={`/api/qr/${canonical}`} download className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
                 <Download aria-hidden className="size-4" />
                 {t("downloadQr")}
               </a>
             </aside>
+            <dl className="grid overflow-hidden rounded-xl border border-slate-200 text-sm sm:grid-cols-2 lg:grid-cols-3 md:col-span-full [&>div]:-mb-px [&>div]:-mr-px [&>div]:border-b [&>div]:border-r [&>div]:border-slate-100">
+              {rows.map(([k, v]) => (
+                <div key={k} className="px-4 py-3">
+                  <dt className="text-xs font-bold uppercase tracking-[0.1em] text-slate-500">{k}</dt>
+                  <dd className={`mt-1 font-medium text-un-950 ${k === t("fields.id") ? "font-mono" : ""}`}>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
           <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 px-6 py-4 text-sm md:px-9">
             <Link href="/about/governing-body" className="font-semibold text-un-700 hover:underline">
               {t("leadershipLink")}

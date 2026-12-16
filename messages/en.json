@@ -885,7 +885,8 @@
         "title": "Evidence",
         "body": "Projects and claims of impact should be supported by records."
       }
-    }
+    },
+    "viewId": "View ID & QR"
   },
   "verify": {
     "eyebrow": "Appointment register",

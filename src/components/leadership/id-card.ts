@@ -23,6 +23,7 @@ export async function idCardProps(person: Appointment, role: string, withPhoto: 
       name: person.name ?? person.id,
       office: role,
       credentials: person.credentials,
+      bio: withPhoto ? person.bio : undefined,
       photo: withPhoto ? person.photo : undefined,
       withPhoto,
       qrSvg: await qrSvgFor(person.id),

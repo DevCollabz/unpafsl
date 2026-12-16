@@ -330,13 +330,13 @@ export const ambassadors: (Holder & { id: string })[] = [
     id: "UNPAFLK/PA/001",
     name: "Ambassador Dr. Badurdeen H. Saiyadeen",
     credentials: "D. Hum, Ph.D",
-    photo: "/media/people/dr-b-h-saiyadeen.jpg",
+    photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/hameed.jpg",
   },
   {
     id: "UNPAFLK/PA/002",
     name: "Dr. W.A.A. Sampath Indrajith",
     credentials: "Dip in Law / BSc. Psychology / Dip in Human Rights",
-    photo: "", // paste Cloudinary URL
+    photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/inrajith.jpg", // paste Cloudinary URL
   },
   // { id: "UNPAFLK/PA/003", name: "Full Name", photo: "" },
 ];
