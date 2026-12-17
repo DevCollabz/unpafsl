@@ -18,7 +18,7 @@ export const generateMetadata = () => pageMetadata("/about/officials", "official
 export const revalidate = 60;
 
 /**
- * National Department Directors (photo + QR), Provincial Coordinators and
+ * National Department Directors (photo + QR), General, Provincial and
  * District Coordinators (QR only).
  */
 export default async function OfficialsPage() {
@@ -32,6 +32,7 @@ export default async function OfficialsPage() {
 
   const jump = [
     ["#departments", t("levels.departments.title")],
+    ["#coordinators", t("generalTitle")],
     ["#provinces", t("levels.provinces.title")],
     ["#districts", t("levels.districts.title")],
   ] as const;
@@ -81,9 +82,16 @@ export default async function OfficialsPage() {
         </div>
       </Section>
 
+      {/* General Coordinators: national, no area yet (QR only) */}
+      <Section tone="muted" id="coordinators" className="scroll-mt-20">
+        <SectionHeading eyebrow={t("districtsEyebrow")} title={t("generalTitle")} lead={t("generalLead")} />
+        <ul className="grid gap-x-6 rounded-xl border border-slate-200 bg-white px-4 py-2 sm:grid-cols-2 lg:grid-cols-3">
+          <CoordinatorRow role={t("offices.generalCoordinator")} seats={reg.holdersOf("generalCoordinator")} />
+        </ul>
+      </Section>
+
       {/* Provincial Coordinators (QR only) */}
-      <Section tone="muted" id="provinces" className="scroll-mt-20">
-        <SectionHeading eyebrow={t("districtsEyebrow")} title={t("levels.provinces.title")} lead={t("provincesLead")} />
+      <Section id="provinces" className="scroll-mt-20">        <SectionHeading eyebrow={t("districtsEyebrow")} title={t("levels.provinces.title")} lead={t("provincesLead")} />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {provinces.map((p) => (
             <li key={p} className="rounded-xl border border-slate-200 bg-white px-4 py-3">
@@ -100,7 +108,7 @@ export default async function OfficialsPage() {
       </Section>
 
       {/* District Coordinators: five positions per district (QR only) */}
-      <Section id="districts" className="scroll-mt-20">
+      <Section tone="muted" id="districts" className="scroll-mt-20">
         <SectionHeading
           eyebrow={t("districtsEyebrow")}
           title={t("levels.districts.title")}

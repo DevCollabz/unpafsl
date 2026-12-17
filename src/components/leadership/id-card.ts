@@ -15,22 +15,23 @@ export async function idCardProps(person: Appointment, role: string, withPhoto: 
   const t = await getTranslations("leadership");
   const tv = await getTranslations("verify");
   const tc = await getTranslations("common");
-  const code = idToCode(person.id);
+  const reg = person.regNo ?? person.id;
+  const code = idToCode(reg);
   return {
     data: {
-      id: person.id,
+      id: reg,
       code,
-      name: person.name ?? person.id,
+      name: person.name ?? reg,
       office: role,
       credentials: person.credentials,
       bio: withPhoto ? person.bio : undefined,
       photo: withPhoto ? person.photo : undefined,
       withPhoto,
-      qrSvg: await qrSvgFor(person.id),
+      qrSvg: await qrSvgFor(reg),
       url: `${env.siteUrl}/verify/${code}`,
     },
     labels: {
-      open: t("cardFor", { name: person.name ?? person.id }),
+      open: t("cardFor", { name: person.name ?? reg }),
       register: tv("register"),
       scan: tv("scan"),
       download: tv("downloadQr"),

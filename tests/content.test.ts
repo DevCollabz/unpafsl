@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildRecords, departmentIds, positions, regNumberOf } from "@/data/leadership";
-import { ambassadors, holders, members } from "@/data/officials";
+import { ambassadors, coordinators, holders, members } from "@/data/officials";
 import { albums } from "@/data/gallery";
 import { splitEvents, stories } from "@/data/news";
 import { forms } from "@/lib/forms/definitions";
@@ -32,27 +32,37 @@ describe("translations", () => {
 });
 
 describe("content files", () => {
-  it("every position has a fixed, unique ID", () => {
-    const ids = positions().map((p) => p.id);
-    // 4 Board + 3 Executive + 30 department + 9 provincial + 125 district seats, numbered 1-171
-    expect(ids).toHaveLength(171);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.map(regNumberOf).sort((a, b) => a! - b!)).toEqual(Array.from({ length: 171 }, (_, i) => i + 1));
-    for (const id of ids.slice(1)) expect(id).toMatch(/^<HS\/SL\/000\d+(AMB|DRT|COD)>>UNPAFSL>2027>IDC$/);
-    expect(ids[0]).toBe("<HS/SL/0001GP>>GOLBAL<UNPAF>2027>IDC");
-    expect(ids).toContain("<HS/SL/00013AMB>>UNPAFSL>2027>IDC"); // Youth – Director
-    expect(ids).toContain("<HS/SL/00026DRT>>UNPAFSL>2027>IDC"); // Climate – Deputy Director
-    expect(ids).toContain("<HS/SL/00063COD>>UNPAFSL>2027>IDC"); // Kandy – District Secretary (47 + 3*5 + 1)
+  it("positions 1-33 carry the numbers from the officials list; the rest wait for a number", () => {
+    const all = positions();
+    // 4 Board + 3 Executive + 30 department + 9 provincial + 125 district seats
+    expect(all).toHaveLength(171);
+    expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
+    const numbered = all.filter((p) => p.regNo);
+    expect(numbered.map((p) => regNumberOf(p.regNo!)).sort((a, b) => a! - b!)).toEqual(Array.from({ length: 33 }, (_, i) => i + 1));
+    for (const p of numbered.slice(1)) expect(p.regNo).toMatch(/^<HS\/SL\/000\d+(AMB|DRT)>>UNPAFSL>2027>IDC$/);
+    expect(numbered[0].regNo).toBe("<HS/SL/0001GP>>GOLBAL<UNPAF>2027>IDC");
+    expect(numbered.map((p) => p.regNo)).toContain("<HS/SL/00013AMB>>UNPAFSL>2027>IDC"); // Youth – Director
+    expect(all.find((p) => p.id === "seat/kandy/district-secretary")?.regNo).toBeUndefined();
+    expect(all.find((p) => p.id === "seat/peace-security/director")).toBeDefined();
   });
 
-  it("officials data refers to real positions and local photos exist", () => {
-    const records = buildRecords(holders, { ambassadors, members });
+  it("officials data refers to real positions and registration numbers are unique", () => {
+    const records = buildRecords(holders, { coordinators, ambassadors, members });
     expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
+    const nos = records.flatMap((r) => (r.regNo ? [regNumberOf(r.regNo)] : []));
+    expect(new Set(nos).size).toBe(nos.length);
+    expect(nos).toEqual(expect.arrayContaining(Array.from({ length: 49 }, (_, i) => i + 1)));
     for (const r of records) {
+      if (r.status !== "vacant") expect(r.regNo, r.id).toBeTruthy();
       if (r.photo?.startsWith("/")) expect(publicFile(r.photo), r.photo).toBe(true);
       if (r.department) expect(departmentIds).toContain(r.department);
     }
-    expect(() => buildRecords({ "<HS/SL/000999DRT>>UNPAFSL>2027>IDC": { name: "x" } }, { ambassadors: [], members: [] })).toThrow();
+    const none = { ambassadors: [], members: [] };
+    expect(() => buildRecords({ "<HS/SL/000999DRT>>UNPAFSL>2027>IDC": { name: "x" } }, none)).toThrow();
+    // Appointing to an un-numbered seat needs a registration number.
+    expect(() => buildRecords({ "seat/colombo/district-coordinator": { name: "x" } }, none)).toThrow(/regNo/);
+    const filled = buildRecords({ "seat/colombo/district-coordinator": { name: "x", regNo: "<HS/SL/00050COD>>UNPAFSL>2027>IDC" } }, none);
+    expect(filled.find((r) => r.id === "seat/colombo/district-coordinator")?.regNo).toBe("<HS/SL/00050COD>>UNPAFSL>2027>IDC");
   });
   it("story and album images exist and links resolve", () => {
     for (const s of stories) {

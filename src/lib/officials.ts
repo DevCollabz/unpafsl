@@ -1,7 +1,7 @@
 import "server-only";
 import { neon } from "@neondatabase/serverless";
 import { cache } from "react";
-import { ambassadors, holders, members } from "@/data/officials";
+import { ambassadors, coordinators, holders, members } from "@/data/officials";
 import { buildRecords, makeRegister, positions, regNumberOf, type Appointment, type AppointmentStatus, type Office } from "@/data/leadership";
 import type { District, Province } from "@/data/regions";
 import { readDatabaseUrl } from "./database-url";
@@ -12,6 +12,7 @@ export const OFFICIALS_REVALIDATE = 60;
 
 const toAppointment = (r: OfficialRow): Appointment => ({
   id: r.id,
+  regNo: r.reg_no ?? (regNumberOf(r.id) !== undefined ? r.id : undefined),
   office: r.office as Office,
   department: (r.department ?? undefined) as Appointment["department"],
   province: (r.province ?? undefined) as Province | undefined,
@@ -20,6 +21,7 @@ const toAppointment = (r: OfficialRow): Appointment => ({
   credentials: r.credentials ?? undefined,
   bio: r.bio ?? undefined,
   photo: r.photo_url ?? undefined,
+  ambassadorPhoto: r.ambassador_photo_url ?? undefined,
   since: r.since ?? undefined,
   until: r.until ?? undefined,
   status: (r.name ? r.status : "vacant") as AppointmentStatus,
@@ -35,7 +37,7 @@ const toAppointment = (r: OfficialRow): Appointment => ({
  */
 async function loadRecords(): Promise<Appointment[]> {
   const url = readDatabaseUrl();
-  if (!url) return buildRecords(holders, { ambassadors, members });
+  if (!url) return buildRecords(holders, { coordinators, ambassadors, members });
   const sql = neon(url);
   const rows = (await sql.query(SELECT_OFFICIALS_SQL)) as OfficialRow[];
   const byId = new Map(rows.map((r) => [r.id, toAppointment(r)]));
@@ -44,9 +46,9 @@ async function loadRecords(): Promise<Appointment[]> {
     byId.delete(p.id);
     return row ? { ...row, ...p } : { ...p, status: "vacant" as const };
   });
-  // Besides the fixed seats, only ambassadors and members come from the database.
+  // Besides the fixed seats, General Coordinators, ambassadors and members come from the database.
   // (Rows with old-format IDs, e.g. UNPAFLK/PA/001, are ignored until the next seed removes them.)
-  const appointed = [...byId.values()].filter((r) => (r.office === "peaceAmbassador" || r.office === "member") && regNumberOf(r.id) !== undefined);
+  const appointed = [...byId.values()].filter((r) => (r.office === "generalCoordinator" || r.office === "peaceAmbassador" || r.office === "member") && regNumberOf(r.id) !== undefined);
   return [...seats, ...appointed];
 }
 

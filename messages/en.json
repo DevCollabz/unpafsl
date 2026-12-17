@@ -813,6 +813,8 @@
     "executiveTitle": "Executive Leadership",
     "officialsTitle": "Directors & Coordinators",
     "officialsLead": "National Department Directors lead our programmes; Provincial and District Coordinators deliver them across Sri Lanka.",
+    "generalTitle": "General Coordinators",
+    "generalLead": "National coordinators who support programmes across Sri Lanka. Each has an ID with a QR code.",
     "provincesLead": "Provincial Coordinators coordinate programmes and district teams in each of the nine provinces.",
     "levels": {
       "board": {
@@ -852,6 +854,7 @@
       "districtFinanceCoordinator": "District Finance Coordinator",
       "districtProgrammeCoordinator": "District Programme Coordinator",
       "districtVolunteerCoordinator": "District Volunteer Coordinator",
+      "generalCoordinator": "General Coordinator",
       "member": "Member",
       "peaceAmbassador": "Peace Ambassador"
     },

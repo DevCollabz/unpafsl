@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import QRCode from "qrcode";
 import { buildRecords, idToCode } from "../src/data/leadership";
-import { ambassadors, holders, members } from "../src/data/officials";
+import { ambassadors, coordinators, holders, members } from "../src/data/officials";
 
 loadEnvConfig(process.cwd());
 const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
@@ -33,12 +33,14 @@ async function main() {
   const out = join(process.cwd(), "qr-codes");
   mkdirSync(out, { recursive: true });
   const csv = ["registration_no,position,holder,verify_url,file"];
-  for (const r of buildRecords(holders, { ambassadors, members })) {
-    const code = idToCode(r.id);
+  // Only records with a registration number get a QR code (vacant un-numbered seats have none yet).
+  for (const r of buildRecords(holders, { coordinators, ambassadors, members })) {
+    if (!r.regNo) continue;
+    const code = idToCode(r.regNo);
     const link = `${site}/verify/${code}`;
     await QRCode.toFile(join(out, `${code}.png`), link, { errorCorrectionLevel: "M", margin: 2, width: 1024, color: { dark: "#072538", light: "#ffffff" } });
     const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    csv.push([q(r.id), q(label(r)), q(r.name ?? ""), link, `${code}.png`].join(","));
+    csv.push([q(r.regNo), q(label(r)), q(r.name ?? ""), link, `${code}.png`].join(","));
   }
   writeFileSync(join(out, "index.csv"), csv.join("\n") + "\n");
   console.log(`Wrote ${csv.length - 1} QR codes to qr-codes/ (see index.csv).`);

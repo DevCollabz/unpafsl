@@ -43,7 +43,7 @@ export default async function AmbassadorsPage() {
         {ambassadors.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ambassadors.map((a) => (
-              <PersonCard key={a.id} seat={a} office={a.department ? `${tl(`offices.${a.office}`)} · ${td(`items.${a.department}.title`)}` : tl(`offices.${a.office}`)} />
+              <PersonCard key={a.id} seat={{ ...a, photo: a.ambassadorPhoto || a.photo }} office={a.department ? `${tl(`offices.${a.office}`)} · ${td(`items.${a.department}.title`)}` : tl(`offices.${a.office}`)} />
             ))}
           </div>
         ) : (

@@ -6,7 +6,8 @@ import { QrCode } from "@/components/leadership/QrCode";
 import { VerifyForm } from "@/components/leadership/VerifyForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { idToCode, positions, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
+import { buildRecords, idToCode, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
+import { ambassadors, coordinators, holders, members } from "@/data/officials";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
@@ -15,8 +16,9 @@ import { isCloudinary, portraitUrl } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
-  // Every fixed position is prerendered; ambassadors and members render on first visit.
-  return routing.locales.flatMap((locale) => positions().map((a) => ({ locale, code: idToCode(a.id) })));
+  // Every record with a registration number in the file is prerendered; others render on first visit.
+  const codes = buildRecords(holders, { coordinators, ambassadors, members }).flatMap((a) => (a.regNo ? [idToCode(a.regNo)] : []));
+  return routing.locales.flatMap((locale) => codes.map((code) => ({ locale, code })));
 }
 // Re-read the record from the database at most once a minute.
 export const revalidate = 60;
@@ -27,7 +29,7 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }: PageProps<"/[locale]/verify/[code]">) {
   const { code } = await params;
   const a = (await getRegister()).find(code);
-  return pageMetadata(`/verify/${code}`, "verify", { title: a ? `${a.name ?? a.id} · ${a.id}` : undefined, index: false });
+  return pageMetadata(`/verify/${code}`, "verify", { title: a ? `${a.name ?? a.regNo} · ${a.regNo}` : undefined, index: false });
 }
 
 const statusStyle: Record<AppointmentStatus, { box: string; icon: typeof BadgeCheck }> = {
@@ -50,7 +52,8 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
   const td = await getTranslations("departments");
   const tf = await getTranslations("forms");
   const format = await getFormatter();
-  const canonical = idToCode(a.id);
+  const reg = a.regNo!;
+  const canonical = idToCode(reg);
   // The QR always points at the language-neutral URL on the production domain.
   const url = `${env.siteUrl}/verify/${canonical}`;
   const date = (d: string) => format.dateTime(new Date(`${d}T12:00:00Z`), { day: "numeric", month: "long", year: "numeric" });
@@ -59,7 +62,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
   const withPhoto = !qrOnlyOffices.includes(a.office);
 
   const rows: [string, string][] = [
-    [t("fields.id"), a.id],
+    [t("fields.id"), reg],
     [t("fields.office"), tl(`offices.${a.office}`)],
     ...(a.department ? ([[t("fields.department"), td(`items.${a.department}.title`)]] as [string, string][]) : []),
     ...(a.district ? ([[t("fields.area"), tf(`options.district.${a.district}`)]] as [string, string][]) : []),
@@ -76,7 +79,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
           <header className="relative isolate overflow-hidden bg-un-950 px-6 py-6 text-white md:px-9">
             <div aria-hidden className="absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-un-700/40" />
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-un-200">{t("register")}</p>
-            <p className="mt-2 break-all font-mono text-lg font-bold text-un-300 sm:text-2xl md:text-3xl">{a.id}</p>
+            <p className="mt-2 break-all font-mono text-lg font-bold text-un-300 sm:text-2xl md:text-3xl">{reg}</p>
           </header>
 
           <div className={`flex items-start gap-3 px-6 py-4 ring-1 ring-inset md:px-9 ${S.box}`} role="status">

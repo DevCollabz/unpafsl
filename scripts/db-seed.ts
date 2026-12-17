@@ -9,7 +9,7 @@
 import { loadEnvConfig } from "@next/env";
 import { neon } from "@neondatabase/serverless";
 import { buildRecords, qrOnlyOffices, regNumberOf } from "../src/data/leadership";
-import { ambassadors, holders, members } from "../src/data/officials";
+import { ambassadors, coordinators, holders, members } from "../src/data/officials";
 import { readDatabaseUrl } from "../src/lib/database-url";
 import { DELETE_OLD_FORMAT_SQL, DELETE_VACANT_STALE_SQL, OFFICIALS_SETUP_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
 
@@ -21,18 +21,22 @@ if (!url) {
 }
 const sql = neon(url);
 
-const records = buildRecords(holders, { ambassadors, members });
+const records = buildRecords(holders, { coordinators, ambassadors, members });
 const ids = records.map((r) => r.id);
+const dupeIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+if (dupeIds.length) throw new Error(`Listed twice: ${[...new Set(dupeIds)].join(", ")}`);
 // Links use the number only, so two records must never share a number (e.g. 0007AMB and 0007DRT).
-const nos = records.map((r) => regNumberOf(r.id));
-const bad = records.filter((r, i) => nos[i] === undefined || nos.indexOf(nos[i]) !== i).map((r) => r.id);
-if (bad.length) throw new Error(`Missing or duplicate registration numbers: ${bad.join(", ")}`);
+const numbered = records.filter((r) => r.regNo);
+const nos = numbered.map((r) => regNumberOf(r.regNo!));
+const dupes = numbered.filter((_, i) => nos.indexOf(nos[i]) !== i).map((r) => r.regNo);
+if (dupes.length) throw new Error(`Registration number used twice: ${dupes.join(", ")}`);
 for (const r of records) {
   if (r.photo && qrOnlyOffices.includes(r.office)) console.warn(`Note: ${r.id} is a coordinator/member; its photo is not shown on the site.`);
 }
 
 const rows = records.map((r) => ({
   id: r.id,
+  reg_no: r.regNo ?? null,
   office: r.office,
   department: r.department ?? null,
   province: r.province ?? null,
@@ -41,6 +45,7 @@ const rows = records.map((r) => ({
   credentials: r.credentials || null,
   bio: r.bio || null,
   photo_url: r.photo || null,
+  ambassador_photo_url: r.ambassadorPhoto || null,
   since: r.since ?? null,
   until: r.until ?? null,
   status: r.status,
@@ -50,8 +55,12 @@ const rows = records.map((r) => ({
 async function main() {
   for (const statement of OFFICIALS_SETUP_SQL) await sql.query(statement);
   await sql.query(UPSERT_OFFICIALS_SQL, [JSON.stringify(rows)]);
-  const old = (await sql.query(DELETE_OLD_FORMAT_SQL)) as { id: string }[];
-  if (old.length) console.log(`Removed ${old.length} rows with old UNPAFLK/... IDs (replaced by registration numbers).`);
+  // The previous site version reads the old UNPAFLK/... rows, so they are removed only on request,
+  // once the new version is live:  npm run db:seed -- --remove-old
+  if (process.argv.includes("--remove-old")) {
+    const old = (await sql.query(DELETE_OLD_FORMAT_SQL)) as { id: string }[];
+    console.log(`Removed ${old.length} rows with old UNPAFLK/... IDs.`);
+  }
 
   const removed = (await sql.query(DELETE_VACANT_STALE_SQL, [ids])) as { id: string }[];
   if (removed.length) console.log(`Removed empty positions no longer in the structure: ${removed.map((r) => r.id).join(", ")}`);

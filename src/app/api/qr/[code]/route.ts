@@ -12,7 +12,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/qr/[code]">) {
   const { code } = await ctx.params;
   const a = (await getRegister()).find(code);
   if (!a) return new Response("Not found", { status: 404 });
-  const canonical = idToCode(a.id);
+  const canonical = idToCode(a.regNo!);
   const png = await QRCode.toBuffer(`${env.siteUrl}/verify/${canonical}`, {
     type: "png",
     errorCorrectionLevel: "M",
