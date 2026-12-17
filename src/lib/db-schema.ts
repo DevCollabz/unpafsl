@@ -5,7 +5,7 @@
 export const OFFICIALS_SETUP_SQL: string[] = [
   `
 create table if not exists officials (
-  id          text primary key,           -- fixed position ID, e.g. UNPAFLK/BD/001
+  id          text primary key,           -- registration number, e.g. <HS/SL/0007AMB>>UNPAFSL>2027>IDC
   office      text not null,
   department  text,
   province    text,
@@ -39,6 +39,9 @@ export const STALE_OFFICIALS_SQL = "select id from officials where not (id = any
 
 /** Removes rows no longer in the file that nobody holds (e.g. a seat that was removed). Held rows are kept. */
 export const DELETE_VACANT_STALE_SQL = "delete from officials where not (id = any($1::text[])) and name is null returning id";
+
+/** One-time clean-up: rows with the old "UNPAFLK/BD/001" IDs, replaced by registration numbers. */
+export const DELETE_OLD_FORMAT_SQL = "delete from officials where id like 'UNPAFLK/%' returning id";
 
 /** select * so a table created before a column was added (e.g. bio) still reads; missing columns are undefined. */
 export const SELECT_OFFICIALS_SQL = "select * from officials";

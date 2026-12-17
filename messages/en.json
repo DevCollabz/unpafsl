@@ -839,8 +839,8 @@
     "offices": {
       "president": "Founder & Founding President / Chairperson",
       "secretaryGeneral": "Secretary-General",
-      "financeDirector": "Finance Director",
-      "vicePresident": "Vice President / Deputy President",
+      "financeDirector": "Deputy President & Finance Director",
+      "asiaCoordinator": "Asian Countries Coordinator (India / Malaysia / Thailand)",
       "deputySecretary": "Deputy Secretary / Secretary Coordinator",
       "financeOfficer": "Finance Officer",
       "nationalExecutiveDirector": "National Executive Director",
@@ -892,11 +892,10 @@
     "eyebrow": "Appointment register",
     "title": "Verify an appointment",
     "lead": "Check that a person holds an appointment with UNPAF Sri Lanka. Scan the QR code on their ID, or enter the ID below.",
-    "label": "Appointment ID",
-    "placeholder": "UNPAFLK/NO/2026/001",
+    "label": "Registration number",
     "submit": "Verify",
-    "howTitle": "Where to find the ID",
-    "howBody": "It is printed under the photo on the ID card, for example UNPAFLK/DD/2026/004. Letters can be typed in any case.",
+    "howTitle": "Where to find the registration number",
+    "howBody": "It is printed on the ID card, for example {example}. You can type the whole number or just the middle part, such as {short}.",
     "register": "UNPAF Sri Lanka · Appointment register",
     "status": {
       "active": "Verified: appointment active",
@@ -915,7 +914,7 @@
       "vacant": "This is an official UNPAF Sri Lanka position. Nobody holds it at present."
     },
     "fields": {
-      "id": "ID",
+      "id": "Registration No.",
       "office": "Office",
       "department": "Department",
       "term": "Term",

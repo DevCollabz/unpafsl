@@ -8,10 +8,10 @@
  */
 import { loadEnvConfig } from "@next/env";
 import { neon } from "@neondatabase/serverless";
-import { buildRecords, qrOnlyOffices } from "../src/data/leadership";
+import { buildRecords, qrOnlyOffices, regNumberOf } from "../src/data/leadership";
 import { ambassadors, holders, members } from "../src/data/officials";
 import { readDatabaseUrl } from "../src/lib/database-url";
-import { DELETE_VACANT_STALE_SQL, OFFICIALS_SETUP_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
+import { DELETE_OLD_FORMAT_SQL, DELETE_VACANT_STALE_SQL, OFFICIALS_SETUP_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
 
 loadEnvConfig(process.cwd());
 const url = readDatabaseUrl();
@@ -23,8 +23,10 @@ const sql = neon(url);
 
 const records = buildRecords(holders, { ambassadors, members });
 const ids = records.map((r) => r.id);
-const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-if (dupes.length) throw new Error(`Duplicate IDs: ${[...new Set(dupes)].join(", ")}`);
+// Links use the number only, so two records must never share a number (e.g. 0007AMB and 0007DRT).
+const nos = records.map((r) => regNumberOf(r.id));
+const bad = records.filter((r, i) => nos[i] === undefined || nos.indexOf(nos[i]) !== i).map((r) => r.id);
+if (bad.length) throw new Error(`Missing or duplicate registration numbers: ${bad.join(", ")}`);
 for (const r of records) {
   if (r.photo && qrOnlyOffices.includes(r.office)) console.warn(`Note: ${r.id} is a coordinator/member; its photo is not shown on the site.`);
 }
@@ -48,6 +50,8 @@ const rows = records.map((r) => ({
 async function main() {
   for (const statement of OFFICIALS_SETUP_SQL) await sql.query(statement);
   await sql.query(UPSERT_OFFICIALS_SQL, [JSON.stringify(rows)]);
+  const old = (await sql.query(DELETE_OLD_FORMAT_SQL)) as { id: string }[];
+  if (old.length) console.log(`Removed ${old.length} rows with old UNPAFLK/... IDs (replaced by registration numbers).`);
 
   const removed = (await sql.query(DELETE_VACANT_STALE_SQL, [ids])) as { id: string }[];
   if (removed.length) console.log(`Removed empty positions no longer in the structure: ${removed.map((r) => r.id).join(", ")}`);

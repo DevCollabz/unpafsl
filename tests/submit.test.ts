@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildRecords, makeRegister, normalizeCode } from "@/data/leadership";
+import { buildRecords, idToCode, makeRegister, normalizeCode } from "@/data/leadership";
 import { ambassadors, holders, members } from "@/data/officials";
 import { rateLimited, submitForm } from "@/lib/forms/submit";
 
@@ -37,11 +37,18 @@ describe("submitForm", () => {
 });
 
 describe("appointment IDs", () => {
-  it("accepts typed and scanned forms of an ID", () => {
-    expect(normalizeCode(" unpaflk/bd/001 ")).toBe("UNPAFLK-BD-001");
+  it("accepts typed, pasted and scanned forms of a registration number", () => {
+    expect(normalizeCode(" <HS/SL/0007AMB>>UNPAFSL>2027>IDC ")).toBe("0007AMB");
+    expect(normalizeCode("<HS/SL/0001GP>>GOLBAL<UNPAF>2027>IDC")).toBe("0001GP");
+    expect(normalizeCode("hs/sl/00010drt")).toBe("00010DRT");
     const reg = makeRegister(buildRecords(holders, { ambassadors, members }));
-    expect(reg.find("unpaflk bd 001")?.office).toBe("president");
-    expect(reg.find("UNPAFLK-DC-255")?.status).toBe("vacant");
-    expect(reg.find("UNPAFLK-XX-999")).toBeUndefined();
+    expect(reg.find("0001GP")?.office).toBe("president");
+    expect(reg.find("<HS/SL/0003AMB>>UNPAFSL>2027>IDC")?.office).toBe("financeDirector");
+    expect(reg.find("0007drt")?.name).toBe(reg.find("0007AMB")?.name); // type letters may change; the number decides
+    expect(reg.find("00033DRT")?.office).toBe("asiaCoordinator");
+    expect(reg.find("000171COD")?.status).toBe("vacant");
+    expect(reg.find("UNPAFLK-BD-001")).toBeUndefined();
+    expect(reg.find("000999DRT")).toBeUndefined();
+    expect(reg.ambassadors().map((a) => idToCode(a.id))).toEqual(["0001GP", "0002AMB", "0003AMB", "0004AMB", "0006AMB", "0007AMB", "00013AMB"]);
   });
 });

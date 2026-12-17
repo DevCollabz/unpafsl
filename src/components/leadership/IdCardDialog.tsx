@@ -55,7 +55,7 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
           <div aria-hidden className="absolute -right-10 -top-14 -z-10 size-44 rounded-full bg-un-700/40" />
           <div className="min-w-0">
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-un-200">{labels.register}</p>
-            <p className="mt-1 font-mono text-lg font-bold tracking-wide text-un-300 sm:text-xl">{data.id}</p>
+            <p className="mt-1 break-all font-mono text-base font-bold text-un-300 sm:text-lg">{data.id}</p>
           </div>
           <button type="button" onClick={close} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-un-950 hover:bg-un-50">
             <X aria-hidden className="size-5" />

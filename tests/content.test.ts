@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildRecords, departmentIds, positions } from "@/data/leadership";
+import { buildRecords, departmentIds, positions, regNumberOf } from "@/data/leadership";
 import { ambassadors, holders, members } from "@/data/officials";
 import { albums } from "@/data/gallery";
 import { splitEvents, stories } from "@/data/news";
@@ -34,12 +34,15 @@ describe("translations", () => {
 describe("content files", () => {
   it("every position has a fixed, unique ID", () => {
     const ids = positions().map((p) => p.id);
-    // 3 Board + 4 Executive + 30 department + 9 provincial + 125 district seats
+    // 4 Board + 3 Executive + 30 department + 9 provincial + 125 district seats, numbered 1-171
     expect(ids).toHaveLength(171);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(id).toMatch(/^UNPAFLK\/(BD|EL|DD|PC|DC)\/\d{3}$/);
-    expect(ids).toContain("UNPAFLK/DD/061"); // Youth – Director
-    expect(ids).toContain("UNPAFLK/DC/042"); // Kandy – District Secretary
+    expect(ids.map(regNumberOf).sort((a, b) => a! - b!)).toEqual(Array.from({ length: 171 }, (_, i) => i + 1));
+    for (const id of ids.slice(1)) expect(id).toMatch(/^<HS\/SL\/000\d+(AMB|DRT|COD)>>UNPAFSL>2027>IDC$/);
+    expect(ids[0]).toBe("<HS/SL/0001GP>>GOLBAL<UNPAF>2027>IDC");
+    expect(ids).toContain("<HS/SL/00013AMB>>UNPAFSL>2027>IDC"); // Youth – Director
+    expect(ids).toContain("<HS/SL/00026DRT>>UNPAFSL>2027>IDC"); // Climate – Deputy Director
+    expect(ids).toContain("<HS/SL/00063COD>>UNPAFSL>2027>IDC"); // Kandy – District Secretary (47 + 3*5 + 1)
   });
 
   it("officials data refers to real positions and local photos exist", () => {
@@ -49,7 +52,7 @@ describe("content files", () => {
       if (r.photo?.startsWith("/")) expect(publicFile(r.photo), r.photo).toBe(true);
       if (r.department) expect(departmentIds).toContain(r.department);
     }
-    expect(() => buildRecords({ "UNPAFLK/XX/999": { name: "x" } }, { ambassadors: [], members: [] })).toThrow();
+    expect(() => buildRecords({ "<HS/SL/000999DRT>>UNPAFSL>2027>IDC": { name: "x" } }, { ambassadors: [], members: [] })).toThrow();
   });
   it("story and album images exist and links resolve", () => {
     for (const s of stories) {

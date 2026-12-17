@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { VerifyForm } from "@/components/leadership/VerifyForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { normalizeCode } from "@/data/leadership";
+import { EXAMPLE_REG_NO, idToCode, normalizeCode } from "@/data/leadership";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
@@ -28,7 +28,7 @@ export default async function VerifyPage({ params, searchParams }: PageProps<"/[
       </PageHeader>
       <Section narrow>
         <h2 className="text-2xl">{t("howTitle")}</h2>
-        <p className="mt-3 text-slate-600">{t("howBody")}</p>
+        <p className="mt-3 text-slate-600">{t("howBody", { example: EXAMPLE_REG_NO, short: idToCode(EXAMPLE_REG_NO) })}</p>
       </Section>
     </>
   );

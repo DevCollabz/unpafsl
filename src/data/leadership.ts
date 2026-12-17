@@ -1,37 +1,40 @@
 import type { District, Province } from "@/data/regions";
 
 /*
-  Positions of UNPAF Sri Lanka ("UNPAFLK – Board and Executive Responsibilities")
-  and their FIXED IDs. Every position has its ID and QR code from the start;
-  the person holding it (name, photo) is set in src/data/officials.ts and can
-  change later without changing the ID or reprinting the QR code.
+  Positions of UNPAF Sri Lanka and their FIXED registration numbers. Every
+  position has its number and QR code from the start; the person holding it
+  (name, photo) is set in src/data/officials.ts and can change later without
+  changing the number or reprinting the QR code.
 
-  ID FORMAT  UNPAFLK/<series>/<number>
-    BD/001  President / Chairperson          EL/001  Vice President / Deputy President
-    BD/002  Secretary-General                EL/002  Deputy Secretary / Secretary Coordinator
-    BD/003  Finance Director                 EL/003  Finance Officer
-                                             EL/004  National Executive Director
-    DD/<department 01-15><1 Director | 2 Deputy Director>   e.g. DD/061 = Youth, Director
-    PC/<province 01-09><seat>                               e.g. PC/011 = Western
-    DC/<district 01-25><1 Coordinator | 2 Secretary | 3 Finance | 4 Programme | 5 Volunteer>
-                                                            e.g. DC/042 = Kandy, District Secretary
-    PA/<number>  Peace Ambassadors, MB/<number> Members (numbered as they are appointed)
+  REGISTRATION NUMBER (UNPAF standard, as on the ID cards)
+    <HS/SL/000{no}{type}>>UNPAFSL>2027>IDC      e.g. <HS/SL/0007AMB>>UNPAFSL>2027>IDC
+      no    1-33 as in the officials list (GOVERNANCE PRINCIPLES AND STRUCTURE)
+            34-37 Peace & Security and Humanitarian departments (vacant)
+            38-46 Provincial Coordinators, 47-171 District teams (5 per district)
+      type  GP Founding President, AMB Peace Ambassador, DRT Director/Officer, COD Coordinator
+  Web links and QR codes use only the distinct part, e.g. /verify/0007AMB.
+  The number (7) alone identifies the record, so a link keeps working if the type changes.
 
-  Numbers never change. To add a seat (e.g. a second Finance Director, BD/004), raise
-  the count in SEATS below; existing IDs stay the same.
+  To add a position, give it the next free number (172 upward); never reuse a number.
 */
 
-/** How many seats some positions have. Raising a number adds seats; it never renumbers existing ones. */
-export const SEATS = {
-  financeDirectors: 1,
-  provincialCoordinatorsPerProvince: 1,
-} as const;
+/** Year printed in registration numbers. */
+export const REG_YEAR = "2027";
+/** The Founding President's number differs from the pattern (as issued). */
+const FOUNDER_REG_NO = `<HS/SL/0001GP>>GOLBAL<UNPAF>${REG_YEAR}>IDC`;
+/** Holders registered as Peace Ambassadors (type AMB). Other officials are DRT, coordinators COD. */
+const ambassadorNos = new Set([2, 3, 4, 6, 7, 13]);
+
+export const regNo = (no: number, type: string) => (no === 1 ? FOUNDER_REG_NO : `<HS/SL/000${no}${type}>>UNPAFSL>${REG_YEAR}>IDC`);
+/** Example shown on the verification page. */
+export const EXAMPLE_REG_NO = regNo(7, "AMB");
+const officialType = (no: number) => (ambassadorNos.has(no) ? "AMB" : "DRT");
 
 export const offices = [
   "president",
   "secretaryGeneral",
   "financeDirector",
-  "vicePresident",
+  "asiaCoordinator",
   "deputySecretary",
   "financeOfficer",
   "nationalExecutiveDirector",
@@ -48,10 +51,10 @@ export const offices = [
 ] as const;
 export type Office = (typeof offices)[number];
 
-export const boardOffices = ["president", "secretaryGeneral", "financeDirector"] as const satisfies readonly Office[];
-export const executiveOffices = ["vicePresident", "deputySecretary", "financeOfficer", "nationalExecutiveDirector"] as const satisfies readonly Office[];
+export const boardOffices = ["president", "secretaryGeneral", "financeDirector", "asiaCoordinator"] as const satisfies readonly Office[];
+export const executiveOffices = ["deputySecretary", "financeOfficer", "nationalExecutiveDirector"] as const satisfies readonly Office[];
 
-/** The five positions in every district team, in display order (= the last digit of the ID). */
+/** The five positions in every district team, in display order. */
 export const districtRoles = ["coordinator", "secretary", "finance", "programme", "volunteer"] as const;
 export type DistrictRole = (typeof districtRoles)[number];
 export const districtRoleOffice: Record<DistrictRole, Office> = {
@@ -89,10 +92,10 @@ export const departmentIds = [
 ] as const;
 export type DepartmentId = (typeof departmentIds)[number];
 
-/** Fixed numbers used in IDs. Written out (not computed from list order) so they never shift. */
+/** Registration number of each department's Director (the Deputy Director is the next number). Written out so numbers never shift. */
 const departmentNo: Record<DepartmentId, number> = {
-  "peace-security": 1, "human-rights": 2, humanitarian: 3, women: 4, children: 5, youth: 6, education: 7, elderly: 8,
-  "drug-prevention": 9, health: 10, livelihoods: 11, climate: 12, volunteer: 13, international: 14, research: 15,
+  "human-rights": 7, women: 9, children: 11, youth: 13, education: 15, elderly: 17, "drug-prevention": 19, health: 21,
+  livelihoods: 23, climate: 25, volunteer: 27, international: 29, research: 31, "peace-security": 34, humanitarian: 36,
 };
 /** Order from the Board and Executive Responsibilities document. */
 const provinceNo: Record<Province, number> = {
@@ -103,6 +106,9 @@ const districtNo: Record<District, number> = {
   jaffna: 10, kilinochchi: 11, mannar: 12, vavuniya: 13, mullaitivu: 14, batticaloa: 15, ampara: 16, trincomalee: 17,
   kurunegala: 18, puttalam: 19, anuradhapura: 20, polonnaruwa: 21, badulla: 22, monaragala: 23, ratnapura: 24, kegalle: 25,
 };
+/** Provincial Coordinators are numbers 38-46, district teams 47-171. */
+const provinceRegNo = (p: Province) => 37 + provinceNo[p];
+const districtRegNo = (d: District, roleIndex: number) => 47 + (districtNo[d] - 1) * districtRoles.length + roleIndex;
 
 /** Department colours following the manual's tiles, darkened so white text passes WCAG AA. */
 const palette = ["#0b3a57", "#0e7c6b", "#1f6fbf", "#6b3fb8", "#c2410c"] as const;
@@ -138,28 +144,25 @@ export interface Appointment {
 
 export type Position = Pick<Appointment, "id" | "office" | "department" | "province" | "district" | "sort">;
 
-const pad = (n: number, width: number) => String(n).padStart(width, "0");
-
 /** Every fixed position, in display order. */
 export function positions(): Position[] {
   const out: Position[] = [];
-  const add = (p: Omit<Position, "sort">) => out.push({ ...p, sort: out.length });
-  add({ id: "UNPAFLK/BD/001", office: "president" });
-  add({ id: "UNPAFLK/BD/002", office: "secretaryGeneral" });
-  for (let i = 0; i < SEATS.financeDirectors; i++) add({ id: `UNPAFLK/BD/${pad(3 + i, 3)}`, office: "financeDirector" });
-  add({ id: "UNPAFLK/EL/001", office: "vicePresident" });
-  add({ id: "UNPAFLK/EL/002", office: "deputySecretary" });
-  add({ id: "UNPAFLK/EL/003", office: "financeOfficer" });
-  add({ id: "UNPAFLK/EL/004", office: "nationalExecutiveDirector" });
+  const add = (no: number, type: string, p: Omit<Position, "sort" | "id">) => out.push({ ...p, id: regNo(no, type), sort: out.length });
+  const official = (no: number, p: Omit<Position, "sort" | "id">) => add(no, officialType(no), p);
+  official(1, { office: "president" });
+  official(2, { office: "secretaryGeneral" });
+  official(3, { office: "financeDirector" }); // Deputy President & Finance Director
+  official(33, { office: "asiaCoordinator" });
+  official(4, { office: "deputySecretary" });
+  official(5, { office: "financeOfficer" });
+  official(6, { office: "nationalExecutiveDirector" });
   for (const d of departmentIds) {
-    add({ id: `UNPAFLK/DD/${pad(departmentNo[d], 2)}1`, office: "departmentDirector", department: d });
-    add({ id: `UNPAFLK/DD/${pad(departmentNo[d], 2)}2`, office: "deputyDirector", department: d });
+    official(departmentNo[d], { office: "departmentDirector", department: d });
+    official(departmentNo[d] + 1, { office: "deputyDirector", department: d });
   }
-  for (const p of Object.keys(provinceNo) as Province[]) {
-    for (let s = 1; s <= SEATS.provincialCoordinatorsPerProvince; s++) add({ id: `UNPAFLK/PC/${pad(provinceNo[p], 2)}${s}`, office: "provincialCoordinator", province: p });
-  }
+  for (const p of Object.keys(provinceNo) as Province[]) add(provinceRegNo(p), "COD", { office: "provincialCoordinator", province: p });
   for (const d of Object.keys(districtNo) as District[]) {
-    districtRoles.forEach((r, i) => add({ id: `UNPAFLK/DC/${pad(districtNo[d], 2)}${i + 1}`, office: districtRoleOffice[r], district: d }));
+    districtRoles.forEach((r, i) => add(districtRegNo(d, i), "COD", { office: districtRoleOffice[r], district: d }));
   }
   return out;
 }
@@ -191,19 +194,29 @@ export function buildRecords(holders: Record<string, Holder>, extra: { ambassado
   ];
 }
 
-/** URL-safe form of an ID: "UNPAFLK/BD/001" -> "UNPAFLK-BD-001". */
-export const idToCode = (id: string) => id.replace(/\//g, "-");
-
-/** Accepts what people type or scan (any case, "/", "-", spaces) and returns the URL code. */
+/**
+ * Accepts what people type, paste or scan and returns the URL code (the distinct
+ * part of the registration number): "<HS/SL/0007AMB>>UNPAFSL>2027>IDC", "hs/sl/0007amb",
+ * "0007AMB" -> "0007AMB". Anything else is cleaned up but otherwise kept.
+ */
 export function normalizeCode(input: string): string {
-  return input
-    .trim()
-    .toUpperCase()
-    .replace(/[\s/\\_.]+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 40);
+  const s = input.trim().toUpperCase();
+  const m = s.match(/HS\W*SL\W*(\d+)\s*([A-Z]*)/) ?? s.match(/^\W*(\d+)\s*([A-Z]*)\W*$/);
+  if (m) return `${m[1]}${m[2]}`;
+  return s.replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 }
+
+/** URL-safe code of a registration number: "<HS/SL/0007AMB>>UNPAFSL>2027>IDC" -> "0007AMB". */
+export const idToCode = (id: string) => normalizeCode(id);
+
+/** The number that identifies a record ("0007AMB" -> 7), or undefined. */
+export function regNumberOf(code: string): number | undefined {
+  const m = normalizeCode(code).match(/^(\d+)[A-Z]*$/);
+  return m ? Number(m[1]) : undefined;
+}
+
+/** Officials registered as Peace Ambassadors (AMB) and the Founding President (GP). */
+export const isAmbassadorId = (id: string) => /^\d+(AMB|GP)$/.test(idToCode(id));
 
 const current = (a: Appointment) => a.status === "active" || a.status === "pending";
 
@@ -217,10 +230,13 @@ export function makeRegister(records: Appointment[]) {
     (!where.province || a.province === where.province);
   return {
     all: sorted,
+    /** Finds a record by its number, so "0007AMB", "0007DRT", "7" and the full registration number all match. */
     find: (code: string) => {
-      const c = normalizeCode(code);
-      return sorted.find((a) => idToCode(a.id) === c);
+      const n = regNumberOf(code);
+      return n === undefined ? undefined : sorted.find((a) => regNumberOf(a.id) === n);
     },
+    /** Current Peace Ambassadors: officials registered as ambassadors, then other appointed ambassadors. */
+    ambassadors: () => sorted.filter((a) => current(a) && (a.office === "peaceAmbassador" || isAmbassadorId(a.id))),
     /** Every seat of an office (filled or vacant), for showing the structure. */
     seatsOf: (office: Office, where: { department?: DepartmentId; district?: District; province?: Province } = {}) =>
       sorted.filter((a) => match(a, office, where) && (a.status === "vacant" || current(a))),

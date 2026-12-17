@@ -76,7 +76,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
           <header className="relative isolate overflow-hidden bg-un-950 px-6 py-6 text-white md:px-9">
             <div aria-hidden className="absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-un-700/40" />
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-un-200">{t("register")}</p>
-            <p className="mt-2 font-mono text-2xl font-bold tracking-wide text-un-300 md:text-3xl">{a.id}</p>
+            <p className="mt-2 break-all font-mono text-lg font-bold text-un-300 sm:text-2xl md:text-3xl">{a.id}</p>
           </header>
 
           <div className={`flex items-start gap-3 px-6 py-4 ring-1 ring-inset md:px-9 ${S.box}`} role="status">
@@ -127,7 +127,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
               {rows.map(([k, v]) => (
                 <div key={k} className="px-4 py-3">
                   <dt className="text-xs font-bold uppercase tracking-[0.1em] text-slate-500">{k}</dt>
-                  <dd className={`mt-1 font-medium text-un-950 ${k === t("fields.id") ? "font-mono" : ""}`}>{v}</dd>
+                  <dd className={`mt-1 font-medium text-un-950 ${k === t("fields.id") ? "break-all font-mono" : ""}`}>{v}</dd>
                 </div>
               ))}
             </dl>

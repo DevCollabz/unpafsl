@@ -1,6 +1,7 @@
 import { Check, Scale, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
+import { PersonCard } from "@/components/leadership/PersonCard";
 import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -19,7 +20,9 @@ export default async function AmbassadorsPage() {
   const tp = await getTranslations("appointments");
   const tl = await getTranslations("leadership");
   const tc = await getTranslations("common");
+  const td = await getTranslations("departments");
   const list = loose(tp).list;
+  const ambassadors = (await getRegister()).ambassadors();
 
   return (
     <>
@@ -36,7 +39,16 @@ export default async function AmbassadorsPage() {
       </PageHeader>
 
       <Section>
-        <PeopleGrid columns="sm:grid-cols-2 lg:grid-cols-3" office={tl("offices.peaceAmbassador")} seats={(await getRegister()).holdersOf("peaceAmbassador")} />
+        {/* Officials registered as Peace Ambassadors keep their one ID; each card shows their position. */}
+        {ambassadors.length ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ambassadors.map((a) => (
+              <PersonCard key={a.id} seat={a} office={a.department ? `${tl(`offices.${a.office}`)} · ${td(`items.${a.department}.title`)}` : tl(`offices.${a.office}`)} />
+            ))}
+          </div>
+        ) : (
+          <PeopleGrid office={tl("offices.peaceAmbassador")} seats={[]} />
+        )}
       </Section>
 
       <Section tone="muted" id="appointments" className="scroll-mt-20">

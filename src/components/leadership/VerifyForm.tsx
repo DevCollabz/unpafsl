@@ -1,6 +1,7 @@
 import { ScanSearch } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { buttonClass } from "@/components/ui/Button";
+import { EXAMPLE_REG_NO } from "@/data/leadership";
 import { localizedPath, type Locale } from "@/i18n/routing";
 
 /** ID lookup. A plain GET form, so it works without JavaScript. */
@@ -18,11 +19,11 @@ export async function VerifyForm({ id = "verify-id", tone = "light", defaultValu
           id={id}
           name="id"
           required
-          maxLength={40}
+          maxLength={60}
           autoComplete="off"
           spellCheck={false}
           defaultValue={defaultValue}
-          placeholder={t("placeholder")}
+          placeholder={EXAMPLE_REG_NO}
           className="input h-12 pl-9 font-mono uppercase placeholder:normal-case"
         />
       </div>

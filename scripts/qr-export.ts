@@ -32,13 +32,13 @@ const label = (r: ReturnType<typeof buildRecords>[number]) => {
 async function main() {
   const out = join(process.cwd(), "qr-codes");
   mkdirSync(out, { recursive: true });
-  const csv = ["id,position,holder,verify_url,file"];
+  const csv = ["registration_no,position,holder,verify_url,file"];
   for (const r of buildRecords(holders, { ambassadors, members })) {
     const code = idToCode(r.id);
     const link = `${site}/verify/${code}`;
     await QRCode.toFile(join(out, `${code}.png`), link, { errorCorrectionLevel: "M", margin: 2, width: 1024, color: { dark: "#072538", light: "#ffffff" } });
     const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    csv.push([r.id, q(label(r)), q(r.name ?? ""), link, `${code}.png`].join(","));
+    csv.push([q(r.id), q(label(r)), q(r.name ?? ""), link, `${code}.png`].join(","));
   }
   writeFileSync(join(out, "index.csv"), csv.join("\n") + "\n");
   console.log(`Wrote ${csv.length - 1} QR codes to qr-codes/ (see index.csv).`);
