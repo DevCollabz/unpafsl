@@ -79,7 +79,7 @@ To suspend or end an appointment, set `status: "suspended"`, `"revoked"` or `"ex
 
 ### Printing QR codes
 
-1. Set `NEXT_PUBLIC_SITE_URL` in `.env.local` to the real domain (e.g. `https://unpaf.lk`). The QR codes encode this address.
+1. Set `NEXT_PUBLIC_SITE_URL` in `.env.local` to the real domain (e.g. `https://www.unpafsl.lk`). The QR codes encode this address.
 2. Run `npm run qr:export`. It writes a 1024 px PNG for every position to `qr-codes/`, named by ID, plus `index.csv` listing each ID, position, holder and link.
 
 A single QR code can also be downloaded from the person's card on the site (click the card → **Download QR code**).

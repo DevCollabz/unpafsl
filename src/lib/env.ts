@@ -10,7 +10,7 @@ const read = (name: string) => {
   return v ? v : undefined;
 };
 
-/** "www.unpaf.lk" or "https://www.unpaf.lk/" -> "https://www.unpaf.lk". */
+/** "www.unpafsl.lk" or "https://www.unpafsl.lk/" -> "https://www.unpafsl.lk". */
 export function normalizeSiteUrl(value: string): string {
   const v = value.trim().replace(/\/+$/, "");
   return /^https?:\/\//i.test(v) ? v : `https://${v}`;
@@ -28,7 +28,7 @@ export const env = {
   siteUrl: siteUrl(),
   email: {
     resendApiKey: read("RESEND_API_KEY"),
-    /** Sender, e.g. "UNPAF Sri Lanka <forms@unpaf.lk>" (must be a verified Resend domain). */
+    /** Sender, e.g. "UNPAF Sri Lanka <forms@unpafsl.lk>" (must be a verified Resend domain). */
     from: read("EMAIL_FROM"),
     /** Inbox that receives Join, Partner and Contact submissions. */
     formsTo: read("FORMS_TO"),

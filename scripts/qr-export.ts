@@ -16,7 +16,7 @@ loadEnvConfig(process.cwd());
 const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
 const site = !raw || /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
 if (!site || site.includes("localhost")) {
-  console.error("Set NEXT_PUBLIC_SITE_URL to the real domain (e.g. https://unpaf.lk) in .env.local before exporting QR codes.");
+  console.error("Set NEXT_PUBLIC_SITE_URL to the real domain (e.g. https://www.unpafsl.lk) in .env.local before exporting QR codes.");
   process.exit(1);
 }
 
