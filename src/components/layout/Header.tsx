@@ -111,7 +111,7 @@ export function Header() {
       {/* Main bar */}
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={t("homeLink")}>
-          <Emblem alt={tc("emblemAlt")} priority className="size-11" />
+          <Emblem alt={tc("emblemAlt")} priority className="h-11 w-auto" />
           <span className="leading-tight">
             <span className="block text-[1.0625rem] font-bold text-un-950">{t("orgName")}</span>
             {/* Hidden where the full nav needs the room; the utility bar repeats it. */}

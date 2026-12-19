@@ -1,15 +1,6 @@
 import Image from "next/image";
 
-/** Official UNPAF emblem (downloaded from unpaf.info). Pass a translated `alt`. */
+/** UNPAFLK emblem (wreath, globe and dove). Pass a translated `alt`; size it with `className`. */
 export function Emblem({ alt, className = "", priority = false }: { alt: string; className?: string; priority?: boolean }) {
-  return (
-    <Image
-      src="/media/brand/unpaf-emblem.png"
-      alt={alt}
-      width={360}
-      height={360}
-      priority={priority}
-      className={`aspect-square object-contain ${className}`}
-    />
-  );
+  return <Image src="/media/brand/unpaflk-emblem.webp" alt={alt} width={900} height={783} priority={priority} className={`object-contain ${className}`} />;
 }

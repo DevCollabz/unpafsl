@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { isLocale, routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
+import { SHARE_IMAGE } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 // Sinhala: Abhaya Libre for reading text, Gemunu Libre for headings.
@@ -25,8 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(env.siteUrl),
     title: { default: `${t("siteName")} | ${t("title")}`, template: `%s | ${t("siteName")}` },
     description: t("description"),
-    icons: { icon: "/media/brand/unpaf-emblem.png", apple: "/media/brand/unpaf-emblem.png" },
-    twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: [SHARE_IMAGE] },
   };
 }
 

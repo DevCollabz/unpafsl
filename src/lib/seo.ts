@@ -3,6 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { localeInfo, localizedPath, routing, type Locale } from "@/i18n/routing";
 import { loose } from "@/i18n/loose";
 
+/** Picture shown when a page link is shared (WhatsApp, Facebook, X). */
+export const SHARE_IMAGE = "/media/brand/og-image.jpg";
 /** hreflang alternates for one path (each language plus x-default). */
 export function languageAlternates(path: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -32,6 +34,7 @@ export async function pageMetadata(path: string, page?: string, opts: { title?: 
       locale: localeInfo[locale].og,
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => localeInfo[l].og),
       url: localizedPath(locale, path),
+      images: [{ url: SHARE_IMAGE, width: 1200, height: 630, alt: t("siteName") }],
     },
     robots: opts.index === false ? { index: false, follow: false } : undefined,
   };

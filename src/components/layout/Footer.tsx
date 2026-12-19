@@ -22,8 +22,8 @@ export async function Footer() {
       <div className="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="flex items-center gap-3" aria-label={th("homeLink")}>
-            <span className="rounded-full bg-white p-1">
-              <Emblem alt={tc("emblemAlt")} className="size-11" />
+            <span className="rounded-xl bg-white p-1.5">
+              <Emblem alt={tc("emblemAlt")} className="h-11 w-auto" />
             </span>
             <span className="leading-tight">
               <span className="block font-bold text-white">{th("orgName")}</span>
