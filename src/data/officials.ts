@@ -11,7 +11,7 @@ import type { Holder } from "./leadership";
   Positions without a number yet ("seat/..."): when you appoint someone, add
   their registration number too, e.g.
     "seat/colombo/district-coordinator": { regNo: "<HS/SL/00055COD>>UNPAFSL>2027>IDC", name: "Full Name" },
-  Next free number: 55 (40 was withdrawn; never reuse it).
+  Next free number: 55 (40 and 49 were withdrawn; never reuse them).
 
     "<HS/SL/0004AMB>>UNPAFSL>2027>IDC": {
       name: "Full Name",                         // empty name = position shown as "To be appointed"
@@ -41,14 +41,14 @@ export const holders: Record<string, Holder> = {
     ambassadorPhoto: "", // Ambassadors page
   },
   "<HS/SL/0002AMB>>UNPAFSL>2027>IDC": { //   2 Secretary-General
-    name: "Dr. G K Manoj Nishantha Ganepalla",
+    name: "Amb. Dr. G K Manoj Nishantha Ganepalla",
     credentials: "Justice of the Peace (Whole Island) / Drug Counsellor",
     bio: "National Organizer (Drug Prevention), Commonwealth Buddhist Council.",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/ganepalla.jpg",
     ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587537/WhatsApp_Image_2026-12-18_at_2.51.31_PM.jpg", // Ambassadors page
   },
   "<HS/SL/0003AMB>>UNPAFSL>2027>IDC": { //   3 Deputy President & Finance Director
-    name: "Dr. W.A.A. Sampath Indrajith",
+    name: "Amb. Dr. W.A.A. Sampath Indrajith",
     credentials: "Psychology Counsellor (BSc. Psychology) / Dip in Law / Dip in Human Rights",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/inrajith.jpg",
     ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM.jpg", // Ambassadors page
@@ -84,7 +84,7 @@ export const holders: Record<string, Holder> = {
 
   // Children’s Development and Protection
   "<HS/SL/00011DRT>>UNPAFSL>2027>IDC": { name: "Ms. Muthumuni Punya Shyamali de Silva", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587553/WhatsApp_Image_2026-12-18_at_2.51.38_PM_2.jpg" }, //  11 Director
-  "<HS/SL/00012DRT>>UNPAFSL>2027>IDC": { name: "", photo: "" }, //  12 Deputy Director
+  "<HS/SL/00012DRT>>UNPAFSL>2027>IDC": { name: "Dr. Greshan Fernando", photo: "" }, //  12 Deputy Director
 
   // Youth Development and Leadership
   "<HS/SL/00013AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Chandana Perera", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg" }, //  13 Director
@@ -340,7 +340,7 @@ export const holders: Record<string, Holder> = {
 /**
  * General Coordinators (QR only, no photo), from UNPAF MEMBER DETAILS - 2027.
  * Each has their own registration number and QR code. Add new ones with the
- * next free number (55 upward); never reuse a number. 40 was withdrawn when Dr. Kithsiri became Director, Elderly Care (00017DRT).
+ * next free number (55 upward); never reuse a number. 40 and 49 were withdrawn when Dr. Kithsiri became Director, Elderly Care (00017DRT) and Dr. Greshan Fernando Deputy Director, Children (00012DRT).
  */
 export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00034COD>>UNPAFSL>2027>IDC", name: "Mr. R.M.W.S. Kumara" },
@@ -357,7 +357,6 @@ export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00046COD>>UNPAFSL>2027>IDC", name: "Mr. Nissanka Bandara" },
   { id: "<HS/SL/00047COD>>UNPAFSL>2027>IDC", name: "Dr. Indika Dias Jayasinghe" },
   { id: "<HS/SL/00048COD>>UNPAFSL>2027>IDC", name: "Dr. S M Sugath Padma Kumara" },
-  { id: "<HS/SL/00049COD>>UNPAFSL>2027>IDC", name: "Dr. Greshan Fernando" },
   { id: "<HS/SL/00050COD>>UNPAFSL>2027>IDC", name: "Muhammedh Inthiqab Muhammedh Infaz" },
   { id: "<HS/SL/00051COD>>UNPAFSL>2027>IDC", name: "Mr. Mohamed Sally Ameer Mohideen" },
   { id: "<HS/SL/00052COD>>UNPAFSL>2027>IDC", name: "Moulavi Shavul Hameed Mohammadu Aroos" },

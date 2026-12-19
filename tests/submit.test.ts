@@ -47,14 +47,18 @@ describe("appointment IDs", () => {
     expect(reg.find("0007drt")?.name).toBe(reg.find("0007AMB")?.name); // type letters may change; the number decides
     expect(reg.find("00033DRT")?.office).toBe("asiaCoordinator");
     expect(reg.find("00034COD")?.name).toBe("Mr. R.M.W.S. Kumara");
-    expect(reg.find("00049COD")?.office).toBe("generalCoordinator");
+    expect(reg.find("00048COD")?.office).toBe("generalCoordinator");
     expect(reg.find("00054COD")?.name).toBe("Mr. Sahul Hameedu Mohamed Arafath");
+    expect(reg.find("00049COD")).toBeUndefined(); // withdrawn: Dr. Greshan Fernando is Deputy Director, Children (00012DRT)
+    expect(reg.find("00012DRT")?.name).toBe("Dr. Greshan Fernando");
+    expect(reg.find("0002AMB")?.name).toBe("Amb. Dr. G K Manoj Nishantha Ganepalla");
+    expect(reg.find("0003AMB")?.name).toBe("Amb. Dr. W.A.A. Sampath Indrajith");
     expect(reg.find("00040COD")).toBeUndefined(); // withdrawn: Dr. Kithsiri is Director, Elderly Care (00017DRT)
     expect(reg.find("00017DRT")?.name).toBe("Dr. Kithsiri Dimithri de Silva");
     expect(reg.find("00022DRT")?.name).toBe("Mr. M.M.M. Masoor");
-    expect(reg.holdersOf("generalCoordinator")).toHaveLength(20);
+    expect(reg.holdersOf("generalCoordinator")).toHaveLength(19);
     expect(reg.find("00055COD")).toBeUndefined(); // next free number, not issued yet
-    expect(reg.find("00012DRT")?.status).toBe("vacant"); // numbered vacant seat from the officials list
+    expect(reg.find("00032DRT")?.status).toBe("vacant"); // numbered vacant seat from the officials list
     expect(reg.find("UNPAFLK-BD-001")).toBeUndefined();
     expect(reg.find("000999DRT")).toBeUndefined();
     expect(reg.ambassadors().map((a) => idToCode(a.regNo!))).toEqual(["0001GP", "0002AMB", "0003AMB", "0004AMB", "0006AMB", "0007AMB", "00013AMB"]);
