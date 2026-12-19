@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
-import { Emblem } from "@/components/ui/Emblem";
+import { BrandLogos } from "@/components/ui/BrandLogos";
 import { aboutMenu, mainNav } from "@/data/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -110,10 +110,10 @@ export function Header() {
 
       {/* Main bar */}
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={t("homeLink")}>
-          <Emblem alt={tc("emblemAlt")} priority className="h-11 w-auto" />
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-4" aria-label={t("homeLink")}>
+          <BrandLogos intlAlt={tc("emblemIntlAlt")} localAlt={tc("emblemAlt")} priority className="h-8 sm:h-11" intlClassName="h-9 sm:h-12" />
           <span className="leading-tight">
-            <span className="block text-[1.0625rem] font-bold text-un-950">{t("orgName")}</span>
+            <span className="block whitespace-nowrap text-[0.9375rem] font-bold text-un-950 sm:text-[1.0625rem]">{t("orgName")}</span>
             {/* Hidden where the full nav needs the room; the utility bar repeats it. */}
             <span className={`hidden text-xs text-slate-500 sm:block ${stacked ? "" : "xl:hidden"}`}>{t("orgFull")}</span>
           </span>

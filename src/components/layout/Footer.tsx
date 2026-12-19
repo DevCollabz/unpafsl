@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Emblem } from "@/components/ui/Emblem";
+import { BrandLogos } from "@/components/ui/BrandLogos";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { aboutMenu, involvePaths, mainNav, site } from "@/data/site";
 import { Link } from "@/i18n/navigation";
@@ -21,9 +21,9 @@ export async function Footer() {
     <footer className="bg-un-950 text-un-100">
       <div className="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <Link href="/" className="flex items-center gap-3" aria-label={th("homeLink")}>
-            <span className="rounded-xl bg-white p-1.5">
-              <Emblem alt={tc("emblemAlt")} className="h-11 w-auto" />
+          <Link href="/" className="flex flex-col items-start gap-4" aria-label={th("homeLink")}>
+            <span className="rounded-xl bg-white px-3 py-2">
+              <BrandLogos intlAlt={tc("emblemIntlAlt")} localAlt={tc("emblemAlt")} className="h-10" intlClassName="h-11" />
             </span>
             <span className="leading-tight">
               <span className="block font-bold text-white">{th("orgName")}</span>
