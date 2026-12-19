@@ -88,7 +88,7 @@ export const holders: Record<string, Holder> = {
 
   // Youth Development and Leadership
   "<HS/SL/00013AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Chandana Perera", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg" }, //  13 Director
-  "<HS/SL/00014DRT>>UNPAFSL>2027>IDC": { name: "Mr. M.K.T.M. Mirihagalla", photo: "" }, //  14 Deputy Director
+  "<HS/SL/00014DRT>>UNPAFSL>2027>IDC": { name: "Mr. M.K.T.M. Mirihagalla", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587543/WhatsApp_Image_2026-12-18_at_2.51.34_PM_2.jpg" }, //  14 Deputy Director
 
   // Education and Capacity Building
   "<HS/SL/00015DRT>>UNPAFSL>2027>IDC": { name: "Dr. A.P.S. Anoj De Silva", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587566/WhatsApp_Image_2026-12-18_at_2.51.42_PM.jpg" }, //  15 Director
@@ -99,7 +99,7 @@ export const holders: Record<string, Holder> = {
   "<HS/SL/00018DRT>>UNPAFSL>2027>IDC": { name: "Ms. A.K.M.S.P. Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587550/WhatsApp_Image_2026-12-18_at_2.51.37_PM_2.jpg" }, //  18 Deputy Director
 
   // Drug Prevention and Counselling
-  "<HS/SL/00019DRT>>UNPAFSL>2027>IDC": { name: "Mr. W.G.S. Udana", photo: "" }, //  19 Director
+  "<HS/SL/00019DRT>>UNPAFSL>2027>IDC": { name: "Mr. W.G.S. Udana", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797661948/udana.jpg" }, //  19 Director
   "<HS/SL/00020DRT>>UNPAFSL>2027>IDC": { name: "Dr. Nandana Ratnayake Weerakoon", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587556/WhatsApp_Image_2026-12-18_at_2.51.39_PM_1.jpg" }, //  20 Deputy Director
 
   // Medical and Community Health Initiatives
