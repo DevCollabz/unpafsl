@@ -28,6 +28,10 @@ export default async function OfficialsPage() {
   const tc = await getTranslations("common");
   const ta = await getTranslations("about");
   const reg = await getRegister();
+  // Departments with both seats filled come first, then those with one seat vacant, then fully vacant ones (stable: the usual order within each group).
+  const vacantSeats = (id: (typeof departmentIds)[number]) =>
+    [...reg.seatsOf("departmentDirector", { department: id }), ...reg.seatsOf("deputyDirector", { department: id })].filter((s) => s.status === "vacant").length;
+  const orderedDepartments = departmentIds.map((id, i) => ({ id, i, v: vacantSeats(id) })).sort((a, b) => a.v - b.v || a.i - b.i).map((d) => d.id);
   const covered = districts.filter((d) => reg.holdersOf("districtCoordinator", { district: d }).length > 0).length;
 
   const jump = [
@@ -58,7 +62,7 @@ export default async function OfficialsPage() {
       <Section id="departments" className="scroll-mt-20">
         <SectionHeading eyebrow={t("departmentsEyebrow")} title={t("levels.departments.title")} lead={t("departmentsLead")} />
         <div className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
-          {departmentIds.map((id) => {
+          {orderedDepartments.map((id) => {
             const Icon = departmentIcons[id];
             const color = departmentColor(id);
             return (

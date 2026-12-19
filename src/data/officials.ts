@@ -95,7 +95,7 @@ export const holders: Record<string, Holder> = {
   "<HS/SL/00016DRT>>UNPAFSL>2027>IDC": { name: "Mr. P.J.S.K. Abeysingha", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587545/WhatsApp_Image_2026-12-18_at_2.51.35_PM_1.jpg" }, //  16 Deputy Director
 
   // Elderly Care and Support
-  "<HS/SL/00017DRT>>UNPAFSL>2027>IDC": { name: "Dr. Kithsiri Dimithri de Silva", photo: "" }, //  17 Director
+  "<HS/SL/00017DRT>>UNPAFSL>2027>IDC": { name: "Dr. Kithsiri Dimithri de Silva", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587554/WhatsApp_Image_2026-12-18_at_2.51.38_PM.jpg" }, //  17 Director
   "<HS/SL/00018DRT>>UNPAFSL>2027>IDC": { name: "Ms. A.K.M.S.P. Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587550/WhatsApp_Image_2026-12-18_at_2.51.37_PM_2.jpg" }, //  18 Deputy Director
 
   // Drug Prevention and Counselling
