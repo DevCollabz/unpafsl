@@ -1,7 +1,7 @@
 import "server-only";
 import { neon } from "@neondatabase/serverless";
 import { cache } from "react";
-import { ambassadors, coordinators, holders, members } from "@/data/officials";
+import { ambassadors, coordinators, holders, members, religiousLeaders } from "@/data/officials";
 import { buildRecords, makeRegister, positions, regNumberOf, type Appointment, type AppointmentStatus, type Office } from "@/data/leadership";
 import type { District, Province } from "@/data/regions";
 import { readDatabaseUrl } from "./database-url";
@@ -37,7 +37,7 @@ const toAppointment = (r: OfficialRow): Appointment => ({
  */
 async function loadRecords(): Promise<Appointment[]> {
   const url = readDatabaseUrl();
-  if (!url) return buildRecords(holders, { coordinators, ambassadors, members });
+  if (!url) return buildRecords(holders, { coordinators, religiousLeaders, ambassadors, members });
   const sql = neon(url);
   const rows = (await sql.query(SELECT_OFFICIALS_SQL)) as OfficialRow[];
   const byId = new Map(rows.map((r) => [r.id, toAppointment(r)]));
@@ -46,9 +46,9 @@ async function loadRecords(): Promise<Appointment[]> {
     byId.delete(p.id);
     return row ? { ...row, ...p } : { ...p, status: "vacant" as const };
   });
-  // Besides the fixed seats, General Coordinators, ambassadors and members come from the database.
+  // Besides the fixed seats, General Coordinators, Religious Leaders, ambassadors and members come from the database.
   // (Rows with old-format IDs, e.g. UNPAFLK/PA/001, are ignored until the next seed removes them.)
-  const appointed = [...byId.values()].filter((r) => (r.office === "generalCoordinator" || r.office === "peaceAmbassador" || r.office === "member") && regNumberOf(r.id) !== undefined);
+  const appointed = [...byId.values()].filter((r) => (r.office === "generalCoordinator" || r.office === "religiousLeader" || r.office === "peaceAmbassador" || r.office === "member") && regNumberOf(r.id) !== undefined);
   return [...seats, ...appointed];
 }
 

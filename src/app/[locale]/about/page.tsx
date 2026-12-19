@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { CoordinatorRow } from "@/components/leadership/CoordinatorRow";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -131,6 +132,16 @@ export default async function AboutPage() {
           ))}
         </div>
       </Section>
+
+      {/* Religious Leadership: the venerable Theros (QR only) */}
+      {reg.holdersOf("religiousLeader").length > 0 && (
+        <Section tone="tint" id="religious-leadership" className="scroll-mt-20">
+          <SectionHeading title={tl("religiousTitle")} lead={tl("religiousLead")} />
+          <ul className="grid grid-cols-1 gap-x-6 rounded-xl border border-slate-200 bg-white px-4 py-2 sm:grid-cols-2 lg:grid-cols-3">
+            <CoordinatorRow role={tl("offices.religiousLeader")} seats={reg.holdersOf("religiousLeader")} />
+          </ul>
+        </Section>
+      )}
 
       {/* SDGs */}
       <Section tone="muted">

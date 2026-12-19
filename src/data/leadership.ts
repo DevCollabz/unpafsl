@@ -47,6 +47,7 @@ export const offices = [
   "districtProgrammeCoordinator",
   "districtVolunteerCoordinator",
   "generalCoordinator",
+  "religiousLeader",
   "member",
   "peaceAmbassador",
 ] as const;
@@ -67,7 +68,7 @@ export const districtRoleOffice: Record<DistrictRole, Office> = {
 };
 
 /** Coordinators and members are shown with a QR code only (no photo). */
-export const qrOnlyOffices: readonly Office[] = ["generalCoordinator", "provincialCoordinator", ...Object.values(districtRoleOffice), "member"];
+export const qrOnlyOffices: readonly Office[] = ["generalCoordinator", "religiousLeader", "provincialCoordinator", ...Object.values(districtRoleOffice), "member"];
 
 /** Governance levels. Text: messages `leadership.levels.<level>`. */
 export const governanceLevels = ["board", "executive", "departments", "provinces", "districts"] as const;
@@ -202,7 +203,7 @@ type Listed = Holder & { id: string };
  */
 export function buildRecords(
   holders: Record<string, Holder>,
-  extra: { coordinators?: Listed[]; ambassadors: Listed[]; members: Listed[] },
+  extra: { coordinators?: Listed[]; religiousLeaders?: Listed[]; ambassadors: Listed[]; members: Listed[] },
 ): Appointment[] {
   const seats = positions();
   const known = new Set(seats.map((s) => s.id));
@@ -220,6 +221,7 @@ export function buildRecords(
   return [
     ...seats.map((p) => fill(p, holders[p.id])),
     ...list(extra.coordinators, "generalCoordinator"),
+    ...list(extra.religiousLeaders, "religiousLeader"),
     ...list(extra.ambassadors, "peaceAmbassador"),
     ...list(extra.members, "member"),
   ];

@@ -7,7 +7,7 @@ import { VerifyForm } from "@/components/leadership/VerifyForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { buildRecords, idToCode, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
-import { ambassadors, coordinators, holders, members } from "@/data/officials";
+import { ambassadors, coordinators, holders, members, religiousLeaders } from "@/data/officials";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   // Every record with a registration number in the file is prerendered; others render on first visit.
-  const codes = buildRecords(holders, { coordinators, ambassadors, members }).flatMap((a) => (a.regNo ? [idToCode(a.regNo)] : []));
+  const codes = buildRecords(holders, { coordinators, religiousLeaders, ambassadors, members }).flatMap((a) => (a.regNo ? [idToCode(a.regNo)] : []));
   return routing.locales.flatMap((locale) => codes.map((code) => ({ locale, code })));
 }
 // Re-read the record from the database at most once a minute.

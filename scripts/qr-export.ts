@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import QRCode from "qrcode";
 import { buildRecords, idToCode } from "../src/data/leadership";
-import { ambassadors, coordinators, holders, members } from "../src/data/officials";
+import { ambassadors, coordinators, holders, members, religiousLeaders } from "../src/data/officials";
 
 loadEnvConfig(process.cwd());
 const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
@@ -34,7 +34,7 @@ async function main() {
   mkdirSync(out, { recursive: true });
   const csv = ["registration_no,position,holder,verify_url,file"];
   // Only records with a registration number get a QR code (vacant un-numbered seats have none yet).
-  for (const r of buildRecords(holders, { coordinators, ambassadors, members })) {
+  for (const r of buildRecords(holders, { coordinators, religiousLeaders, ambassadors, members })) {
     if (!r.regNo) continue;
     const code = idToCode(r.regNo);
     const link = `${site}/verify/${code}`;

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildRecords, departmentIds, positions, regNumberOf } from "@/data/leadership";
-import { ambassadors, coordinators, holders, members } from "@/data/officials";
+import { ambassadors, coordinators, holders, members, religiousLeaders } from "@/data/officials";
 import { albums } from "@/data/gallery";
 import { splitEvents, stories } from "@/data/news";
 import { forms } from "@/lib/forms/definitions";
@@ -47,7 +47,7 @@ describe("content files", () => {
   });
 
   it("officials data refers to real positions and registration numbers are unique", () => {
-    const records = buildRecords(holders, { coordinators, ambassadors, members });
+    const records = buildRecords(holders, { coordinators, religiousLeaders, ambassadors, members });
     expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
     const nos = records.flatMap((r) => (r.regNo ? [regNumberOf(r.regNo)] : []));
     expect(new Set(nos).size).toBe(nos.length);

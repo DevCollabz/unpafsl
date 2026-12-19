@@ -84,7 +84,7 @@ export const holders: Record<string, Holder> = {
 
   // Children’s Development and Protection
   "<HS/SL/00011DRT>>UNPAFSL>2027>IDC": { name: "Ms. Muthumuni Punya Shyamali de Silva", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587553/WhatsApp_Image_2026-12-18_at_2.51.38_PM_2.jpg" }, //  11 Director
-  "<HS/SL/00012DRT>>UNPAFSL>2027>IDC": { name: "Dr. Greshan Fernando", photo: "" }, //  12 Deputy Director
+  "<HS/SL/00012DRT>>UNPAFSL>2027>IDC": { name: "Dr. Greshan Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797679853/greshan.jpg" }, //  12 Deputy Director
 
   // Youth Development and Leadership
   "<HS/SL/00013AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Chandana Perera", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg" }, //  13 Director
@@ -346,14 +346,11 @@ export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00034COD>>UNPAFSL>2027>IDC", name: "Mr. R.M.W.S. Kumara" },
   { id: "<HS/SL/00035COD>>UNPAFSL>2027>IDC", name: "Ms. S.S. Kanthi" },
   { id: "<HS/SL/00036COD>>UNPAFSL>2027>IDC", name: "Mr. R.C. Subash" },
-  { id: "<HS/SL/00037COD>>UNPAFSL>2027>IDC", name: "Rev. M.V. Sudhatha Thissa Thero" },
   { id: "<HS/SL/00038COD>>UNPAFSL>2027>IDC", name: "Mr. K.A.S.K. Gunarathne" },
-  { id: "<HS/SL/00039COD>>UNPAFSL>2027>IDC", name: "Rev. Dr. Ethimale Saddalankara Thero" },
   { id: "<HS/SL/00041COD>>UNPAFSL>2027>IDC", name: "Dr. Sumith Herdly Fernando" },
   { id: "<HS/SL/00042COD>>UNPAFSL>2027>IDC", name: "Mr. K.P.K. Lalitha Kumarasiri" },
   { id: "<HS/SL/00043COD>>UNPAFSL>2027>IDC", name: "Ms. J.A.R.N. Jayasinghe" },
   { id: "<HS/SL/00044COD>>UNPAFSL>2027>IDC", name: "Mr. G.H.G.W. Lankathilaka" },
-  { id: "<HS/SL/00045COD>>UNPAFSL>2027>IDC", name: "Rev. Nehinne Ariyagnana Thero" },
   { id: "<HS/SL/00046COD>>UNPAFSL>2027>IDC", name: "Mr. Nissanka Bandara" },
   { id: "<HS/SL/00047COD>>UNPAFSL>2027>IDC", name: "Dr. Indika Dias Jayasinghe" },
   { id: "<HS/SL/00048COD>>UNPAFSL>2027>IDC", name: "Dr. S M Sugath Padma Kumara" },
@@ -364,6 +361,16 @@ export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00054COD>>UNPAFSL>2027>IDC", name: "Mr. Sahul Hameedu Mohamed Arafath" },
 ];
 
+/**
+ * Religious Leadership: the venerable Theros (Buddhist monks), shown on the About page (QR only, no photo).
+ * They keep the registration numbers they were issued. A General Coordinator whose name ends in
+ * "Thero" belongs here: move the line from `coordinators` to this list.
+ */
+export const religiousLeaders: (Holder & { id: string })[] = [
+  { id: "<HS/SL/00037COD>>UNPAFSL>2027>IDC", name: "Rev. M.V. Sudhatha Thissa Thero" },
+  { id: "<HS/SL/00039COD>>UNPAFSL>2027>IDC", name: "Rev. Dr. Ethimale Saddalankara Thero" },
+  { id: "<HS/SL/00045COD>>UNPAFSL>2027>IDC", name: "Rev. Nehinne Ariyagnana Thero" },
+];
 /**
  * Peace Ambassadors who hold no position above (photo + QR). Officials whose
  * registration number ends in AMB (or the Founding President's GP) are listed

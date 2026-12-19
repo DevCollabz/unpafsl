@@ -816,6 +816,8 @@
     "officialsLead": "National Department Directors lead our programmes; Provincial and District Coordinators deliver them across Sri Lanka.",
     "generalTitle": "General Coordinators",
     "generalLead": "National coordinators who support programmes across Sri Lanka. Each has an ID with a QR code.",
+    "religiousTitle": "Religious Leadership",
+    "religiousLead": "Venerable monks who guide UNPAF Sri Lanka in interfaith harmony and community service. Each has an ID with a QR code.",
     "provincesLead": "Provincial Coordinators coordinate programmes and district teams in each of the nine provinces.",
     "levels": {
       "board": {
@@ -856,6 +858,7 @@
       "districtProgrammeCoordinator": "District Programme Coordinator",
       "districtVolunteerCoordinator": "District Volunteer Coordinator",
       "generalCoordinator": "General Coordinator",
+      "religiousLeader": "Religious Leader",
       "member": "Member",
       "peaceAmbassador": "Peace Ambassador"
     },

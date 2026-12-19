@@ -9,7 +9,7 @@
 import { loadEnvConfig } from "@next/env";
 import { neon } from "@neondatabase/serverless";
 import { buildRecords, qrOnlyOffices, regNumberOf } from "../src/data/leadership";
-import { ambassadors, coordinators, holders, members } from "../src/data/officials";
+import { ambassadors, coordinators, holders, members, religiousLeaders } from "../src/data/officials";
 import { readDatabaseUrl } from "../src/lib/database-url";
 import { DELETE_OLD_FORMAT_SQL, DELETE_VACANT_STALE_SQL, OFFICIALS_SETUP_SQL, STALE_OFFICIALS_SQL, UPSERT_OFFICIALS_SQL } from "../src/lib/db-schema";
 
@@ -21,7 +21,7 @@ if (!url) {
 }
 const sql = neon(url);
 
-const records = buildRecords(holders, { coordinators, ambassadors, members });
+const records = buildRecords(holders, { coordinators, religiousLeaders, ambassadors, members });
 const ids = records.map((r) => r.id);
 const dupeIds = ids.filter((id, i) => ids.indexOf(id) !== i);
 if (dupeIds.length) throw new Error(`Listed twice: ${[...new Set(dupeIds)].join(", ")}`);
