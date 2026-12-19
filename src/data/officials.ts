@@ -34,7 +34,7 @@ export const holders: Record<string, Holder> = {
   // BOARD OF DIRECTORS (photo)
   // ==========================================================================
   "<HS/SL/0001GP>>GOLBAL<UNPAF>2027>IDC": { //   1 Founder & Founding President / Chairperson
-    name: "Ambassador Dr. Badurdeen H. Saiyadeen",
+    name: "Amb. Dr. Badurdeen H. Saiyadeen",
     credentials: "D. Hum, Ph.D",
     bio: "Committed to advancing peacebuilding, humanitarian service, interfaith harmony, human dignity and international cooperation.",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/hameed.jpg",
