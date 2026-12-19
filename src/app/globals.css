@@ -48,12 +48,18 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  /* Keep the page from scrolling behind an open pop-up. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
 
   body {
     background: #fff;
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.6;
+    /* Long unbroken words (Tamil and Sinhala compounds, long names) wrap instead of widening the page on phones. */
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -123,11 +129,23 @@
     border-radius: 0.5rem;
     background: #fff;
     padding: 0.625rem 0.75rem;
-    font-size: 0.9375rem;
+    /* 16px on phones: smaller text makes iOS zoom the page when a field is focused. */
+    font-size: 1rem;
+    min-height: 2.75rem;
     color: var(--color-ink);
     transition:
       border-color 0.15s,
       box-shadow 0.15s;
+  }
+  @media (min-width: 768px) {
+    .input {
+      font-size: 0.9375rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .input {
+      font-size: 0.9375rem;
+    }
   }
   .input::placeholder {
     color: var(--color-slate-400);

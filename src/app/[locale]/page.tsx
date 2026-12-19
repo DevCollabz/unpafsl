@@ -48,7 +48,7 @@ export default async function HomePage() {
       <section className="relative isolate overflow-hidden bg-un-900 text-white">
         <Image src="/media/home/action-1.jpg" alt={t("heroImageAlt")} fill priority sizes="100vw" className="-z-20 object-cover object-[70%_30%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-un-950 via-un-900/90 to-un-900/30" />
-        <div className="container-page py-20 md:py-28 lg:py-32">
+        <div className="container-page py-14 md:py-28 lg:py-32">
           <div className="max-w-2xl animate-fade-up">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-un-100 ring-1 ring-inset ring-white/20">
               <span aria-hidden className="size-1.5 rounded-full bg-un-400" />
@@ -56,12 +56,12 @@ export default async function HomePage() {
             </p>
             <h1 className="mt-6 text-4xl text-white md:text-6xl">{t("heroTitle")}</h1>
             <p className="mt-6 text-lg text-un-100 md:text-xl">{t("heroLead")}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/get-involved" variant="onDark" size="lg">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-9">
+              <ButtonLink href="/get-involved" variant="onDark" size="lg" className="max-sm:w-full">
                 {t("heroPrimary")}
                 <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
               </ButtonLink>
-              <ButtonLink href="/ambassadors" variant="onDarkOutline" size="lg">
+              <ButtonLink href="/ambassadors" variant="onDarkOutline" size="lg" className="max-sm:w-full">
                 {t("heroSecondary")}
               </ButtonLink>
             </div>
@@ -82,7 +82,7 @@ export default async function HomePage() {
       {/* What we do */}
       <Section>
         <SectionHeading eyebrow={t("whatEyebrow")} title={t("whatTitle")} lead={t("statement")} />
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {(Object.keys(pillarIcons) as (keyof typeof pillarIcons)[]).map((k) => {
             const Icon = pillarIcons[k];
             return (
@@ -110,7 +110,7 @@ export default async function HomePage() {
             </ButtonLink>
           }
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {boardOffices.map((office) => (
             <PeopleGrid key={office} inline office={tl(`offices.${office}`)} seats={reg.seatsOf(office)} />
           ))}
@@ -128,7 +128,7 @@ export default async function HomePage() {
             </ButtonLink>
           }
         />
-        <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
           {lead && <StoryCard s={lead} cta={tn("readMore")} priority />}
           <div className="grid gap-6">
             {rest.map((s) => (
@@ -140,7 +140,7 @@ export default async function HomePage() {
 
       {/* Mission + video */}
       <Section tone="tint">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-un-600">{t("missionEyebrow")}</p>
             <h2 className="text-3xl md:text-[2.5rem]">{t("missionTitle")}</h2>
@@ -201,7 +201,7 @@ export default async function HomePage() {
             <h2 className="text-3xl text-white md:text-[2.5rem]">{ti("title")}</h2>
             <p className="mt-4 text-lg text-un-50">{ti("lead")}</p>
           </div>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {involvePaths.map((p) => {
               const Icon = involveIcons[p.key];
               return (

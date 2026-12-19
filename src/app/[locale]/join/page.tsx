@@ -35,7 +35,7 @@ export default async function JoinPage({ searchParams }: PageProps<"/[locale]/jo
       </PageHeader>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[320px_1fr] lg:gap-14">
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-xl border border-slate-200 p-6">
               <h2 className="text-lg">{t("eligibility")}</h2>

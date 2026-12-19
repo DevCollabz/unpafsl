@@ -22,7 +22,7 @@ export function Section({
   narrow?: boolean;
 }) {
   return (
-    <section id={id} className={`${tones[tone]} py-16 md:py-24 ${className}`}>
+    <section id={id} className={`${tones[tone]} py-12 md:py-24 ${className}`}>
       <div className={narrow ? "container-page max-w-[820px]" : "container-page"}>{children}</div>
     </section>
   );
@@ -48,8 +48,8 @@ export function SectionHeading({
 }) {
   const center = align === "center";
   return (
-    <div className={`mb-10 flex flex-col gap-6 md:mb-12 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
-      <div className={center ? "max-w-2xl" : "max-w-2xl"}>
+    <div className={`mb-8 flex flex-col gap-6 md:mb-12 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
+      <div className="min-w-0 max-w-2xl flex-1">
         {eyebrow && (
           <p className={`mb-3 text-xs font-bold uppercase tracking-[0.16em] ${onDark ? "text-un-300" : "text-un-600"}`}>{eyebrow}</p>
         )}

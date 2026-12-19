@@ -40,7 +40,7 @@ export default async function AboutPage() {
 
       {/* Who we are */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
             <h2 className="text-3xl md:text-[2.25rem]">{t("orgTitle")}</h2>
             <div className="mt-6 space-y-4 text-lg text-slate-700">
@@ -60,7 +60,7 @@ export default async function AboutPage() {
 
       {/* Vision, mission, objectives, values (Constitution & Governance Manual, section 2) */}
       <Section tone="tint">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <article className="rounded-xl border-l-4 border-un-500 bg-white p-6 md:p-8">
             <h2 className="text-2xl">{t("visionTitle")}</h2>
             <p className="mt-3 text-lg text-slate-700">{t("vision")}</p>
@@ -70,10 +70,10 @@ export default async function AboutPage() {
             <p className="mt-3 text-lg text-slate-700">{t("missionText")}</p>
           </article>
         </div>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 className="text-2xl">{t("objectivesTitle")}</h2>
-            <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
               {list("objectives").map((o) => (
                 <li key={o} className="flex gap-2.5 text-slate-700">
                   <Check aria-hidden className="mt-1 size-4 shrink-0 text-un-700" />
@@ -97,7 +97,7 @@ export default async function AboutPage() {
 
       {/* Learning + diversity */}
       <Section tone="muted">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {(
             [
               ["learning", "/media/about/learning.jpg"],
@@ -125,7 +125,7 @@ export default async function AboutPage() {
           lead={tl("governingLead")}
           action={<ButtonLink href="/about/governing-body">{tl("governingTitle")}</ButtonLink>}
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {boardOffices.map((office) => (
             <PeopleGrid key={office} inline office={tl(`offices.${office}`)} seats={reg.seatsOf(office)} />
           ))}

@@ -9,7 +9,7 @@ export async function VerifyForm({ id = "verify-id", tone = "light", defaultValu
   const t = await getTranslations("verify");
   const locale = (await getLocale()) as Locale;
   return (
-    <form action={localizedPath(locale, "/verify")} className="flex max-w-xl flex-col gap-2 sm:flex-row">
+    <form action={localizedPath(locale, "/verify")} className="flex w-full max-w-xl flex-col gap-2 sm:flex-row">
       <label htmlFor={id} className="sr-only">
         {t("label")}
       </label>

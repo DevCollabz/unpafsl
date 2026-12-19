@@ -66,7 +66,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
       </header>
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
           <div>
             <h2 className="text-2xl">{t("focusTitle")}</h2>
             <ul className="mt-5 space-y-3">
@@ -82,7 +82,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
 
             <h2 className="mt-12 text-2xl">{t("activitiesTitle")}</h2>
             {stories.length > 0 ? (
-              <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {stories.map((s) => (
                   <li key={s.slug} className="flex [&>article]:w-full">
                     <StoryCard s={s} cta={tn("readMore")} />
@@ -95,7 +95,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[locale]/pr
           </div>
 
           <aside className="space-y-6">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <PeopleGrid inline accent={color} office={tl("offices.departmentDirector")} seats={reg.seatsOf("departmentDirector", { department: id })} />
               <PeopleGrid inline accent={color} office={tl("offices.deputyDirector")} seats={reg.seatsOf("deputyDirector", { department: id })} />
             </div>

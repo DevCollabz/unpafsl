@@ -35,7 +35,7 @@ export default async function GoverningBodyPage() {
   const duty = (office: string) => (loose(t).has(`duties.${office}`) ? loose(t)(`duties.${office}`) : undefined);
 
   const group = (offices: readonly (typeof boardOffices)[number][] | readonly (typeof executiveOffices)[number][]) => (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {offices.map((office) => (
         <PeopleGrid key={office} inline office={t(`offices.${office}`)} seats={reg.seatsOf(office)} duty={duty(office)} />
       ))}
@@ -74,7 +74,7 @@ export default async function GoverningBodyPage() {
       {/* Governance principles (Constitution & Governance Manual, section 3) */}
       <Section>
         <SectionHeading title={t("principlesTitle")} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((k) => (
             <li key={k} className="rounded-xl border border-slate-200 bg-white p-5">
               <p className="font-semibold text-un-950">{t(`principles.${k}.title`)}</p>
@@ -87,7 +87,7 @@ export default async function GoverningBodyPage() {
       {/* Structure */}
       <Section tone="muted">
         <SectionHeading eyebrow={t("structureEyebrow")} title={t("structureTitle")} lead={t("structureLead")} />
-        <ol className="grid gap-3 md:grid-cols-5">
+        <ol className="grid grid-cols-1 gap-3 md:grid-cols-5">
           {governanceLevels.map((level, i) => (
             <li key={level} className="relative">
               <Link href={levelHref[level]} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-un-300 hover:bg-un-50/60">
@@ -106,7 +106,7 @@ export default async function GoverningBodyPage() {
       {/* Documents */}
       <Section>
         <SectionHeading eyebrow={t("documentsEyebrow")} title={t("documentsTitle")} lead={t("documentsLead")} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {documents.map((d) => (
             <li key={d} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5">
               <FileText aria-hidden className="size-6 text-un-700" />

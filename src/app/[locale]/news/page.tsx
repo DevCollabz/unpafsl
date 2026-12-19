@@ -36,7 +36,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/[locale]/ne
         <div className="container-page py-6">
           <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-un-800">{t("upcoming")}</h2>
           {upcoming.length ? (
-            <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
               {upcoming.map((e) => (
                 <li key={e.slug}>
                   <Link href={`/news/${e.slug}`} className="flex gap-4 rounded-xl bg-white p-4 ring-1 ring-un-100 hover:ring-un-300">
@@ -81,7 +81,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/[locale]/ne
           <div className="space-y-6">
             <StoryCard s={first} cta={t("readMore")} layout="horizontal" priority />
             {others.length > 0 && (
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {others.map((s) => (
                   <li key={s.slug} className="flex [&>article]:w-full">
                     <StoryCard s={s} cta={t("readMore")} />

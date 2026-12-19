@@ -21,7 +21,7 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
 
   const dark = tone === "dark";
   return (
-    <div role="group" aria-label={t("language")} className="flex items-center gap-1.5">
+    <div role="group" aria-label={t("language")} className={`flex items-center ${dark ? "gap-1.5" : "gap-2"}`}>
       <Globe aria-hidden className={`size-4 ${dark ? "text-un-300" : "text-un-700"}`} />
       {routing.locales.map((l) => {
         const active = l === locale;
@@ -33,7 +33,7 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
             disabled={pending}
             aria-pressed={active}
             onClick={() => !active && change(l)}
-            className={`rounded px-1.5 py-0.5 text-[0.8125rem] font-semibold transition-colors disabled:opacity-60 ${
+            className={`rounded ${dark ? "px-1.5 py-0.5 text-[0.8125rem]" : "min-h-11 min-w-11 px-3 text-base"} font-semibold transition-colors disabled:opacity-60 ${
               active
                 ? dark
                   ? "bg-white/15 text-white"

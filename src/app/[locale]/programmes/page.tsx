@@ -48,7 +48,7 @@ export default async function ProgrammesPage() {
 
       {/* Youth Leadership Program */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-un-600">{t("youthEyebrow")}</p>
             <h2 className="text-3xl md:text-[2.25rem]">{t("youthTitle")}</h2>
@@ -77,7 +77,7 @@ export default async function ProgrammesPage() {
             </div>
             <div className="rounded-2xl bg-un-50 p-6 md:p-7">
               <p className="text-slate-700">{ty("sponsor")}</p>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {(
                   [
                     ["learnTitle", "learnItems"],
@@ -111,7 +111,7 @@ export default async function ProgrammesPage() {
       {/* Learning */}
       <Section tone="muted">
         <SectionHeading eyebrow={t("learningEyebrow")} title={t("learningTitle")} lead={t("learningLead")} />
-        <ul className="grid gap-5 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {topics.map(([k, Icon], i) => (
             <li key={k} className="flex gap-5 rounded-xl border border-slate-200 bg-white p-6 md:p-7">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-un-700 text-white">

@@ -48,7 +48,7 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
         ref={ref}
         aria-label={labels.open}
         onClick={(e) => e.target === ref.current && close()}
-        className="m-auto max-h-[92vh] w-[min(94vw,760px)] overflow-y-auto rounded-2xl p-0 shadow-2xl backdrop:bg-un-950/70 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[92dvh] w-[min(94vw,760px)] overflow-y-auto overscroll-contain rounded-2xl p-0 shadow-2xl backdrop:bg-un-950/70 backdrop:backdrop-blur-sm"
       >
         {/* ID band */}
         <div className="relative isolate flex items-center justify-between gap-4 overflow-hidden bg-un-950 px-5 py-4 text-white sm:px-7">
@@ -57,16 +57,16 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-un-200">{labels.register}</p>
             <p className="mt-1 break-all font-mono text-base font-bold text-un-300 sm:text-lg">{data.id}</p>
           </div>
-          <button type="button" onClick={close} className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-un-950 hover:bg-un-50">
+          <button type="button" onClick={close} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-un-950 hover:bg-un-50">
             <X aria-hidden className="size-5" />
             <span className="sr-only">{labels.close}</span>
           </button>
         </div>
 
-        <div className="grid gap-6 bg-white p-5 sm:grid-cols-[1fr_210px] sm:p-7">
-          <div className={data.withPhoto ? "grid gap-5 sm:grid-cols-[180px_1fr]" : ""}>
+        <div className="grid grid-cols-1 gap-6 bg-white p-5 sm:grid-cols-[1fr_210px] sm:p-7">
+          <div className={data.withPhoto ? "grid grid-cols-1 gap-5 sm:grid-cols-[180px_1fr]" : ""}>
             {data.withPhoto && (
-              <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200 sm:mx-0 sm:w-full">
+              <div className="relative mx-auto aspect-[4/5] w-36 overflow-hidden rounded-xl bg-un-50 ring-1 ring-slate-200 sm:mx-0 sm:w-full">
                 {data.photo ? (
                   <Image src={portraitUrl(data.photo, 480)} alt={data.name} fill unoptimized={isCloudinary(data.photo)} sizes="180px" className="object-cover" />
                 ) : (
@@ -87,11 +87,11 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
           <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
             <div role="img" aria-label={labels.qrAlt} className="size-40 rounded-lg bg-white p-2 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{labels.scan}</p>
-            <a href={`/api/qr/${data.code}`} download className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
+            <a href={`/api/qr/${data.code}`} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
               <Download aria-hidden className="size-4" />
               {labels.download}
             </a>
-            <Link href={`/verify/${data.code}`} className="mt-2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">
+            <Link href={`/verify/${data.code}`} className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">
               {labels.profile}
               <ExternalLink aria-hidden className="size-4" />
             </Link>

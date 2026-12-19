@@ -20,7 +20,7 @@ export default async function ContactPage() {
     <>
       <PageHeader title={t("title")} lead={t("lead")} crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: t("title") }]} />
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[360px_1fr] lg:gap-14">
           <aside className="space-y-6">
             <div className="rounded-xl border border-slate-200 p-6">
               <h2 className="flex items-center gap-2 text-lg">
@@ -41,19 +41,19 @@ export default async function ContactPage() {
                 </li>
                 <li className={row}>
                   <Phone aria-hidden className={icon} />
-                  <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="hover:text-un-700 hover:underline" dir="ltr">
+                  <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="inline-block py-1.5 hover:text-un-700 hover:underline" dir="ltr">
                     {site.contact.phone}
                   </a>
                 </li>
                 <li className={row}>
                   <Mail aria-hidden className={icon} />
-                  <a href={`mailto:${site.contact.email}`} className="hover:text-un-700 hover:underline">
+                  <a href={`mailto:${site.contact.email}`} className="inline-block py-1.5 hover:text-un-700 hover:underline">
                     {site.contact.email}
                   </a>
                 </li>
                 <li className={row}>
                   <Globe2 aria-hidden className={icon} />
-                  <a href={site.contact.website} className="hover:text-un-700 hover:underline" target="_blank" rel="noopener">
+                  <a href={site.contact.website} className="inline-block py-1.5 hover:text-un-700 hover:underline" target="_blank" rel="noopener">
                     {site.contact.website.replace(/^https:\/\//, "")}
                   </a>
                 </li>
@@ -74,13 +74,13 @@ export default async function ContactPage() {
               <ul className="mt-4 space-y-2 text-sm">
                 <li className={row}>
                   <Phone aria-hidden className={icon} />
-                  <a href={`tel:${site.hqContact.phone.replace(/\s/g, "")}`} className="hover:text-un-700 hover:underline" dir="ltr">
+                  <a href={`tel:${site.hqContact.phone.replace(/\s/g, "")}`} className="inline-block py-1.5 hover:text-un-700 hover:underline" dir="ltr">
                     {site.hqContact.phone}
                   </a>
                 </li>
                 <li className={row}>
                   <Mail aria-hidden className={icon} />
-                  <a href={`mailto:${site.hqContact.email}`} className="hover:text-un-700 hover:underline">
+                  <a href={`mailto:${site.hqContact.email}`} className="inline-block py-1.5 hover:text-un-700 hover:underline">
                     {site.hqContact.email}
                   </a>
                 </li>

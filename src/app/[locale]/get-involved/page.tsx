@@ -25,7 +25,7 @@ export default async function GetInvolvedPage() {
         crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: t("pageTitle") }]}
       />
       <Section>
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {involvePaths.map((p) => {
             const Icon = icons[p.key];
             return (

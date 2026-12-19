@@ -24,7 +24,7 @@ export default async function PartnersPage() {
         crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: ti("pageTitle"), href: "/get-involved" }, { label: ti("partner.title") }]}
       />
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[320px_1fr] lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[320px_1fr] lg:gap-14">
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             {(
               [

@@ -61,7 +61,7 @@ export default async function OfficialsPage() {
       {/* National Department Directors: Director + Deputy Director per department */}
       <Section id="departments" className="scroll-mt-20">
         <SectionHeading eyebrow={t("departmentsEyebrow")} title={t("levels.departments.title")} lead={t("departmentsLead")} />
-        <div className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
           {orderedDepartments.map((id) => {
             const Icon = departmentIcons[id];
             const color = departmentColor(id);
@@ -76,7 +76,7 @@ export default async function OfficialsPage() {
                   </h3>
                   <ArrowRight aria-hidden className="size-4 text-slate-400 group-hover:text-un-700 rtl:rotate-180" />
                 </Link>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <PeopleGrid inline accent={color} office={t("offices.departmentDirector")} seats={reg.seatsOf("departmentDirector", { department: id })} />
                   <PeopleGrid inline accent={color} office={t("offices.deputyDirector")} seats={reg.seatsOf("deputyDirector", { department: id })} />
                 </div>
@@ -89,14 +89,14 @@ export default async function OfficialsPage() {
       {/* General Coordinators: national, no area yet (QR only) */}
       <Section tone="muted" id="coordinators" className="scroll-mt-20">
         <SectionHeading eyebrow={t("districtsEyebrow")} title={t("generalTitle")} lead={t("generalLead")} />
-        <ul className="grid gap-x-6 rounded-xl border border-slate-200 bg-white px-4 py-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-x-6 rounded-xl border border-slate-200 bg-white px-4 py-2 sm:grid-cols-2 lg:grid-cols-3">
           <CoordinatorRow role={t("offices.generalCoordinator")} seats={reg.holdersOf("generalCoordinator")} />
         </ul>
       </Section>
 
       {/* Provincial Coordinators (QR only) */}
       <Section id="provinces" className="scroll-mt-20">        <SectionHeading eyebrow={t("districtsEyebrow")} title={t("levels.provinces.title")} lead={t("provincesLead")} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {provinces.map((p) => (
             <li key={p} className="rounded-xl border border-slate-200 bg-white px-4 py-3">
               <p className="flex items-center gap-2 text-sm font-bold text-un-950">
@@ -126,7 +126,7 @@ export default async function OfficialsPage() {
                 <MapPin aria-hidden className="size-4" />
                 {tf(`options.province.${p}`)}
               </h3>
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {provinceDistricts[p].map((d) => (
                   <li key={d} className="rounded-xl border border-slate-200 bg-white px-4 py-3">
                     <p className="font-semibold text-un-950">{tf(`options.district.${d}`)}</p>

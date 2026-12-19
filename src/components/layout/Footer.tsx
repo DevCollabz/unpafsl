@@ -15,11 +15,11 @@ export async function Footer() {
   const tv = await getTranslations("verify");
 
   const heading = "mb-4 text-xs font-bold uppercase tracking-[0.14em] text-un-300";
-  const link = "text-un-100 transition-colors hover:text-white hover:underline";
+  const link = "inline-block py-1.5 text-un-100 transition-colors hover:text-white hover:underline";
 
   return (
     <footer className="bg-un-950 text-un-100">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="flex items-center gap-3" aria-label={th("homeLink")}>
             <span className="rounded-full bg-white p-1">
@@ -36,7 +36,7 @@ export async function Footer() {
 
         <nav aria-label={t("organization")}>
           <h2 className={heading}>{t("organization")}</h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-0.5 text-sm">
             {mainNav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className={link}>
@@ -61,7 +61,7 @@ export async function Footer() {
 
         <nav aria-label={t("involve")}>
           <h2 className={heading}>{t("involve")}</h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-0.5 text-sm">
             {involvePaths.map((p) => (
               <li key={p.key}>
                 <Link href={p.href} className={link}>

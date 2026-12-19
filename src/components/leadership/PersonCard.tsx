@@ -27,7 +27,7 @@ export async function PersonCard({ office, seat, duty, accent }: { office: strin
         <div className="min-w-0 self-center">
           <p className="text-xs font-semibold text-un-700">{office}</p>
           <p className="mt-1 font-semibold text-slate-500">{t("vacant")}</p>
-          {seat?.regNo && <p className="mt-1 break-all font-mono text-[0.6875rem] text-slate-400">{seat.regNo}</p>}
+          {seat?.regNo && <p className="mt-1 break-all font-mono text-xs text-slate-400">{seat.regNo}</p>}
         </div>
       </article>
     );
@@ -56,7 +56,7 @@ export async function PersonCard({ office, seat, duty, accent }: { office: strin
       </div>
       {text && <p className="mt-3 line-clamp-2 text-sm text-slate-600">{text}</p>}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-3">
-        <span className="min-w-0 break-all font-mono text-[0.6875rem] text-slate-500">{seat.regNo}</span>
+        <span className="min-w-0 break-all font-mono text-xs text-slate-500">{seat.regNo}</span>
         <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-un-50 px-3 py-1.5 text-xs font-semibold text-un-800 group-hover:bg-un-100">
           <QrIcon aria-hidden className="size-3.5" />
           {t("viewId")}

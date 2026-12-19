@@ -118,7 +118,7 @@ export default async function StoryPage({ params }: PageProps<"/[locale]/news/[s
 
       <Section tone="muted">
         <h2 className="mb-8 text-2xl md:text-3xl">{t("related")}</h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {more.map((m) => (
             <li key={m.slug} className="flex [&>article]:w-full">
               <StoryCard s={m} cta={t("readMore")} />

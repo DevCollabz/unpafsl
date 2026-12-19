@@ -39,6 +39,12 @@ export function Header() {
     };
   }, [open]);
   useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -121,7 +127,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-lg text-un-900 hover:bg-un-50 xl:hidden"
+            className="-mr-1 flex size-11 items-center justify-center rounded-lg text-un-900 hover:bg-un-50 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((o) => !o)}
@@ -161,7 +167,7 @@ export function Header() {
                             <Link
                               href={sub.href}
                               aria-current={pathname === sub.href ? "page" : undefined}
-                              className={`block py-1.5 font-medium ${pathname === sub.href ? "text-un-700" : "text-slate-600"}`}
+                              className={`block py-2.5 font-medium ${pathname === sub.href ? "text-un-700" : "text-slate-600"}`}
                             >
                               {tn(sub.key)}
                             </Link>

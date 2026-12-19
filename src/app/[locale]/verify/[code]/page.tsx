@@ -126,7 +126,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
                 {t("downloadQr")}
               </a>
             </aside>
-            <dl className="grid overflow-hidden rounded-xl border border-slate-200 text-sm sm:grid-cols-2 lg:grid-cols-3 md:col-span-full [&>div]:-mb-px [&>div]:-mr-px [&>div]:border-b [&>div]:border-r [&>div]:border-slate-100">
+            <dl className="grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 text-sm sm:grid-cols-2 lg:grid-cols-3 md:col-span-full [&>div]:-mb-px [&>div]:-mr-px [&>div]:border-b [&>div]:border-r [&>div]:border-slate-100">
               {rows.map(([k, v]) => (
                 <div key={k} className="px-4 py-3">
                   <dt className="text-xs font-bold uppercase tracking-[0.1em] text-slate-500">{k}</dt>

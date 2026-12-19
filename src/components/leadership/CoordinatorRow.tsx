@@ -22,7 +22,7 @@ export async function CoordinatorRow({ role, seats }: { role: string; seats: App
             <span className="min-w-0">
               <span className="block text-xs font-semibold text-un-700">{role}</span>
               <span className="block text-sm text-slate-400">{t("vacant")}</span>
-              {s.regNo && <span className="block break-all font-mono text-[0.6875rem] text-slate-400">{s.regNo}</span>}
+              {s.regNo && <span className="block break-all font-mono text-xs text-slate-400">{s.regNo}</span>}
             </span>
           </li>
         );
@@ -34,7 +34,7 @@ export async function CoordinatorRow({ role, seats }: { role: string; seats: App
           <span className="min-w-0">
             <span className="block text-xs font-semibold text-un-700">{role}</span>
             <span className="block truncate text-sm font-semibold text-un-950 group-hover:text-un-700">{s.name}</span>
-            <span className="block break-all font-mono text-[0.6875rem] text-slate-500">{s.regNo}</span>
+            <span className="block break-all font-mono text-xs text-slate-500">{s.regNo}</span>
           </span>
           <IdCardDialog data={card.data} labels={card.labels} />
         </li>

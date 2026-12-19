@@ -128,9 +128,9 @@ export function DynamicForm({ id, initial, email }: { id: FormId; initial?: Reco
               {label(f)}
               {req}
             </legend>
-            <div className="mt-1 grid gap-2 sm:grid-cols-2">
+            <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {f.options?.map((o, i) => (
-                <label key={o} className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 has-[:checked]:border-un-600 has-[:checked]:bg-un-50">
+                <label key={o} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 has-[:checked]:border-un-600 has-[:checked]:bg-un-50">
                   <input
                     type={multi ? "checkbox" : "radio"}
                     id={i === 0 ? fid : undefined}
@@ -138,7 +138,7 @@ export function DynamicForm({ id, initial, email }: { id: FormId; initial?: Reco
                     value={o}
                     checked={multi ? sel.has(o) : values[f.name] === o}
                     onChange={(e) => (multi ? toggleMulti(f.name, o, e.target.checked) : set(f.name, o))}
-                    className="size-4 shrink-0 cursor-pointer accent-un-700"
+                    className="size-5 shrink-0 cursor-pointer accent-un-700 md:size-4"
                   />
                   {optionLabel(f, o)}
                 </label>
@@ -157,7 +157,7 @@ export function DynamicForm({ id, initial, email }: { id: FormId; initial?: Reco
                 type="checkbox"
                 checked={values[f.name] === "true"}
                 onChange={(e) => set(f.name, e.target.checked ? "true" : "")}
-                className="mt-1 size-4 shrink-0 cursor-pointer accent-un-700"
+                className="mt-0.5 size-5 shrink-0 cursor-pointer accent-un-700 md:mt-1 md:size-4"
                 {...aria}
               />
               <span>
@@ -230,7 +230,7 @@ export function DynamicForm({ id, initial, email }: { id: FormId; initial?: Reco
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="mt-8">
-          <div className="grid gap-x-6 gap-y-6 md:grid-cols-2">{def.fields.map(renderField)}</div>
+          <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">{def.fields.map(renderField)}</div>
           {/* Honeypot, hidden from people and assistive tech */}
           <div aria-hidden className="absolute -left-[9999px]">
             <label>

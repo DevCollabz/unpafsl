@@ -17,7 +17,7 @@ export default async function GalleryPage() {
     <>
       <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("intro")} crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: t("title") }]} />
       <Section>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {albums.map((a, i) => (
             <li key={a.id} className="flex [&>article]:w-full">
               <ContentCard

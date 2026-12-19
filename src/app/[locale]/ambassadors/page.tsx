@@ -41,7 +41,7 @@ export default async function AmbassadorsPage() {
       <Section>
         {/* Officials registered as Peace Ambassadors keep their one ID; each card shows their position. */}
         {ambassadors.length ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ambassadors.map((a) => (
               <PersonCard key={a.id} seat={{ ...a, photo: a.ambassadorPhoto || a.photo }} office={a.department ? `${tl(`offices.${a.office}`)} · ${td(`items.${a.department}.title`)}` : tl(`offices.${a.office}`)} />
             ))}
@@ -53,7 +53,7 @@ export default async function AmbassadorsPage() {
 
       <Section tone="muted" id="appointments" className="scroll-mt-20">
         <SectionHeading eyebrow={tp("eyebrow")} title={tp("title")} />
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           <div>
             <h3 className="text-xl">{tp("standardsTitle")}</h3>
             <ol className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
