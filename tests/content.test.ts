@@ -51,7 +51,8 @@ describe("content files", () => {
     expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
     const nos = records.flatMap((r) => (r.regNo ? [regNumberOf(r.regNo)] : []));
     expect(new Set(nos).size).toBe(nos.length);
-    expect(nos).toEqual(expect.arrayContaining(Array.from({ length: 49 }, (_, i) => i + 1)));
+    // 1-54 are issued, except 40 (withdrawn): nobody may hold it again.
+    expect([...nos].sort((a, b) => a! - b!)).toEqual(Array.from({ length: 54 }, (_, i) => i + 1).filter((n) => n !== 40));
     for (const r of records) {
       if (r.status !== "vacant") expect(r.regNo, r.id).toBeTruthy();
       if (r.photo?.startsWith("/")) expect(publicFile(r.photo), r.photo).toBe(true);
@@ -61,8 +62,8 @@ describe("content files", () => {
     expect(() => buildRecords({ "<HS/SL/000999DRT>>UNPAFSL>2027>IDC": { name: "x" } }, none)).toThrow();
     // Appointing to an un-numbered seat needs a registration number.
     expect(() => buildRecords({ "seat/colombo/district-coordinator": { name: "x" } }, none)).toThrow(/regNo/);
-    const filled = buildRecords({ "seat/colombo/district-coordinator": { name: "x", regNo: "<HS/SL/00050COD>>UNPAFSL>2027>IDC" } }, none);
-    expect(filled.find((r) => r.id === "seat/colombo/district-coordinator")?.regNo).toBe("<HS/SL/00050COD>>UNPAFSL>2027>IDC");
+    const filled = buildRecords({ "seat/colombo/district-coordinator": { name: "x", regNo: "<HS/SL/00055COD>>UNPAFSL>2027>IDC" } }, none);
+    expect(filled.find((r) => r.id === "seat/colombo/district-coordinator")?.regNo).toBe("<HS/SL/00055COD>>UNPAFSL>2027>IDC");
   });
   it("story and album images exist and links resolve", () => {
     for (const s of stories) {

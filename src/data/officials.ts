@@ -10,8 +10,8 @@ import type { Holder } from "./leadership";
 
   Positions without a number yet ("seat/..."): when you appoint someone, add
   their registration number too, e.g.
-    "seat/colombo/district-coordinator": { regNo: "<HS/SL/00050COD>>UNPAFSL>2027>IDC", name: "Full Name" },
-  Next free number: 50.
+    "seat/colombo/district-coordinator": { regNo: "<HS/SL/00055COD>>UNPAFSL>2027>IDC", name: "Full Name" },
+  Next free number: 55 (40 was withdrawn; never reuse it).
 
     "<HS/SL/0004AMB>>UNPAFSL>2027>IDC": {
       name: "Full Name",                         // empty name = position shown as "To be appointed"
@@ -45,22 +45,22 @@ export const holders: Record<string, Holder> = {
     credentials: "Justice of the Peace (Whole Island) / Drug Counsellor",
     bio: "National Organizer (Drug Prevention), Commonwealth Buddhist Council.",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/ganepalla.jpg",
-    ambassadorPhoto: "", // Ambassadors page
+    ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587537/WhatsApp_Image_2026-12-18_at_2.51.31_PM.jpg", // Ambassadors page
   },
   "<HS/SL/0003AMB>>UNPAFSL>2027>IDC": { //   3 Deputy President & Finance Director
     name: "Dr. W.A.A. Sampath Indrajith",
     credentials: "Psychology Counsellor (BSc. Psychology) / Dip in Law / Dip in Human Rights",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/inrajith.jpg",
-    ambassadorPhoto: "", // Ambassadors page
+    ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM.jpg", // Ambassadors page
   },
-  "<HS/SL/00033DRT>>UNPAFSL>2027>IDC": { name: "Dr. Kamal Ronald Fernando", photo: "" }, //  33 Asian Countries Coordinator (India / Malaysia / Thailand)
+  "<HS/SL/00033DRT>>UNPAFSL>2027>IDC": { name: "Dr. Kamal Ronald Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587561/WhatsApp_Image_2026-12-18_at_2.51.40_PM_2.jpg" }, //  33 Asian Countries Coordinator (India / Malaysia / Thailand)
 
   // ==========================================================================
   // EXECUTIVE LEADERSHIP (photo)
   // ==========================================================================
-  "<HS/SL/0004AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. T Shiraz Shamsudeen", photo: "", ambassadorPhoto: "" }, //   4 Deputy Secretary / Secretary Coordinator
-  "<HS/SL/0005DRT>>UNPAFSL>2027>IDC": { name: "Mr. S. Nilantha Wijesinghe", photo: "" }, //   5 Finance Officer
-  "<HS/SL/0006AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Surendra Darshika Fernando", photo: "", ambassadorPhoto: "" }, //   6 National Executive Director
+  "<HS/SL/0004AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. T Shiraz Shamsudeen", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587539/WhatsApp_Image_2026-12-18_at_2.51.33_PM_2.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587539/WhatsApp_Image_2026-12-18_at_2.51.33_PM_2.jpg" }, //   4 Deputy Secretary / Secretary Coordinator
+  "<HS/SL/0005DRT>>UNPAFSL>2027>IDC": { name: "Mr. S. Nilantha Wijesinghe", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587557/WhatsApp_Image_2026-12-18_at_2.51.39_PM_2.jpg" }, //   5 Finance Officer
+  "<HS/SL/0006AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Surendra Darshika Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_1.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_1.jpg" }, //   6 National Executive Director
 
   // ==========================================================================
   // NATIONAL DEPARTMENT DIRECTORS: Director and Deputy Director per department (photo)
@@ -71,59 +71,59 @@ export const holders: Record<string, Holder> = {
   "seat/peace-security/deputy-director": { name: "", photo: "" }, // Deputy Director
 
   // Human Rights and Human Dignity
-  "<HS/SL/0007AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. S.R.A.M.T.B. Rathnayake", photo: "", ambassadorPhoto: "" }, //   7 Director
-  "<HS/SL/0008DRT>>UNPAFSL>2027>IDC": { name: "Dr. R.J.M.P. Kumara", photo: "" }, //   8 Deputy Director
+  "<HS/SL/0007AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. S.R.A.M.T.B. Rathnayake", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.33_PM_1.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.33_PM_1.jpg" }, //   7 Director
+  "<HS/SL/0008DRT>>UNPAFSL>2027>IDC": { name: "Dr. R.J.M.P. Kumara", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587547/WhatsApp_Image_2026-12-18_at_2.51.36_PM_1.jpg" }, //   8 Deputy Director
 
   // Humanitarian Assistance
   "seat/humanitarian/director": { name: "", photo: "" }, // Director
   "seat/humanitarian/deputy-director": { name: "", photo: "" }, // Deputy Director
 
   // Women’s Safety and Empowerment
-  "<HS/SL/0009DRT>>UNPAFSL>2027>IDC": { name: "Dr. Nadeeka Hatharasinghe", photo: "" }, //   9 Director
-  "<HS/SL/00010DRT>>UNPAFSL>2027>IDC": { name: "Ms. W.M.P.S.P.S. Millawana", photo: "" }, //  10 Deputy Director
+  "<HS/SL/0009DRT>>UNPAFSL>2027>IDC": { name: "Dr. Nadeeka Hatharasinghe", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587558/WhatsApp_Image_2026-12-18_at_2.51.39_PM.jpg" }, //   9 Director
+  "<HS/SL/00010DRT>>UNPAFSL>2027>IDC": { name: "Ms. W.M.P.S.P.S. Millawana", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587552/WhatsApp_Image_2026-12-18_at_2.51.38_PM_1.jpg" }, //  10 Deputy Director
 
   // Children’s Development and Protection
-  "<HS/SL/00011DRT>>UNPAFSL>2027>IDC": { name: "Ms. Muthumuni Punya Shyamali de Silva", photo: "" }, //  11 Director
+  "<HS/SL/00011DRT>>UNPAFSL>2027>IDC": { name: "Ms. Muthumuni Punya Shyamali de Silva", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587553/WhatsApp_Image_2026-12-18_at_2.51.38_PM_2.jpg" }, //  11 Director
   "<HS/SL/00012DRT>>UNPAFSL>2027>IDC": { name: "", photo: "" }, //  12 Deputy Director
 
   // Youth Development and Leadership
-  "<HS/SL/00013AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Chandana Perera", photo: "", ambassadorPhoto: "" }, //  13 Director
+  "<HS/SL/00013AMB>>UNPAFSL>2027>IDC": { name: "Amb. Dr. Chandana Perera", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg", ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM_2.jpg" }, //  13 Director
   "<HS/SL/00014DRT>>UNPAFSL>2027>IDC": { name: "Mr. M.K.T.M. Mirihagalla", photo: "" }, //  14 Deputy Director
 
   // Education and Capacity Building
-  "<HS/SL/00015DRT>>UNPAFSL>2027>IDC": { name: "Dr. A.P.S. Anoj De Silva", photo: "" }, //  15 Director
-  "<HS/SL/00016DRT>>UNPAFSL>2027>IDC": { name: "Mr. P.J.S.K. Abeysingha", photo: "" }, //  16 Deputy Director
+  "<HS/SL/00015DRT>>UNPAFSL>2027>IDC": { name: "Dr. A.P.S. Anoj De Silva", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587566/WhatsApp_Image_2026-12-18_at_2.51.42_PM.jpg" }, //  15 Director
+  "<HS/SL/00016DRT>>UNPAFSL>2027>IDC": { name: "Mr. P.J.S.K. Abeysingha", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587545/WhatsApp_Image_2026-12-18_at_2.51.35_PM_1.jpg" }, //  16 Deputy Director
 
   // Elderly Care and Support
-  "<HS/SL/00017DRT>>UNPAFSL>2027>IDC": { name: "Ms. A.K.M.S.P. Fernando", photo: "" }, //  17 Director
-  "<HS/SL/00018DRT>>UNPAFSL>2027>IDC": { name: "Mr. M.M.M. Masoor", photo: "" }, //  18 Deputy Director
+  "<HS/SL/00017DRT>>UNPAFSL>2027>IDC": { name: "Dr. Kithsiri Dimithri de Silva", photo: "" }, //  17 Director
+  "<HS/SL/00018DRT>>UNPAFSL>2027>IDC": { name: "Ms. A.K.M.S.P. Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587550/WhatsApp_Image_2026-12-18_at_2.51.37_PM_2.jpg" }, //  18 Deputy Director
 
   // Drug Prevention and Counselling
   "<HS/SL/00019DRT>>UNPAFSL>2027>IDC": { name: "Mr. W.G.S. Udana", photo: "" }, //  19 Director
-  "<HS/SL/00020DRT>>UNPAFSL>2027>IDC": { name: "Dr. Nandana Ratnayake Weerakoon", photo: "" }, //  20 Deputy Director
+  "<HS/SL/00020DRT>>UNPAFSL>2027>IDC": { name: "Dr. Nandana Ratnayake Weerakoon", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587556/WhatsApp_Image_2026-12-18_at_2.51.39_PM_1.jpg" }, //  20 Deputy Director
 
   // Medical and Community Health Initiatives
-  "<HS/SL/00021DRT>>UNPAFSL>2027>IDC": { name: "Dr. A.A.T. Manjula Perera", photo: "" }, //  21 Director
-  "<HS/SL/00022DRT>>UNPAFSL>2027>IDC": { name: "", photo: "" }, //  22 Deputy Director
+  "<HS/SL/00021DRT>>UNPAFSL>2027>IDC": { name: "Dr. A.A.T. Manjula Perera", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587549/WhatsApp_Image_2026-12-18_at_2.51.37_PM_1.jpg" }, //  21 Director
+  "<HS/SL/00022DRT>>UNPAFSL>2027>IDC": { name: "Mr. M.M.M. Masoor", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587546/WhatsApp_Image_2026-12-18_at_2.51.35_PM.jpg" }, //  22 Deputy Director
 
   // Sustainable Development and Livelihoods
-  "<HS/SL/00023DRT>>UNPAFSL>2027>IDC": { name: "Ms. W.K. Shirome Manike", photo: "" }, //  23 Director
-  "<HS/SL/00024DRT>>UNPAFSL>2027>IDC": { name: "Mr. R.M.C.S.R. Kumara", photo: "" }, //  24 Deputy Director
+  "<HS/SL/00023DRT>>UNPAFSL>2027>IDC": { name: "Ms. W.K. Shirome Manike", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587551/WhatsApp_Image_2026-12-18_at_2.51.37_PM.jpg" }, //  23 Director
+  "<HS/SL/00024DRT>>UNPAFSL>2027>IDC": { name: "Mr. R.M.C.S.R. Kumara", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587544/WhatsApp_Image_2026-12-18_at_2.51.34_PM.jpg" }, //  24 Deputy Director
 
   // Climate Change and Environment
-  "<HS/SL/00025DRT>>UNPAFSL>2027>IDC": { name: "Dr. G. Sunil Jayarathna", photo: "" }, //  25 Director
-  "<HS/SL/00026DRT>>UNPAFSL>2027>IDC": { name: "Mr. J.A.A.M.N. Jayasekara", photo: "" }, //  26 Deputy Director
+  "<HS/SL/00025DRT>>UNPAFSL>2027>IDC": { name: "Dr. G. Sunil Jayarathna", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587562/WhatsApp_Image_2026-12-18_at_2.51.40_PM.jpg" }, //  25 Director
+  "<HS/SL/00026DRT>>UNPAFSL>2027>IDC": { name: "Mr. J.A.A.M.N. Jayasekara", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587548/WhatsApp_Image_2026-12-18_at_2.51.36_PM.jpg" }, //  26 Deputy Director
 
   // Volunteer Program
-  "<HS/SL/00027DRT>>UNPAFSL>2027>IDC": { name: "Mr. J.S.A. Perera", photo: "" }, //  27 Director
-  "<HS/SL/00028DRT>>UNPAFSL>2027>IDC": { name: "Mr. B.P.T. Kumara", photo: "" }, //  28 Deputy Director
+  "<HS/SL/00027DRT>>UNPAFSL>2027>IDC": { name: "Mr. J.S.A. Perera", photo: "https://res.cloudinary.com/dxkfytlpu/image/upload/v1792608245/APSPerera_vm9e5m.jpg" }, //  27 Director
+  "<HS/SL/00028DRT>>UNPAFSL>2027>IDC": { name: "Mr. B.P.T. Kumara", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587542/WhatsApp_Image_2026-12-18_at_2.51.34_PM_1.jpg" }, //  28 Deputy Director
 
   // International Relations and Partnerships
-  "<HS/SL/00029DRT>>UNPAFSL>2027>IDC": { name: "Dr. K.W.S.P. Fonseka", photo: "" }, //  29 Director
+  "<HS/SL/00029DRT>>UNPAFSL>2027>IDC": { name: "Dr. K.W.S.P. Fonseka", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587560/WhatsApp_Image_2026-12-18_at_2.51.40_PM_1.jpg" }, //  29 Director
   "<HS/SL/00030DRT>>UNPAFSL>2027>IDC": { name: "", photo: "" }, //  30 Deputy Director
 
   // Research, Advocacy and Communications
-  "<HS/SL/00031DRT>>UNPAFSL>2027>IDC": { name: "Mr. A.H. Fernando", photo: "" }, //  31 Director
+  "<HS/SL/00031DRT>>UNPAFSL>2027>IDC": { name: "Mr. A.H. Fernando", photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797587540/WhatsApp_Image_2026-12-18_at_2.51.33_PM.jpg" }, //  31 Director
   "<HS/SL/00032DRT>>UNPAFSL>2027>IDC": { name: "", photo: "" }, //  32 Deputy Director
 
   // ==========================================================================
@@ -340,7 +340,7 @@ export const holders: Record<string, Holder> = {
 /**
  * General Coordinators (QR only, no photo), from UNPAF MEMBER DETAILS - 2027.
  * Each has their own registration number and QR code. Add new ones with the
- * next free number (50 upward); never reuse a number.
+ * next free number (55 upward); never reuse a number. 40 was withdrawn when Dr. Kithsiri became Director, Elderly Care (00017DRT).
  */
 export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00034COD>>UNPAFSL>2027>IDC", name: "Mr. R.M.W.S. Kumara" },
@@ -349,7 +349,6 @@ export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00037COD>>UNPAFSL>2027>IDC", name: "Rev. M.V. Sudhatha Thissa Thero" },
   { id: "<HS/SL/00038COD>>UNPAFSL>2027>IDC", name: "Mr. K.A.S.K. Gunarathne" },
   { id: "<HS/SL/00039COD>>UNPAFSL>2027>IDC", name: "Rev. Dr. Ethimale Saddalankara Thero" },
-  { id: "<HS/SL/00040COD>>UNPAFSL>2027>IDC", name: "Dr. Kithsiri Dimithri de Silva" },
   { id: "<HS/SL/00041COD>>UNPAFSL>2027>IDC", name: "Dr. Sumith Herdly Fernando" },
   { id: "<HS/SL/00042COD>>UNPAFSL>2027>IDC", name: "Mr. K.P.K. Lalitha Kumarasiri" },
   { id: "<HS/SL/00043COD>>UNPAFSL>2027>IDC", name: "Ms. J.A.R.N. Jayasinghe" },
@@ -359,19 +358,24 @@ export const coordinators: (Holder & { id: string })[] = [
   { id: "<HS/SL/00047COD>>UNPAFSL>2027>IDC", name: "Dr. Indika Dias Jayasinghe" },
   { id: "<HS/SL/00048COD>>UNPAFSL>2027>IDC", name: "Dr. S M Sugath Padma Kumara" },
   { id: "<HS/SL/00049COD>>UNPAFSL>2027>IDC", name: "Dr. Greshan Fernando" },
+  { id: "<HS/SL/00050COD>>UNPAFSL>2027>IDC", name: "Muhammedh Inthiqab Muhammedh Infaz" },
+  { id: "<HS/SL/00051COD>>UNPAFSL>2027>IDC", name: "Mr. Mohamed Sally Ameer Mohideen" },
+  { id: "<HS/SL/00052COD>>UNPAFSL>2027>IDC", name: "Moulavi Shavul Hameed Mohammadu Aroos" },
+  { id: "<HS/SL/00053COD>>UNPAFSL>2027>IDC", name: "Mr. Hamid Anoos" },
+  { id: "<HS/SL/00054COD>>UNPAFSL>2027>IDC", name: "Mr. Sahul Hameedu Mohamed Arafath" },
 ];
 
 /**
  * Peace Ambassadors who hold no position above (photo + QR). Officials whose
  * registration number ends in AMB (or the Founding President's GP) are listed
  * on the Ambassadors page automatically. Give each new ambassador the next
- * free number (50 upward, after the coordinators); never reuse one.
+ * free number (55 upward, after the coordinators); never reuse one.
  */
 export const ambassadors: (Holder & { id: string })[] = [
-  // { id: "<HS/SL/00050AMB>>UNPAFSL>2027>IDC", name: "Full Name", photo: "" },
+  // { id: "<HS/SL/00055AMB>>UNPAFSL>2027>IDC", name: "Full Name", photo: "" },
 ];
 
 /** Members (QR only, verifiable by number; not listed on the site). */
 export const members: (Holder & { id: string })[] = [
-  // { id: "<HS/SL/00051MB>>UNPAFSL>2027>IDC", name: "Full Name" },
+  // { id: "<HS/SL/00056MB>>UNPAFSL>2027>IDC", name: "Full Name" },
 ];

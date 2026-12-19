@@ -48,8 +48,12 @@ describe("appointment IDs", () => {
     expect(reg.find("00033DRT")?.office).toBe("asiaCoordinator");
     expect(reg.find("00034COD")?.name).toBe("Mr. R.M.W.S. Kumara");
     expect(reg.find("00049COD")?.office).toBe("generalCoordinator");
-    expect(reg.holdersOf("generalCoordinator")).toHaveLength(16);
-    expect(reg.find("00050COD")).toBeUndefined(); // next free number, not issued yet
+    expect(reg.find("00054COD")?.name).toBe("Mr. Sahul Hameedu Mohamed Arafath");
+    expect(reg.find("00040COD")).toBeUndefined(); // withdrawn: Dr. Kithsiri is Director, Elderly Care (00017DRT)
+    expect(reg.find("00017DRT")?.name).toBe("Dr. Kithsiri Dimithri de Silva");
+    expect(reg.find("00022DRT")?.name).toBe("Mr. M.M.M. Masoor");
+    expect(reg.holdersOf("generalCoordinator")).toHaveLength(20);
+    expect(reg.find("00055COD")).toBeUndefined(); // next free number, not issued yet
     expect(reg.find("00012DRT")?.status).toBe("vacant"); // numbered vacant seat from the officials list
     expect(reg.find("UNPAFLK-BD-001")).toBeUndefined();
     expect(reg.find("000999DRT")).toBeUndefined();

@@ -6,7 +6,8 @@ import type { District, Province } from "@/data/regions";
   REGISTRATION NUMBER (UNPAF standard, as issued on the ID cards)
     <HS/SL/000{no}{type}>>UNPAFSL>2027>IDC      e.g. <HS/SL/0007AMB>>UNPAFSL>2027>IDC
       no    issued in order: 1-33 the officials list (GOVERNANCE PRINCIPLES AND STRUCTURE),
-            34-49 General Coordinators (UNPAF MEMBER DETAILS - 2027), next free number 50
+            34-39 and 41-54 General Coordinators (UNPAF MEMBER DETAILS - 2027); 40 withdrawn;
+            next free number 55
       type  GP Founding President, AMB Peace Ambassador, DRT Director/Officer, COD Coordinator
   Web links and QR codes use only the distinct part, e.g. /verify/0007AMB.
   The number (7) alone identifies the record, so a link keeps working if the type changes.
