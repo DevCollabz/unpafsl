@@ -11,7 +11,7 @@ import type { Holder } from "./leadership";
   Positions without a number yet ("seat/..."): when you appoint someone, add
   their registration number too, e.g.
     "seat/colombo/district-coordinator": { regNo: "<HS/SL/00055COD>>UNPAFSL>2027>IDC", name: "Full Name" },
-  Next free number: 55 (40 and 49 were withdrawn; never reuse them).
+  Next free number: 55, then 57 (56 is issued; 40 and 49 were withdrawn; never reuse them).
 
     "<HS/SL/0004AMB>>UNPAFSL>2027>IDC": {
       name: "Full Name",                         // empty name = position shown as "To be appointed"
@@ -362,14 +362,15 @@ export const coordinators: (Holder & { id: string })[] = [
 ];
 
 /**
- * Religious Leadership: the venerable Theros (Buddhist monks), shown on the About page (QR only, no photo).
+ * Religious Leadership: the venerable Buddhist monks and nuns, shown on the About page (photo + QR).
  * They keep the registration numbers they were issued. A General Coordinator whose name ends in
  * "Thero" belongs here: move the line from `coordinators` to this list.
  */
 export const religiousLeaders: (Holder & { id: string })[] = [
-  { id: "<HS/SL/00037COD>>UNPAFSL>2027>IDC", name: "Rev. M.V. Sudhatha Thissa Thero" },
-  { id: "<HS/SL/00039COD>>UNPAFSL>2027>IDC", name: "Rev. Dr. Ethimale Saddalankara Thero" },
-  { id: "<HS/SL/00045COD>>UNPAFSL>2027>IDC", name: "Rev. Nehinne Ariyagnana Thero" },
+  { id: "<HS/SL/00037COD>>UNPAFSL>2027>IDC", name: "Rev. M.V. Sudhatha Thissa Thero", photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-16-23.jpg" },
+  { id: "<HS/SL/00039COD>>UNPAFSL>2027>IDC", name: "Rev. Dr. Ethimale Saddalankara Thero", photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-16-22_2.jpg" },
+  { id: "<HS/SL/00045COD>>UNPAFSL>2027>IDC", name: "Rev. Nehinne Ariyagnana Thero", photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-16-22.jpg" },
+  { id: "<HS/SL/00056COD>>UNPAFSL>2027>IDC", name: "Ven. Gangodawila Dhamma Sheelani Meheninwahanse", photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-11-01.jpg" },
 ];
 /**
  * Peace Ambassadors who hold no position above (photo + QR). Officials whose

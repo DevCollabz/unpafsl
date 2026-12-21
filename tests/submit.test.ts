@@ -57,8 +57,8 @@ describe("appointment IDs", () => {
     expect(reg.find("00017DRT")?.name).toBe("Dr. Kithsiri Dimithri de Silva");
     expect(reg.find("00022DRT")?.name).toBe("Mr. M.M.M. Masoor");
     expect(reg.holdersOf("generalCoordinator")).toHaveLength(16);
-    // The Theros are listed under Religious Leadership, not General Coordinators, and keep their numbers.
-    expect(reg.holdersOf("religiousLeader").map((r) => idToCode(r.regNo!))).toEqual(["00037COD", "00039COD", "00045COD"]);
+    // The venerable monks and nuns are listed under Religious Leadership, not General Coordinators, and keep their numbers.
+    expect(reg.holdersOf("religiousLeader").map((r) => idToCode(r.regNo!))).toEqual(["00037COD", "00039COD", "00045COD", "00056COD"]);
     expect(reg.find("00039COD")?.office).toBe("religiousLeader");
     expect(reg.holdersOf("generalCoordinator").some((r) => /Thero/i.test(r.name ?? ""))).toBe(false);
     expect(reg.find("00055COD")).toBeUndefined(); // next free number, not issued yet

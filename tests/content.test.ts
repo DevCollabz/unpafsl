@@ -51,8 +51,8 @@ describe("content files", () => {
     expect(new Set(records.map((r) => r.id)).size).toBe(records.length);
     const nos = records.flatMap((r) => (r.regNo ? [regNumberOf(r.regNo)] : []));
     expect(new Set(nos).size).toBe(nos.length);
-    // 1-54 are issued, except 40 and 49 (withdrawn): nobody may hold them again.
-    expect([...nos].sort((a, b) => a! - b!)).toEqual(Array.from({ length: 54 }, (_, i) => i + 1).filter((n) => n !== 40 && n !== 49));
+    // 1-56 are issued, except 40 and 49 (withdrawn: nobody may hold them again) and 55 (not issued yet).
+    expect([...nos].sort((a, b) => a! - b!)).toEqual(Array.from({ length: 56 }, (_, i) => i + 1).filter((n) => ![40, 49, 55].includes(n)));
     for (const r of records) {
       if (r.status !== "vacant") expect(r.regNo, r.id).toBeTruthy();
       if (r.photo?.startsWith("/")) expect(publicFile(r.photo), r.photo).toBe(true);

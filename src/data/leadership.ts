@@ -7,7 +7,7 @@ import type { District, Province } from "@/data/regions";
     <HS/SL/000{no}{type}>>UNPAFSL>2027>IDC      e.g. <HS/SL/0007AMB>>UNPAFSL>2027>IDC
       no    issued in order: 1-33 the officials list (GOVERNANCE PRINCIPLES AND STRUCTURE),
             34-39, 41-48 and 50-54 General Coordinators (UNPAF MEMBER DETAILS - 2027); 40 and 49 withdrawn;
-            next free number 55
+            next free number 55, then 57
       type  GP Founding President, AMB Peace Ambassador, DRT Director/Officer, COD Coordinator
   Web links and QR codes use only the distinct part, e.g. /verify/0007AMB.
   The number (7) alone identifies the record, so a link keeps working if the type changes.
@@ -68,7 +68,7 @@ export const districtRoleOffice: Record<DistrictRole, Office> = {
 };
 
 /** Coordinators and members are shown with a QR code only (no photo). */
-export const qrOnlyOffices: readonly Office[] = ["generalCoordinator", "religiousLeader", "provincialCoordinator", ...Object.values(districtRoleOffice), "member"];
+export const qrOnlyOffices: readonly Office[] = ["generalCoordinator", "provincialCoordinator", ...Object.values(districtRoleOffice), "member"];
 
 /** Governance levels. Text: messages `leadership.levels.<level>`. */
 export const governanceLevels = ["board", "executive", "departments", "provinces", "districts"] as const;

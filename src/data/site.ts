@@ -33,6 +33,12 @@ export const site = {
   ],
 } as const;
 
+/** Person shown in the Global Cooperation section of the About page (honorific and role: messages `about.cooperation*`). */
+export const globalCooperation = {
+  name: "Prof. Dr. G. Jacob Simon",
+  photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-15-49.jpg",
+} as const;
+
 /** Sub-pages shown under "About" in the header menu (labels: messages `nav.<key>`). */
 export const aboutMenu = [
   { key: "aboutOverview", href: "/about" },

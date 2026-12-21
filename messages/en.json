@@ -147,6 +147,9 @@
     "learningText": "At UNPAF, we hold a fundamental belief that learning is not just a phase, but an integral part of life's journey. Our courses are designed to facilitate continuous learning, enabling individuals to adapt, evolve, and thrive in an ever-changing world. Whether you're a student, a professional, or an aspiring leader, our learning opportunities empower you to stay curious, expand your horizons, and achieve your goals.",
     "diverse": "We believe in diverse thinking",
     "diverseText": "Diverse thinking is at the heart of innovation and progress. We celebrate the unique perspectives, backgrounds, and experiences that everyone brings to the table. Our courses and resources encourage diverse thinking, fostering an inclusive environment where ideas are exchanged, challenges are tackled from various angles, and creativity flourishes. Embracing diverse thinking is the key to finding innovative solutions to complex problems and creating a harmonious global community.",
+    "cooperationTitle": "Global Cooperation",
+    "cooperationHonorific": "His Excellency",
+    "cooperationRole": "Global Peace Ambassador",
     "sdgTitle": "Supporting the United Nations Sustainable Development Goals",
     "sdgs": [
       "No Poverty",
@@ -817,7 +820,7 @@
     "generalTitle": "General Coordinators",
     "generalLead": "National coordinators who support programmes across Sri Lanka. Each has an ID with a QR code.",
     "religiousTitle": "Religious Leadership",
-    "religiousLead": "Venerable monks who guide UNPAF Sri Lanka in interfaith harmony and community service. Each has an ID with a QR code.",
+    "religiousLead": "Venerable monks and nuns who guide UNPAF Sri Lanka in interfaith harmony and community service. Each has an ID with a QR code.",
     "provincesLead": "Provincial Coordinators coordinate programmes and district teams in each of the nine provinces.",
     "levels": {
       "board": {
