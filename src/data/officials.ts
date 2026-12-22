@@ -43,7 +43,7 @@ export const holders: Record<string, Holder> = {
   "<HS/SL/0002AMB>>UNPAFSL>2027>IDC": { //   2 Secretary-General
     name: "Amb. Dr. G K Manoj Nishantha Ganepalla",
     credentials: "Justice of the Peace (Whole Island) / Drug Counsellor",
-    bio: "National Organizer (Drug Prevention), Commonwealth Buddhist Council.",
+    bio: "Chairman / Managing Director, Siripa Sewana Organization. National Organizer (Drug Prevention), Commonwealth Buddhist Council.",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/ganepalla.jpg",
     ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587537/WhatsApp_Image_2026-12-18_at_2.51.31_PM.jpg", // Ambassadors page
   },
