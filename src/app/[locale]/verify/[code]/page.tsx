@@ -2,10 +2,12 @@ import { BadgeCheck, Ban, CircleDashed, Clock, Download, ShieldAlert, UserRound 
 import { getFormatter, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { AboutFounder } from "@/components/leadership/AboutFounder";
 import { QrCode } from "@/components/leadership/QrCode";
 import { VerifyForm } from "@/components/leadership/VerifyForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
+import { founder } from "@/data/founder";
 import { buildRecords, idToCode, qrOnlyOffices, type AppointmentStatus } from "@/data/leadership";
 import { ambassadors, coordinators, holders, members, religiousLeaders } from "@/data/officials";
 import { Link } from "@/i18n/navigation";
@@ -135,6 +137,7 @@ export default async function VerifyRecord({ params }: PageProps<"/[locale]/veri
               ))}
             </dl>
           </div>
+          {canonical === founder.code && <AboutFounder />}
           <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 px-6 py-4 text-sm md:px-9">
             <Link href="/about/governing-body" className="font-semibold text-un-700 hover:underline">
               {t("leadershipLink")}
