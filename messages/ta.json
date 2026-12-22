@@ -214,6 +214,8 @@
     ]
   },
   "ambassadors": {
+    "internationalTitle": "சர்வதேச தூதுவர்கள்",
+    "internationalLead": "{count} நாடுகளைச் சேர்ந்த, உலகளாவிய UNPAF வலையமைப்பின் அமைதித் தூதுவர்கள்.",
     "title": "தூதுவர்கள்",
     "eyebrow": "எமது மக்கள்",
     "verifyCta": "தூதுவரைச் சரிபார்க்க",

@@ -1,14 +1,15 @@
 "use client";
 
-import { Download, ExternalLink, UserRound, X } from "lucide-react";
+import { Download, ExternalLink, QrCode as QrIcon, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { isCloudinary, portraitUrl } from "@/lib/photo";
 
 export interface IdCardData {
-  id: string;
-  code: string;
+  /** Registration number and its URL code. Without them (International Ambassadors) the ID and QR places stay empty. */
+  id?: string;
+  code?: string;
   name: string;
   office: string;
   credentials?: string;
@@ -17,8 +18,8 @@ export interface IdCardData {
   /** Officials show a photo; coordinators and members show the QR code only. */
   withPhoto: boolean;
   /** Inline SVG of the QR code (rendered on the server). */
-  qrSvg: string;
-  url: string;
+  qrSvg?: string;
+  url?: string;
 }
 
 export interface IdCardLabels {
@@ -29,6 +30,8 @@ export interface IdCardLabels {
   profile: string;
   close: string;
   qrAlt: string;
+  /** Shown in the empty ID and QR places. */
+  pending?: string;
 }
 
 /**
@@ -55,7 +58,11 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
           <div aria-hidden className="absolute -right-10 -top-14 -z-10 size-44 rounded-full bg-un-700/40" />
           <div className="min-w-0">
             <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-un-200">{labels.register}</p>
-            <p className="mt-1 break-all font-mono text-base font-bold text-un-300 sm:text-lg">{data.id}</p>
+            {data.id ? (
+              <p className="mt-1 break-all font-mono text-base font-bold text-un-300 sm:text-lg">{data.id}</p>
+            ) : (
+              <p className="mt-1 text-base text-un-200 sm:text-lg">ID: {labels.pending}</p>
+            )}
           </div>
           <button type="button" onClick={close} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-un-950 hover:bg-un-50">
             <X aria-hidden className="size-5" />
@@ -85,16 +92,27 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
           </div>
 
           <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-            <div role="img" aria-label={labels.qrAlt} className="size-40 rounded-lg bg-white p-2 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
-            <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{labels.scan}</p>
-            <a href={`/api/qr/${data.code}`} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
-              <Download aria-hidden className="size-4" />
-              {labels.download}
-            </a>
-            <Link href={`/verify/${data.code}`} className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">
-              {labels.profile}
-              <ExternalLink aria-hidden className="size-4" />
-            </Link>
+            {data.code && data.qrSvg ? (
+              <>
+                <div role="img" aria-label={labels.qrAlt} className="size-40 rounded-lg bg-white p-2 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
+                <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{labels.scan}</p>
+                <a href={`/api/qr/${data.code}`} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
+                  <Download aria-hidden className="size-4" />
+                  {labels.download}
+                </a>
+                <Link href={`/verify/${data.code}`} className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">
+                  {labels.profile}
+                  <ExternalLink aria-hidden className="size-4" />
+                </Link>
+              </>
+            ) : (
+              <>
+                <div className="flex size-40 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-white text-slate-300">
+                  <QrIcon aria-hidden className="size-12" strokeWidth={1.25} />
+                </div>
+                <p className="mt-3 text-xs font-semibold text-slate-600">QR: {labels.pending}</p>
+              </>
+            )}
           </div>
         </div>
       </dialog>

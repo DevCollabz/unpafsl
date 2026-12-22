@@ -214,6 +214,8 @@
     ]
   },
   "ambassadors": {
+    "internationalTitle": "ජාත්‍යන්තර තානාපතිවරු",
+    "internationalLead": "රටවල් {count}කින් එක් වූ, ගෝලීය UNPAF ජාලයේ සාම තානාපතිවරු.",
     "title": "තානාපතිවරු",
     "eyebrow": "අපගේ පිරිස",
     "verifyCta": "තානාපතිවරයෙකු තහවුරු කරන්න",

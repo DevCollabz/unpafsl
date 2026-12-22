@@ -2,10 +2,12 @@ import { Check, Scale, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { PersonCard } from "@/components/leadership/PersonCard";
+import { ProfileCard } from "@/components/leadership/ProfileCard";
 import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import { internationalAmbassadors } from "@/data/international-ambassadors";
 import { loose } from "@/i18n/loose";
 import { getRegister } from "@/lib/officials";
 import { pageMetadata } from "@/lib/seo";
@@ -23,6 +25,7 @@ export default async function AmbassadorsPage() {
   const td = await getTranslations("departments");
   const list = loose(tp).list;
   const ambassadors = (await getRegister()).ambassadors();
+  const countries = new Set(internationalAmbassadors.map((a) => a.country)).size;
 
   return (
     <>
@@ -49,6 +52,16 @@ export default async function AmbassadorsPage() {
         ) : (
           <PeopleGrid office={tl("offices.peaceAmbassador")} seats={[]} />
         )}
+      </Section>
+
+      {/* International Peace Ambassadors. */}
+      <Section tone="tint" id="international" className="scroll-mt-20">
+        <SectionHeading title={t("internationalTitle")} lead={t("internationalLead", { count: countries })} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {internationalAmbassadors.map((a) => (
+            <ProfileCard key={a.name} person={a} role={tl("offices.peaceAmbassador")} group={t("internationalTitle")} />
+          ))}
+        </div>
       </Section>
 
       <Section tone="muted" id="appointments" className="scroll-mt-20">

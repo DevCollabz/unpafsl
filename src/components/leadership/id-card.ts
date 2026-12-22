@@ -11,7 +11,7 @@ export async function qrSvgFor(id: string) {
 }
 
 /** Everything the ID-card pop-up needs for one person. */
-export async function idCardProps(person: Appointment, role: string, withPhoto: boolean): Promise<{ data: IdCardData; labels: IdCardLabels }> {
+export async function idCardProps(person: Appointment, role: string, withPhoto: boolean): Promise<{ data: IdCardData & { qrSvg: string }; labels: IdCardLabels }> {
   const t = await getTranslations("leadership");
   const tv = await getTranslations("verify");
   const tc = await getTranslations("common");

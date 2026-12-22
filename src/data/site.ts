@@ -33,7 +33,7 @@ export const site = {
   ],
 } as const;
 
-/** Person shown in the Global Cooperation section of the Governing body page (honorific and role: messages `about.cooperation*`). */
+/** Person shown in the Global Cooperation section of the Home and Governing body pages (honorific and role: messages `about.cooperation*`). */
 export const globalCooperation = {
   name: "Prof. Dr. G. Jacob Simon",
   photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-15-49.jpg",

@@ -214,6 +214,8 @@
     ]
   },
   "ambassadors": {
+    "internationalTitle": "International Ambassadors",
+    "internationalLead": "Peace Ambassadors of the global UNPAF network, from {count} countries.",
     "title": "Ambassadors",
     "eyebrow": "Our people",
     "verifyCta": "Verify an ambassador",

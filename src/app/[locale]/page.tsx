@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, HandHeart, Handshake, HeartHandshake, Sparkles, UserPlus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { GlobalCooperationCard } from "@/components/leadership/GlobalCooperationCard";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { StoryCard } from "@/components/news/StoryCard";
 import { storyViews } from "@/components/news/story-view";
@@ -30,6 +31,7 @@ export default async function HomePage() {
   const tg = loose(await getTranslations("gallery"));
   const tc = await getTranslations("common");
   const tl = await getTranslations("leadership");
+  const ta = await getTranslations("about");
   const reg = await getRegister();
   const [lead, ...rest] = await storyViews(
     [sortedStories.find((s) => s.featured && s.sriLanka) ?? sortedStories[0], ...sortedStories.filter((s) => !(s.featured && s.sriLanka))].slice(0, 3),
@@ -96,6 +98,12 @@ export default async function HomePage() {
             );
           })}
         </ul>
+      </Section>
+
+      {/* Global Cooperation */}
+      <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
+        <SectionHeading title={ta("cooperationTitle")} />
+        <GlobalCooperationCard />
       </Section>
 
       {/* Ambassadors spotlight */}

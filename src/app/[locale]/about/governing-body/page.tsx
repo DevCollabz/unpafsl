@@ -1,17 +1,15 @@
 import { ArrowRight, FileText, Globe2, Landmark, Network } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { GlobalCooperationCard } from "@/components/leadership/GlobalCooperationCard";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { Badge } from "@/components/ui/Badge";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { boardOffices, executiveOffices, governanceLevels, type GovernanceLevel } from "@/data/leadership";
-import { globalCooperation } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import { loose } from "@/i18n/loose";
 import { getRegister } from "@/lib/officials";
-import { isCloudinary, portraitUrl } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/about/governing-body", "governingBody");
@@ -60,23 +58,7 @@ export default async function GoverningBodyPage() {
           <Globe2 aria-hidden className="size-8 text-un-700" />
           <h2 className="mt-4 text-3xl md:text-[2.5rem]">{ta("cooperationTitle")}</h2>
         </div>
-        <article className="flex max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:flex-row">
-          <div className="relative aspect-[4/5] w-full shrink-0 bg-un-50 sm:w-64">
-            <Image
-              src={portraitUrl(globalCooperation.photo, 800)}
-              alt=""
-              fill
-              unoptimized={isCloudinary(globalCooperation.photo)}
-              sizes="(min-width:640px) 256px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="p-6 sm:self-center md:p-10">
-            <p className="font-semibold text-un-700">{ta("cooperationHonorific")}</p>
-            <h3 className="mt-1 text-2xl md:text-3xl">{globalCooperation.name}</h3>
-            <p className="mt-3 text-lg text-slate-600">{ta("cooperationRole")}</p>
-          </div>
-        </article>
+        <GlobalCooperationCard />
       </Section>
 
       {/* 01 Board of Directors */}
