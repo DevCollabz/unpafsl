@@ -1,17 +1,16 @@
 /**
  * International Peace Ambassadors, shown on the Ambassadors page in this order.
  * Names, qualifications, countries and photos as published on https://www.unpaf.info/team-3.
- * Clicking a card opens the person's profile. The places for the ID, QR code and text about the
- * person stay empty until they are filled in here:
+ * Clicking a card opens a pop-up, with a link to the person's full profile (/ambassadors/<slug>).
+ * Until these are filled in, the ID place stays empty and the QR code is the website's:
  *   bio:    one or two sentences
- *   regNo:  registration number. The ID and QR code appear only if the number is in the register
+ *   regNo:  registration number. The ID and their own QR code appear only if the number is in the register
  *           (src/data/officials.ts), because the QR code opens that person's /verify page.
  *
  * The home page shows a shorter list: `homeAmbassadors`, at the end of this file.
  *
  * To add someone: upload the photo to Cloudinary (UNPAF/International Ambassadors)
- * and add a line. `slug` is the address of the full profile (/ambassadors/<slug>), which only the
- * people on the home page have. `country` is the two-letter ISO code. It gives the flag on the home page cards
+ * and add a line. `country` is the two-letter ISO code. It gives the flag on the card
  * (add new countries to CountryFlag.tsx) and the number of countries in the Ambassadors page text.
  */
 export type InternationalAmbassador = { slug: string; name: string; country: string; credentials?: string; bio?: string; regNo?: string; photo: string };
@@ -23,7 +22,6 @@ export const internationalAmbassadors: InternationalAmbassador[] = [
   { slug: "shelli-brunswick", name: "Dr. Shelli Brunswick", country: "US", photo: photo("v1797945278/international-ambassadors/shelli-brunswick.jpg") },
   { slug: "jacob-simon", name: "Prof. Dr. Jacob Simon", country: "IN", credentials: "D.D, D.Hum, Ph.D", photo: photo("v1797945280/international-ambassadors/jacob-simon.jpg") },
   { slug: "ingrid-vasiliu-feltes", name: "Prof. Dr. Ingrid Vasiliu-Feltes", country: "US", photo: photo("v1797945281/international-ambassadors/ingrid-vasiliu-feltes.jpg") },
-  { slug: "badurdeen-h-saiyadeen", name: "Amb. Dr. Badurdeen H. Saiyadeen", country: "LK", regNo: "0001GP", credentials: "D.Hum, Ph.D", photo: photo("v1797945653/international-ambassadors/badurdeen-h-saiyadeen.jpg") },
   { slug: "roshnee-naicker", name: "Roshnee Naicker", country: "ZA", photo: photo("v1797945282/international-ambassadors/roshnee-naicker.jpg") },
   { slug: "derasen-naicker", name: "Derasen Naicker", country: "ZA", photo: photo("v1797945284/international-ambassadors/derasen-naicker.jpg") },
   { slug: "dhammarut-khiaokaeo", name: "Dr. Dhammarut Khiaokaeo", country: "TH", photo: photo("v1797945285/international-ambassadors/dhammarut-khiaokaeo.jpg") },
@@ -46,8 +44,8 @@ export const internationalAmbassadors: InternationalAmbassador[] = [
   { slug: "edward-young", name: "Dr. Edward Young", country: "CN", photo: photo("v1797945305/international-ambassadors/edward-young.jpg") },
 ];
 
-/** Members of the international UNPAF Board of Directors (same source). Shown on the home page only. */
-const internationalBoard: InternationalAmbassador[] = [
+/** Members of the international UNPAF Board of Directors (same source). Their cards are on the home page only. */
+export const internationalBoard: InternationalAmbassador[] = [
   { slug: "jay-lees", name: "Dr. Jay Lees", country: "CA", credentials: "D.Hum", photo: photo("v1797957024/international-ambassadors/jay-lees.jpg") },
   { slug: "anita-sharaf", name: "Dr. Anita Sharaf", country: "CA", credentials: "MSW, DSW, M.Th, D.Hum", photo: photo("v1797957025/international-ambassadors/anita-sharaf.jpg") },
   { slug: "joe-ng", name: "Dr. Joe Ng", country: "HK", credentials: "B.Sc (Hon), MBA, Ph.D", photo: photo("v1797957026/international-ambassadors/joe-ng.jpg") },
@@ -66,7 +64,6 @@ const byName = (name: string) => {
 /**
  * "Global Cooperation / International Ambassadors" on the home page: `first`, then
  * Prof. Dr. G. Jacob Simon (`globalCooperation` in site.ts), then `others` in this order.
- * Each of them has a full profile page, opened from the pop-up.
  */
 export const homeAmbassadors = {
   first: byName("His Excellency Dr. Anba Kunjayah"),

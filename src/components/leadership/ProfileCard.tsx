@@ -9,28 +9,26 @@ import { idCardProps, siteQrSvg } from "./id-card";
 
 /** A person shown with a profile card. `regNo` is their registration number, once they have one. */
 export interface Profile {
+  /** Address of the full profile: /ambassadors/<slug>. */
+  slug: string;
   name: string;
   photo: string;
   credentials?: string;
   bio?: string;
   regNo?: string;
   /** Two-letter ISO code, for the flag. */
-  country?: string;
-  /** Page with the person's full profile, opened from the pop-up. */
-  profileHref?: string;
+  country: string;
 }
 
 /**
  * Card for a person who may not have a registration number yet (International
  * Ambassadors, Global Cooperation): same look as PersonCard, and the whole card
  * opens the same pop-up. A person in the register (`regNo`) gets their real ID and
- * QR code; for the others those places stay empty until they have one.
- * With `siteQr`, people without an ID get the QR code of the website instead of an empty place.
- * With `showFlag`, the card shows the flag of the person's country.
+ * QR code; for the others the ID place stays empty and the QR code is the website's.
  * With `fullBio`, the text about the person is not cut after two lines.
  * `role` is the line above the name, `group` the heading of the pop-up.
  */
-export async function ProfileCard({ person, role, group, siteQr = false, showFlag = false, fullBio = false }: { person: Profile; role: string; group: string; siteQr?: boolean; showFlag?: boolean; fullBio?: boolean }) {
+export async function ProfileCard({ person, role, group, fullBio = false }: { person: Profile; role: string; group: string; fullBio?: boolean }) {
   const t = await getTranslations("leadership");
   const tv = await getTranslations("verify");
   const tc = await getTranslations("common");
@@ -40,7 +38,7 @@ export async function ProfileCard({ person, role, group, siteQr = false, showFla
   const card: { data: IdCardData; labels: IdCardLabels } = official
     ? await idCardProps({ ...official, name: person.name, credentials: person.credentials, bio, photo: person.photo }, role, true)
     : {
-        data: { name: person.name, office: role, credentials: person.credentials, bio, photo: person.photo, withPhoto: true, profileHref: person.profileHref, qrSvg: siteQr ? await siteQrSvg() : undefined, downloadHref: siteQr ? "/api/qr/site" : undefined },
+        data: { name: person.name, office: role, credentials: person.credentials, bio, photo: person.photo, withPhoto: true, qrSvg: await siteQrSvg(), profileHref: `/ambassadors/${person.slug}`, downloadHref: "/api/qr/site" },
         labels: {
           open: t("cardFor", { name: person.name }),
           register: `UNPAF · ${group}`,
@@ -48,7 +46,7 @@ export async function ProfileCard({ person, role, group, siteQr = false, showFla
           download: tv("downloadQr"),
           profile: t("openProfile"),
           close: tc("close"),
-          qrAlt: tv(siteQr ? "siteQrAlt" : "qrAlt"),
+          qrAlt: tv("siteQrAlt"),
           pending: tv("termPending"),
         },
       };
@@ -77,7 +75,7 @@ export async function ProfileCard({ person, role, group, siteQr = false, showFla
             <QrIcon aria-hidden className="size-3.5" />
             {t("viewId")}
           </span>
-          {showFlag && person.country && <CountryFlag country={person.country} />}
+          <CountryFlag country={person.country} />
         </div>
       </div>
       <IdCardDialog data={card.data} labels={card.labels} />

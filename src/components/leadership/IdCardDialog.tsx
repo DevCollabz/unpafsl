@@ -1,13 +1,13 @@
 "use client";
 
-import { Download, ExternalLink, QrCode as QrIcon, UserRound, X } from "lucide-react";
+import { Download, ExternalLink, UserRound, X } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { isCloudinary, portraitUrl } from "@/lib/photo";
 
 export interface IdCardData {
-  /** Registration number and its URL code. Without them (International Ambassadors) the ID and QR places stay empty. */
+  /** Registration number and its URL code. Without them (International Ambassadors) the ID place stays empty. */
   id?: string;
   code?: string;
   name: string;
@@ -18,7 +18,7 @@ export interface IdCardData {
   /** Officials show a photo; coordinators and members show the QR code only. */
   withPhoto: boolean;
   /** Inline SVG of the QR code (rendered on the server). */
-  qrSvg?: string;
+  qrSvg: string;
   url?: string;
   /** Page behind "Open full profile". Default: the /verify page of `code`. */
   profileHref?: string;
@@ -34,7 +34,7 @@ export interface IdCardLabels {
   profile: string;
   close: string;
   qrAlt: string;
-  /** Shown in the empty ID and QR places. */
+  /** Shown in the empty ID place. */
   pending?: string;
 }
 
@@ -98,24 +98,13 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
           </div>
 
           <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-            {data.qrSvg ? (
-              <>
-                <div role="img" aria-label={labels.qrAlt} className="size-40 rounded-lg bg-white p-2 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
-                <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{labels.scan}</p>
-                {downloadHref && (
-                  <a href={downloadHref} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
-                    <Download aria-hidden className="size-4" />
-                    {labels.download}
-                  </a>
-                )}
-              </>
-            ) : (
-              <>
-                <div className="flex size-40 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-white text-slate-300">
-                  <QrIcon aria-hidden className="size-12" strokeWidth={1.25} />
-                </div>
-                <p className="mt-3 text-xs font-semibold text-slate-600">QR: {labels.pending}</p>
-              </>
+            <div role="img" aria-label={labels.qrAlt} className="size-40 rounded-lg bg-white p-2 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
+            <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{labels.scan}</p>
+            {downloadHref && (
+              <a href={downloadHref} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
+                <Download aria-hidden className="size-4" />
+                {labels.download}
+              </a>
             )}
             {profileHref && (
               <Link href={profileHref} className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">

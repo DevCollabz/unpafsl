@@ -108,10 +108,10 @@ export default async function HomePage() {
       <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
         <SectionHeading title={t("cooperationTitle")} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <ProfileCard siteQr showFlag person={{ ...homeAmbassadors.first, profileHref: `/ambassadors/${homeAmbassadors.first.slug}` }} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
+          <ProfileCard person={homeAmbassadors.first} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
           <GlobalCooperationCard group={t("cooperationTitle")} />
           {homeAmbassadors.others.map((a) => (
-            <ProfileCard key={a.name} siteQr showFlag person={{ ...a, profileHref: `/ambassadors/${a.slug}` }} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
+            <ProfileCard key={a.slug} person={a} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
           ))}
           <PeopleGrid inline office={tl(`offices.${cooperationOffice}`)} seats={reg.seatsOf(cooperationOffice)} country="LK" />
         </div>
