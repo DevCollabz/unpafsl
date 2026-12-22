@@ -16,7 +16,7 @@ export type InternationalAmbassador = { slug: string; name: string; country: str
 const photo = (file: string) => `https://res.cloudinary.com/deogjegf/image/upload/${file}`;
 
 export const internationalAmbassadors: InternationalAmbassador[] = [
-  { slug: "anba-kunjayah", name: "His Excellency Dr. Anba Kunjayah", country: "IN", credentials: "M.Div, M.LMD, D.Min, Th.D, DBA, D.Hum, Ph.D", photo: photo("v1797945244/international-ambassadors/anba-kunjayah.jpg") },
+  { slug: "anba-kunjayah", name: "His Excellency Dr. Anba Kunjayah", country: "CA", credentials: "M.Div, M.LMD, D.Min, Th.D, DBA, D.Hum, Ph.D", photo: photo("v1797945244/international-ambassadors/anba-kunjayah.jpg") },
   { slug: "jay-lees", name: "Dr. Jay Lees", country: "CA", credentials: "D.Hum", photo: photo("v1797957024/international-ambassadors/jay-lees.jpg") },
   { slug: "anita-sharaf", name: "Dr. Anita Sharaf", country: "CA", credentials: "MSW, DSW, M.Th, D.Hum", photo: photo("v1797957025/international-ambassadors/anita-sharaf.jpg") },
   { slug: "joe-ng", name: "Dr. Joe Ng", country: "HK", credentials: "B.Sc (Hon), MBA, Ph.D", photo: photo("v1797957026/international-ambassadors/joe-ng.jpg") },

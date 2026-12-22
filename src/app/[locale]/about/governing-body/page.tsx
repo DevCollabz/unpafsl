@@ -1,6 +1,5 @@
-import { ArrowRight, FileText, Globe2, Landmark, Network } from "lucide-react";
+import { ArrowRight, FileText, Landmark, Network } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { GlobalCooperationCard } from "@/components/leadership/GlobalCooperationCard";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
 import { VerifyBand } from "@/components/leadership/VerifyBand";
 import { Badge } from "@/components/ui/Badge";
@@ -51,17 +50,6 @@ export default async function GoverningBodyPage() {
         lead={t("governingLead")}
         crumbs={[{ label: tc("breadcrumbHome"), href: "/" }, { label: ta("title"), href: "/about" }, { label: t("governingTitle") }]}
       />
-
-      {/* Global Cooperation */}
-      <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
-        <div className="mb-10 max-w-3xl">
-          <Globe2 aria-hidden className="size-8 text-un-700" />
-          <h2 className="mt-4 text-3xl md:text-[2.5rem]">{ta("cooperationTitle")}</h2>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <GlobalCooperationCard />
-        </div>
-      </Section>
 
       {/* 01 Board of Directors */}
       <Section id="board" className="scroll-mt-20">

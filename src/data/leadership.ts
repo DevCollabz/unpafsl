@@ -53,7 +53,9 @@ export const offices = [
 ] as const;
 export type Office = (typeof offices)[number];
 
-export const boardOffices = ["president", "secretaryGeneral", "financeDirector", "asiaCoordinator"] as const satisfies readonly Office[];
+export const boardOffices = ["president", "secretaryGeneral", "financeDirector"] as const satisfies readonly Office[];
+/** Shown last in the Global Cooperation section of the home page, not with the Board of Directors. */
+export const cooperationOffice = "asiaCoordinator" satisfies Office;
 export const executiveOffices = ["deputySecretary", "financeOfficer", "nationalExecutiveDirector"] as const satisfies readonly Office[];
 
 /** The five positions in every district team, in display order. */

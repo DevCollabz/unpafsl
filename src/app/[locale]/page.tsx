@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { albums } from "@/data/gallery";
 import { internationalAmbassadors } from "@/data/international-ambassadors";
-import { boardOffices, departmentIds } from "@/data/leadership";
+import { boardOffices, cooperationOffice, departmentIds } from "@/data/leadership";
 import { districts } from "@/data/regions";
 import { sortedStories } from "@/data/news";
 import { involvePaths, site } from "@/data/site";
@@ -26,8 +26,6 @@ export const revalidate = 60;
 const pillarIcons = { education: BookOpen, youth: Sparkles, service: HeartHandshake } as const;
 const involveIcons = { member: UserPlus, partner: Handshake, volunteer: HandHeart } as const;
 
-/** This Board position is shown last in the Global Cooperation section here, instead of with the Board. */
-const cooperationOffice = "asiaCoordinator";
 const [firstAmbassador, ...otherAmbassadors] = internationalAmbassadors;
 
 export default async function HomePage() {
@@ -131,7 +129,7 @@ export default async function HomePage() {
           }
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {boardOffices.filter((office) => office !== cooperationOffice).map((office) => (
+          {boardOffices.map((office) => (
             <PeopleGrid key={office} inline office={tl(`offices.${office}`)} seats={reg.seatsOf(office)} />
           ))}
         </div>
