@@ -9,7 +9,7 @@ import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { albums } from "@/data/gallery";
-import { homeAmbassadors } from "@/data/international-ambassadors";
+import { internationalAmbassadors } from "@/data/international-ambassadors";
 import { boardOffices, departmentIds } from "@/data/leadership";
 import { districts } from "@/data/regions";
 import { sortedStories } from "@/data/news";
@@ -28,6 +28,7 @@ const involveIcons = { member: UserPlus, partner: Handshake, volunteer: HandHear
 
 /** This Board position is shown last in the Global Cooperation section here, instead of with the Board. */
 const cooperationOffice = "asiaCoordinator";
+const [firstAmbassador, ...otherAmbassadors] = internationalAmbassadors;
 
 export default async function HomePage() {
   const t = await getTranslations("home");
@@ -108,9 +109,9 @@ export default async function HomePage() {
       <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
         <SectionHeading title={t("cooperationTitle")} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <ProfileCard person={homeAmbassadors.first} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
+          <ProfileCard person={firstAmbassador} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
           <GlobalCooperationCard group={t("cooperationTitle")} />
-          {homeAmbassadors.others.map((a) => (
+          {otherAmbassadors.map((a) => (
             <ProfileCard key={a.slug} person={a} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
           ))}
           <PeopleGrid inline office={tl(`offices.${cooperationOffice}`)} seats={reg.seatsOf(cooperationOffice)} country="LK" />

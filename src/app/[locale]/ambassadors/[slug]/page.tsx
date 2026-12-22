@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { CountryFlag } from "@/components/leadership/CountryFlag";
 import { QrCode } from "@/components/leadership/QrCode";
 import { Section } from "@/components/ui/Section";
-import { homeAmbassadors, internationalAmbassadors, internationalBoard } from "@/data/international-ambassadors";
+import { internationalAmbassadors } from "@/data/international-ambassadors";
 import { globalCooperation } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -13,13 +13,10 @@ import { env } from "@/lib/env";
 import { isCloudinary, portraitUrl } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
-// Prof. Dr. G. Jacob Simon is in the list too, but his profile comes from site.ts.
-const people = [...internationalBoard, ...internationalAmbassadors].filter((p) => p.slug !== globalCooperation.slug);
-const nameOf = (slug: string) => (slug === globalCooperation.slug ? globalCooperation : people.find((p) => p.slug === slug))?.name;
-const homeSlugs = [globalCooperation, homeAmbassadors.first, ...homeAmbassadors.others].map((p) => p.slug);
+const find = (slug: string) => internationalAmbassadors.find((p) => p.slug === slug);
 
 export function generateStaticParams() {
-  const slugs = [globalCooperation.slug, ...people.map((p) => p.slug)];
+  const slugs = [globalCooperation.slug, ...internationalAmbassadors.map((p) => p.slug)];
   return routing.locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 export const dynamicParams = false;
@@ -27,12 +24,12 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: PageProps<"/[locale]/ambassadors/[slug]">) {
   const { slug } = await params;
   // Personal pages stay out of search engines, like the /verify pages.
-  return pageMetadata(`/ambassadors/${slug}`, "ambassadors", { title: nameOf(slug), index: false });
+  return pageMetadata(`/ambassadors/${slug}`, "ambassadors", { title: slug === globalCooperation.slug ? globalCooperation.name : find(slug)?.name, index: false });
 }
 
 /**
- * Full profile of a person in Global Cooperation or the International Ambassadors who
- * has no registration number yet. Same look as a /verify page, but without a verification
+ * Full profile of a person in "Global Cooperation / International Ambassadors" who has
+ * no registration number yet. Same look as a /verify page, but without a verification
  * status: the person is not in the register, and the QR code is the website's.
  */
 export default async function AmbassadorProfile({ params }: PageProps<"/[locale]/ambassadors/[slug]">) {
@@ -41,14 +38,9 @@ export default async function AmbassadorProfile({ params }: PageProps<"/[locale]
   const ta = await getTranslations("about");
   const tl = await getTranslations("leadership");
   const th = await getTranslations("home");
-  const tm = await getTranslations("ambassadors");
-  // The section the person is shown in.
-  const section = homeSlugs.includes(slug)
-    ? { title: th("cooperationTitle"), href: "/#global-cooperation" }
-    : { title: tm("internationalTitle"), href: "/ambassadors#international" };
 
   const isGlobal = slug === globalCooperation.slug;
-  const listed = people.find((p) => p.slug === slug);
+  const listed = find(slug);
   if (!isGlobal && !listed) notFound();
   const person = listed
     ? { ...listed, role: tl("offices.peaceAmbassador"), office: tl("offices.peaceAmbassador") }
@@ -65,7 +57,7 @@ export default async function AmbassadorProfile({ params }: PageProps<"/[locale]
       <article className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-200 ring-1 ring-slate-200">
         <header className="relative isolate overflow-hidden bg-un-950 px-6 py-6 text-white md:px-9">
           <div aria-hidden className="absolute -right-16 -top-20 -z-10 size-64 rounded-full bg-un-700/40" />
-          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-un-200">UNPAF · {section.title}</p>
+          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-un-200">UNPAF · {th("cooperationTitle")}</p>
           <p className="mt-2 text-lg text-un-200 sm:text-2xl">ID: {t("termPending")}</p>
         </header>
 
@@ -119,8 +111,8 @@ export default async function AmbassadorProfile({ params }: PageProps<"/[locale]
           )}
         </div>
         <footer className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 px-6 py-4 text-sm md:px-9">
-          <Link href={section.href} className="font-semibold text-un-700 hover:underline">
-            {section.title}
+          <Link href="/#global-cooperation" className="font-semibold text-un-700 hover:underline">
+            {th("cooperationTitle")}
           </Link>
           <Link href="/contact" className="font-semibold text-un-700 hover:underline">
             {t("report")}
