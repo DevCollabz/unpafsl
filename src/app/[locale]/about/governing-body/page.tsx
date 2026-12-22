@@ -58,7 +58,9 @@ export default async function GoverningBodyPage() {
           <Globe2 aria-hidden className="size-8 text-un-700" />
           <h2 className="mt-4 text-3xl md:text-[2.5rem]">{ta("cooperationTitle")}</h2>
         </div>
-        <GlobalCooperationCard />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <GlobalCooperationCard />
+        </div>
       </Section>
 
       {/* 01 Board of Directors */}

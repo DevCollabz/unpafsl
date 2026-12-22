@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import type { Appointment } from "@/data/leadership";
 import { isCloudinary, portraitUrl } from "@/lib/photo";
+import { CountryFlag } from "./CountryFlag";
 import { IdCardDialog } from "./IdCardDialog";
 import { idCardProps } from "./id-card";
 
@@ -12,7 +13,7 @@ import { idCardProps } from "./id-card";
  * role, name and credentials, a short bio, and "View ID & QR". The whole card
  * opens the ID card. A vacant position shows its fixed ID and "To be appointed".
  */
-export async function PersonCard({ office, seat, duty, accent }: { office: string; seat?: Appointment; duty?: string; accent?: string }) {
+export async function PersonCard({ office, seat, duty, accent, country }: { office: string; seat?: Appointment; duty?: string; accent?: string; country?: string }) {
   const t = await getTranslations("leadership");
   const bar = accent ? <span aria-hidden className="absolute inset-x-0 top-0 z-[2] h-1" style={{ backgroundColor: accent }} /> : null;
   const thumb = "relative size-20 shrink-0 overflow-hidden rounded-xl sm:size-24";
@@ -61,6 +62,7 @@ export async function PersonCard({ office, seat, duty, accent }: { office: strin
           <QrIcon aria-hidden className="size-3.5" />
           {t("viewId")}
         </span>
+        {country && <CountryFlag country={country} />}
       </div>
       <IdCardDialog data={card.data} labels={card.labels} />
     </article>

@@ -3,11 +3,13 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { GlobalCooperationCard } from "@/components/leadership/GlobalCooperationCard";
 import { PeopleGrid } from "@/components/leadership/PeopleGrid";
+import { ProfileCard } from "@/components/leadership/ProfileCard";
 import { StoryCard } from "@/components/news/StoryCard";
 import { storyViews } from "@/components/news/story-view";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { albums } from "@/data/gallery";
+import { homeAmbassadors } from "@/data/international-ambassadors";
 import { boardOffices, departmentIds } from "@/data/leadership";
 import { districts } from "@/data/regions";
 import { sortedStories } from "@/data/news";
@@ -24,6 +26,9 @@ export const revalidate = 60;
 const pillarIcons = { education: BookOpen, youth: Sparkles, service: HeartHandshake } as const;
 const involveIcons = { member: UserPlus, partner: Handshake, volunteer: HandHeart } as const;
 
+/** This Board position is shown last in the Global Cooperation section here, instead of with the Board. */
+const cooperationOffice = "asiaCoordinator";
+
 export default async function HomePage() {
   const t = await getTranslations("home");
   const ti = await getTranslations("involve");
@@ -31,7 +36,6 @@ export default async function HomePage() {
   const tg = loose(await getTranslations("gallery"));
   const tc = await getTranslations("common");
   const tl = await getTranslations("leadership");
-  const ta = await getTranslations("about");
   const reg = await getRegister();
   const [lead, ...rest] = await storyViews(
     [sortedStories.find((s) => s.featured && s.sriLanka) ?? sortedStories[0], ...sortedStories.filter((s) => !(s.featured && s.sriLanka))].slice(0, 3),
@@ -100,10 +104,17 @@ export default async function HomePage() {
         </ul>
       </Section>
 
-      {/* Global Cooperation */}
+      {/* Global Cooperation / International Ambassadors */}
       <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
-        <SectionHeading title={ta("cooperationTitle")} />
-        <GlobalCooperationCard />
+        <SectionHeading title={t("cooperationTitle")} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ProfileCard siteQr showFlag person={{ ...homeAmbassadors.first, profileHref: `/ambassadors/${homeAmbassadors.first.slug}` }} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
+          <GlobalCooperationCard group={t("cooperationTitle")} />
+          {homeAmbassadors.others.map((a) => (
+            <ProfileCard key={a.name} siteQr showFlag person={{ ...a, profileHref: `/ambassadors/${a.slug}` }} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
+          ))}
+          <PeopleGrid inline office={tl(`offices.${cooperationOffice}`)} seats={reg.seatsOf(cooperationOffice)} country="LK" />
+        </div>
       </Section>
 
       {/* Ambassadors spotlight */}
@@ -119,7 +130,7 @@ export default async function HomePage() {
           }
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {boardOffices.map((office) => (
+          {boardOffices.filter((office) => office !== cooperationOffice).map((office) => (
             <PeopleGrid key={office} inline office={tl(`offices.${office}`)} seats={reg.seatsOf(office)} />
           ))}
         </div>

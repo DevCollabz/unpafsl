@@ -5,10 +5,14 @@ import { idToCode, type Appointment } from "@/data/leadership";
 import { env } from "@/lib/env";
 import type { IdCardData, IdCardLabels } from "./IdCardDialog";
 
+const qrSvg = (url: string) =>
+  QRCode.toString(url, { type: "svg", errorCorrectionLevel: "M", margin: 1, color: { dark: "#072538", light: "#ffffff" } });
+
 /** QR code (inline SVG) pointing at a person's public verification page. */
-export async function qrSvgFor(id: string) {
-  return QRCode.toString(`${env.siteUrl}/verify/${idToCode(id)}`, { type: "svg", errorCorrectionLevel: "M", margin: 1, color: { dark: "#072538", light: "#ffffff" } });
-}
+export const qrSvgFor = (id: string) => qrSvg(`${env.siteUrl}/verify/${idToCode(id)}`);
+
+/** QR code (inline SVG) of the website itself, for people without a registration number. */
+export const siteQrSvg = () => qrSvg(env.siteUrl);
 
 /** Everything the ID-card pop-up needs for one person. */
 export async function idCardProps(person: Appointment, role: string, withPhoto: boolean): Promise<{ data: IdCardData & { qrSvg: string }; labels: IdCardLabels }> {

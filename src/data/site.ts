@@ -36,7 +36,24 @@ export const site = {
 /** Person shown in the Global Cooperation section of the Home and Governing body pages (honorific and role: messages `about.cooperation*`). */
 export const globalCooperation = {
   name: "Prof. Dr. G. Jacob Simon",
+  country: "IN",
   photo: "https://res.cloudinary.com/deogjegf/image/upload/PHOTO-2026-12-21-23-15-49.jpg",
+  /** Full profile page: /ambassadors/<slug>, opened from the pop-up. */
+  slug: "jacob-simon",
+  /** Two main positions, shown on the card and in the pop-up. */
+  bio: "Founder / Chancellor, Good News International University. Secretary General – South Asia, UNPAF.",
+  /** Positions on the profile page, as supplied (stay in English). */
+  positions: [
+    { roles: ["Founder / Chancellor"], organisation: "Good News International University", place: "India" },
+    { roles: ["Global Peace Ambassador", "Secretary General – South Asia"], organisation: "United Nations Peace Ambassador Foundation", place: "Canada" },
+    { roles: ["International President"], organisation: "Global Churches Alliance", place: "UK, USA, Sri Lanka" },
+    { roles: ["National Director"], organisation: "Kingdom Global Ministerial Alliance", place: "USA" },
+    { roles: ["National Director for India"], organisation: "Africa for God Charity Organization", place: "African Continent" },
+    { roles: ["Peace Ambassador for Israel", "National President"], organisation: "International Human Rights Peace Commission", place: "Israel" },
+    { roles: ["National Vice Chairman"], organisation: "People Forum of India", place: "Government of India" },
+    { roles: ["Director, International Affairs"], organisation: "Synod of Pentecostal Churches", place: "India" },
+    { roles: ["Global Member"], organisation: "Anglican Churches in South India", place: "" },
+  ],
 } as const;
 
 /** Sub-pages shown under "About" in the header menu (labels: messages `nav.<key>`). */

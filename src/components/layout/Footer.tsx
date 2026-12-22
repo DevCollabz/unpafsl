@@ -1,9 +1,11 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { QrCode } from "@/components/leadership/QrCode";
 import { BrandLogos } from "@/components/ui/BrandLogos";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { aboutMenu, involvePaths, mainNav, site } from "@/data/site";
 import { Link } from "@/i18n/navigation";
+import { env } from "@/lib/env";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -94,6 +96,7 @@ export async function Footer() {
           </ul>
           <h2 className={`${heading} mt-6`}>{t("follow")}</h2>
           <SocialIcons networks={["facebook", "instagram", "x", "linkedin"]} variant="dark" />
+          <QrCode value={env.siteUrl} label={tv("siteQrAlt")} className="mt-5 size-28 rounded-lg bg-white p-1.5" />
         </div>
       </div>
       <div className="border-t border-white/10">

@@ -89,6 +89,7 @@
     "learnMore": "Learn more about us"
   },
   "home": {
+    "cooperationTitle": "Global Cooperation / International Ambassadors",
     "srTitle": "Peace Ambassador Foundation — Sri Lanka",
     "becoming": "Becoming a Peace Ambassador",
     "action": "UNPAF in Action",
@@ -150,6 +151,7 @@
     "cooperationTitle": "Global Cooperation",
     "cooperationHonorific": "His Excellency",
     "cooperationRole": "Global Peace Ambassador",
+    "cooperationPositions": "Positions held",
     "sdgTitle": "Supporting the United Nations Sustainable Development Goals",
     "sdgs": [
       "No Poverty",
@@ -940,6 +942,7 @@
     "scan": "Scan to verify",
     "downloadQr": "Download QR code",
     "qrAlt": "QR code linking to this verification page",
+    "siteQrAlt": "QR code linking to the UNPAF Sri Lanka website",
     "notFoundTitle": "No record found",
     "notFoundBody": "We could not find {id} in our register. Check the ID and try again. If someone presented this ID to you, please let us know.",
     "report": "Report a concern",

@@ -20,6 +20,10 @@ export interface IdCardData {
   /** Inline SVG of the QR code (rendered on the server). */
   qrSvg?: string;
   url?: string;
+  /** Page behind "Open full profile". Default: the /verify page of `code`. */
+  profileHref?: string;
+  /** File behind "Download QR code". Default: the QR code of `code`. */
+  downloadHref?: string;
 }
 
 export interface IdCardLabels {
@@ -40,6 +44,8 @@ export interface IdCardLabels {
  * full profile. Native <dialog>: Esc, focus and backdrop work by default.
  */
 export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCardLabels }) {
+  const profileHref = data.profileHref ?? (data.code ? `/verify/${data.code}` : undefined);
+  const downloadHref = data.downloadHref ?? (data.code ? `/api/qr/${data.code}` : undefined);
   const ref = useRef<HTMLDialogElement>(null);
   const close = () => ref.current?.close();
   return (
@@ -92,18 +98,16 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
           </div>
 
           <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-            {data.code && data.qrSvg ? (
+            {data.qrSvg ? (
               <>
                 <div role="img" aria-label={labels.qrAlt} className="size-40 rounded-lg bg-white p-2 ring-1 ring-slate-200 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: data.qrSvg }} />
                 <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-600">{labels.scan}</p>
-                <a href={`/api/qr/${data.code}`} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
-                  <Download aria-hidden className="size-4" />
-                  {labels.download}
-                </a>
-                <Link href={`/verify/${data.code}`} className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">
-                  {labels.profile}
-                  <ExternalLink aria-hidden className="size-4" />
-                </Link>
+                {downloadHref && (
+                  <a href={downloadHref} download className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-un-700 bg-white text-sm font-semibold text-un-700 hover:bg-un-50">
+                    <Download aria-hidden className="size-4" />
+                    {labels.download}
+                  </a>
+                )}
               </>
             ) : (
               <>
@@ -112,6 +116,12 @@ export function IdCardDialog({ data, labels }: { data: IdCardData; labels: IdCar
                 </div>
                 <p className="mt-3 text-xs font-semibold text-slate-600">QR: {labels.pending}</p>
               </>
+            )}
+            {profileHref && (
+              <Link href={profileHref} className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-un-700 text-sm font-semibold text-white hover:bg-un-800">
+                {labels.profile}
+                <ExternalLink aria-hidden className="size-4" />
+              </Link>
             )}
           </div>
         </div>

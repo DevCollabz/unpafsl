@@ -11,6 +11,7 @@ export function PeopleGrid({
   office,
   duty,
   accent,
+  country,
   inline = false,
   columns = "sm:grid-cols-2 lg:grid-cols-3",
 }: {
@@ -18,11 +19,13 @@ export function PeopleGrid({
   office: string;
   duty?: string;
   accent?: string;
+  /** Two-letter ISO code: shows that flag on the cards. */
+  country?: string;
   inline?: boolean;
   columns?: string;
 }) {
   const cards = seats.length
-    ? seats.map((s) => <PersonCard key={s.id} office={office} seat={s} duty={duty} accent={accent} />)
+    ? seats.map((s) => <PersonCard key={s.id} office={office} seat={s} duty={duty} accent={accent} country={country} />)
     : [<PersonCard key="vacant" office={office} duty={duty} accent={accent} />];
   if (inline) return <>{cards}</>;
   return <div className={`grid gap-4 ${columns}`}>{cards}</div>;
