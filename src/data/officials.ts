@@ -50,6 +50,7 @@ export const holders: Record<string, Holder> = {
   "<HS/SL/0003AMB>>UNPAFSL>2027>IDC": { //   3 Deputy President & Finance Director
     name: "Amb. Dr. W.A.A. Sampath Indrajith",
     credentials: "Psychology Counsellor (BSc. Psychology) / Dip in Law / Dip in Human Rights",
+    bio: "Founder – Vice Chancellor, United Global Campus of Sri Lanka. Director, United Global Higher Education Institute of Sri Lanka.",
     photo: "https://res.cloudinary.com/deogjegf/image/upload/v1797401594/inrajith.jpg",
     ambassadorPhoto: "https://res.cloudinary.com/deogjegf/image/upload/v1797587538/WhatsApp_Image_2026-12-18_at_2.51.32_PM.jpg", // Ambassadors page
   },
