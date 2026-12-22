@@ -6,10 +6,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { boardOffices } from "@/data/leadership";
-import { globalCooperation } from "@/data/site";
 import { loose } from "@/i18n/loose";
 import { getRegister } from "@/lib/officials";
-import { isCloudinary, portraitUrl } from "@/lib/photo";
 import { pageMetadata } from "@/lib/seo";
 
 export const generateMetadata = () => pageMetadata("/about", "about");
@@ -117,28 +115,6 @@ export default async function AboutPage() {
             </article>
           ))}
         </div>
-      </Section>
-
-      {/* Global Cooperation */}
-      <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
-        <SectionHeading title={t("cooperationTitle")} />
-        <article className="flex max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:flex-row">
-          <div className="relative aspect-[4/5] w-full shrink-0 bg-un-50 sm:w-64">
-            <Image
-              src={portraitUrl(globalCooperation.photo, 800)}
-              alt=""
-              fill
-              unoptimized={isCloudinary(globalCooperation.photo)}
-              sizes="(min-width:640px) 256px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="p-6 sm:self-center md:p-10">
-            <p className="font-semibold text-un-700">{t("cooperationHonorific")}</p>
-            <h3 className="mt-1 text-2xl md:text-3xl">{globalCooperation.name}</h3>
-            <p className="mt-3 text-lg text-slate-600">{t("cooperationRole")}</p>
-          </div>
-        </article>
       </Section>
 
       {/* Sri Lanka leadership (the global board is on the Ambassadors page) */}
