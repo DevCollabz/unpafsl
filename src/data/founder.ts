@@ -27,4 +27,17 @@ export const founder = {
     "Supporting social harmony and mutual understanding.",
     "Building partnerships for sustainable development.",
   ],
+  qualificationsTitle: "Academic Qualifications & Certifications",
+  /** Newest first. */
+  qualifications: [
+    { title: "Doctor of Divinity", institution: "Good News International University", date: "18 June 2021" },
+    { title: "Doctor of “Letters”", institution: "International Christian Tamil Literature Research Institute", date: "20 April 2019" },
+    { title: "Certificate in Cross Culture Training", institution: "TMS Global", date: "04 February 2019" },
+    { title: "Certificate of Christian Theological Faculty Training (Provisional)", institution: "Indian National Apostolic Theological Open University", date: "28 July 2016" },
+    { title: "Attended the National Convention", institution: "Hosted by the United States National Prayer Council", date: "18 June 2016" },
+    { title: "Bachelor of Arts in Christian Counselling", institution: "South Asia Institute of Theology, Sri Lanka", date: "24 March 2012" },
+    { title: "Certificate in “Channels of Hope in the HIV/AIDS Pandemic”", institution: "Christian Aids Bureau", date: "08 July 2009" },
+    { title: "Diploma in Counselling and Group Work Skills", institution: "Theological College of Sri Lanka, Pilimatalawa", date: "July 2006" },
+    { title: "Certificate of Completion of the First Ten Modules of Global Module Studies", institution: "Global Action International, USA", date: "07 November 2005" },
+  ],
 } as const;

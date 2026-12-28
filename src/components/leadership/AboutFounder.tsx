@@ -35,6 +35,17 @@ export function AboutFounder() {
           </ul>
         </div>
       </div>
+
+      <h3 className="mt-10 text-xl md:text-2xl">{founder.qualificationsTitle}</h3>
+      <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {founder.qualifications.map((q) => (
+          <li key={q.title} className="flex flex-col rounded-xl border border-slate-200 p-5">
+            <p className="font-semibold leading-snug text-un-950">{q.title}</p>
+            <p className="mt-1 text-sm text-slate-600">{q.institution}</p>
+            <p className="mt-auto pt-2 text-sm font-semibold text-un-700">{q.date}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
