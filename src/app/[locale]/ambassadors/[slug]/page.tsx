@@ -45,7 +45,7 @@ export default async function AmbassadorProfile({ params }: PageProps<"/[locale]
   const listedRole = listed?.globalAmbassador ? ta("globalAmbassador") : tl("offices.peaceAmbassador");
   const person = listed
     ? { ...listed, role: listedRole, office: listedRole }
-    : { ...globalCooperation, role: ta("cooperationHonorific"), office: ta("cooperationRole"), credentials: ta("cooperationRole"), bio: undefined };
+    : { ...globalCooperation, role: ta("cooperationRole"), office: ta("cooperationRole"), credentials: undefined, bio: undefined };
   const positions = isGlobal ? globalCooperation.positions : [];
   const about = fullProfiles[slug];
 

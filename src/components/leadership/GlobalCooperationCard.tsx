@@ -6,6 +6,6 @@ import { ProfileCard } from "./ProfileCard";
 export async function GlobalCooperationCard({ group }: { group: string }) {
   const t = await getTranslations("about");
   return (
-    <ProfileCard fullBio person={{ slug: globalCooperation.slug, name: globalCooperation.name, country: globalCooperation.country, photo: globalCooperation.photo, bio: globalCooperation.bio, credentials: t("cooperationRole") }} role={t("cooperationHonorific")} group={group} />
+    <ProfileCard fullBio person={{ slug: globalCooperation.slug, name: globalCooperation.name, country: globalCooperation.country, photo: globalCooperation.photo, bio: globalCooperation.bio }} role={t("cooperationRole")} group={group} />
   );
 }
