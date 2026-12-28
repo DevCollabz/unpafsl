@@ -4,8 +4,10 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { localizedPath, type Locale } from "@/i18n/routing";
+import { LET_GO } from "./DoveRelease";
 import styles from "./launch.module.css";
 import { Olive } from "./Olive";
+import { playLaunchSound } from "./sound";
 import type { Phase } from "./types";
 
 /** One count for each pair of leaves on the wreath's branches. */
@@ -19,6 +21,31 @@ const FINISHED = ALIGHT + 8000;
 /** Kept while the visitor moves around the site, so Back never brings the launch screen up again. Opening /launch afresh resets it. */
 const session = { launched: false };
 
+/** Started by the click on the button, because browsers allow sound only then. Without sound the launch goes on as usual. */
+function startSound() {
+  try {
+    const clicked = performance.now();
+    const audio = new AudioContext();
+    audio.resume().catch(() => {});
+    const times = {
+      second: SECOND / 1000,
+      alight: (COUNT_FROM * SECOND) / 1000,
+      opening: (COUNT_FROM * SECOND + ALIGHT) / 1000,
+      doves: (COUNT_FROM * SECOND + ALIGHT + LET_GO) / 1000,
+    };
+    // The audio clock stands still until the speakers are ready. The numbers do not wait for it.
+    const begin = () => {
+      if (audio.state === "closed") return;
+      if (audio.currentTime === 0) window.setTimeout(begin, 20);
+      else playLaunchSound(audio, times, (performance.now() - clicked) / 1000 + (audio.outputLatency || 0));
+    };
+    begin();
+    return audio;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Full-screen launch over the real home page, which is already loaded underneath,
  * so nothing has to be fetched once the button is pressed.
@@ -29,12 +56,17 @@ export function LaunchScreen() {
   const locale = useLocale() as Locale;
   const root = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
+  const sound = useRef<AudioContext | null>(null);
   const [phase, setPhase] = useState<Phase>(() => (session.launched ? "gone" : "ready"));
   const [count, setCount] = useState(COUNT_FROM);
 
   useEffect(() => {
     const pending = timers.current;
-    return () => pending.forEach((id) => window.clearTimeout(id));
+    return () => {
+      pending.forEach((id) => window.clearTimeout(id));
+      void sound.current?.close();
+      sound.current = null;
+    };
   }, []);
 
   // While the launch screen covers the page, nothing behind it can be focused or read out.
@@ -63,6 +95,7 @@ export function LaunchScreen() {
   function launch() {
     if (phase !== "ready") return;
     setPhase("counting");
+    sound.current = startSound();
     const at = (ms: number, run: () => void) => timers.current.push(window.setTimeout(run, ms));
     for (let n = COUNT_FROM - 1; n > 0; n--) at((COUNT_FROM - n) * SECOND, () => setCount(n));
     const end = COUNT_FROM * SECOND;
@@ -74,7 +107,11 @@ export function LaunchScreen() {
       // The address becomes the home page's, so a refresh or Back does not bring the launch screen back.
       window.history.replaceState(null, "", localizedPath(locale, "/"));
     });
-    at(end + FINISHED, () => setPhase("gone"));
+    at(end + FINISHED, () => {
+      setPhase("gone");
+      void sound.current?.close();
+      sound.current = null;
+    });
   }
 
   if (phase === "gone") return null;

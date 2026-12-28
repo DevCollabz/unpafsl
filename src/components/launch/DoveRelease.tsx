@@ -6,7 +6,7 @@ import styles from "./launch.module.css";
 import { LEAF_PATH } from "./wreath";
 
 /** Milliseconds after the screen starts to open. */
-const LET_GO = 1250;
+export const LET_GO = 1250;
 const LASTS = 5800;
 
 const BLUES = ["#ffffff", "#aee0f4", "#2fb1e4", "#0083bc"];
