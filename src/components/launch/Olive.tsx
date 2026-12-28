@@ -6,7 +6,7 @@ import type { OliveProps } from "./types";
 import { branchLeaves, branchStem, LEAF_PATH, LEAF_SHADE, WREATH_SIZE } from "./wreath";
 
 /** The olive wreath of the emblem fills with leaves while night turns to day, then opens like a window onto the home page. */
-export function Olive({ phase, lit, emblem, words, number }: OliveProps) {
+export function Olive({ phase, lit, emblem, words, address, number }: OliveProps) {
   const branch = (
     <>
       <path d={branchStem} className={styles.stem} />
@@ -54,6 +54,15 @@ export function Olive({ phase, lit, emblem, words, number }: OliveProps) {
       </div>
 
       <div className={styles.intro}>{words}</div>
+      {address && (
+        <p aria-hidden className={styles.address}>
+          {[...address].map((letter, i) => (
+            <span key={i} style={{ "--step": i } as CSSProperties}>
+              {letter}
+            </span>
+          ))}
+        </p>
+      )}
       {(phase === "opening" || phase === "open") && <DoveRelease />}
     </div>
   );

@@ -5,11 +5,21 @@
   initial-value: 0px;
 }
 
+/* How far the hole is above the middle of the screen. */
+@property --shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .olive {
   /* Width of the wreath. The open space inside it has a radius of 0.3 of that. */
   --wreath: min(90vw, 80vh);
   --inside: calc(var(--wreath) * 0.3);
   --number: calc(var(--wreath) * 0.4);
+  /* After the count the wreath makes room below for the web address. */
+  --lift: -10vh;
+  --lifted: 0.84;
   /* Size of the wreath above the title, before the count. */
   --rest: 0.74;
 }
@@ -31,8 +41,8 @@
 /* The sunrise itself comes late (light squared), once the sky is blue; over the dark sky it would look grey. */
 .sunrise {
   position: absolute;
-  inset: 34% -20% 8%;
-  background: radial-gradient(ellipse 60% 100% at 50% 100%, #fff, rgb(214 239 250 / 0.85) 22%, rgb(116 201 236 / 0.45) 52%, transparent 78%);
+  inset: 34% -20% 0;
+  background: radial-gradient(ellipse 60% 88% at 50% 88%, #fff, rgb(214 239 250 / 0.85) 22%, rgb(116 201 236 / 0.45) 52%, transparent 78%);
   opacity: calc(var(--light) * var(--light));
   transition: opacity 1s linear;
 }
@@ -71,6 +81,11 @@
   inset: auto 0 -3vmax;
   width: 100%;
   height: max(22vh, 18.75vw);
+  transition: transform 1.2s cubic-bezier(0.3, 0, 0.1, 1);
+}
+/* The hills sink a little, so the web address stands in the open sky. */
+:is([data-phase="alight"], [data-phase="opening"], [data-phase="open"]) .hills {
+  transform: translateY(9vh);
 }
 .hills path {
   transition: fill 1s linear;
@@ -97,6 +112,9 @@
 }
 [data-phase="ready"] .wreath {
   transform: translateY(-16vh) scale(var(--rest));
+}
+[data-phase="alight"] .wreath {
+  transform: translateY(var(--lift)) scale(var(--lifted));
 }
 .branches {
   position: absolute;
@@ -170,10 +188,52 @@
   padding-inline: 1.25rem;
 }
 
+/* The web address rises out of the sunrise, letter by letter. Dark, because the sky is bright by then. */
+.address {
+  position: absolute;
+  inset: calc(50vh + var(--lift) + var(--wreath) * 0.5 * var(--lifted) + 1.5vh) 0 auto;
+  color: var(--color-un-950);
+  font-family: var(--font-inter), sans-serif;
+  font-size: min(11vh, 11.6vw);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-align: center;
+  transition: opacity 0.3s ease-out;
+}
+.address span {
+  display: inline-block;
+  animation:
+    rise 0.8s calc(0.4s + var(--step) * 0.07s) cubic-bezier(0.2, 1.3, 0.4, 1) both,
+    glint 1.5s calc(2.1s + var(--step) * 0.05s) ease-in-out 2;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+}
+/* A wave of light runs through the letters twice. */
+@keyframes glint {
+  0%,
+  40%,
+  100% {
+    color: var(--color-un-950);
+    translate: 0 0;
+  }
+  18% {
+    color: var(--color-un-600);
+    translate: 0 -0.09em;
+  }
+}
+[data-phase="opening"] .address {
+  opacity: 0;
+}
+
 /* The wreath becomes a window onto the home page, waits a moment, then grows past the edges of the screen.
    The hole and the wreath grow by the same factor (9), so the leaves stay on its rim. */
 :is([data-phase="opening"], [data-phase="open"]) .sky {
-  mask-image: radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% calc(50% + var(--shift)), transparent var(--hole), #000 calc(var(--hole) + 1px));
   animation: open-sky 2.9s both;
 }
 :is([data-phase="opening"], [data-phase="open"]) .wreath {
@@ -182,11 +242,13 @@
 @keyframes open-sky {
   0% {
     --hole: 0px;
+    --shift: var(--lift);
     animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   34%,
   44% {
     --hole: var(--inside);
+    --shift: 0px;
     animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1);
   }
   100% {
@@ -194,15 +256,17 @@
   }
 }
 @keyframes open-wreath {
-  0%,
+  0% {
+    transform: translateY(var(--lift)) scale(var(--lifted));
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  34%,
   44% {
     transform: none;
-    opacity: 1;
     animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1);
   }
   100% {
     transform: scale(9);
-    opacity: 1;
   }
 }
 

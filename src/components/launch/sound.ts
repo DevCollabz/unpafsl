@@ -3,6 +3,7 @@
 /** Ten notes going up, one per count; the chord at the end is the "home" they lead to. */
 const COUNT_NOTES = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99, 880, 987.77];
 const CHORD = [146.83, 220, 293.66, 369.99, 440];
+const ADDRESS_NOTES = [440, 587.33, 739.99, 880, 1174.66];
 const CHIMES = [587.33, 739.99, 880, 1174.66, 1479.98, 1760, 2349.32];
 
 /** Overtones of a small bell: how high, how loud, and how long compared with the main note. */
@@ -97,6 +98,8 @@ export function playLaunchSound(ctx: BaseAudioContext, { second, alight, opening
     });
   });
   bell(now + alight, 1174.66, 0.18, 2.2);
+  // Small bells while the web address comes up.
+  ADDRESS_NOTES.forEach((note, i) => bell(now + alight + 0.4 + i * 0.2, note, 0.1, 2));
   drum(now + opening, 0.8, 1.2);
   CHIMES.forEach((note, i) => bell(now + doves + i * 0.13, note, 0.11, 2.2));
 }

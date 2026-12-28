@@ -14,9 +14,12 @@ import type { Phase } from "./types";
 const COUNT_FROM = 10;
 const SECOND = 1000;
 /** Milliseconds after the count ends; the CSS animations use the same times. */
-const ALIGHT = 1200;
+const ALIGHT = 5200;
 const OPENED = ALIGHT + 3000;
 const FINISHED = ALIGHT + 8000;
+
+/** Shown under the emblem when the count is over. */
+const ADDRESS = "www.unpafsl.lk";
 
 /** Kept while the visitor moves around the site, so Back never brings the launch screen up again. Opening /launch afresh resets it. */
 const session = { launched: false };
@@ -133,6 +136,7 @@ export function LaunchScreen() {
             </button>
           </div>
         }
+        address={phase === "alight" || phase === "opening" ? ADDRESS : ""}
         number={
           phase === "counting" && (
             <span key={count} aria-hidden className={styles.number}>
@@ -142,7 +146,7 @@ export function LaunchScreen() {
         }
       />
       <p aria-live="assertive" className="sr-only">
-        {phase === "counting" ? count : phase === "open" ? t("live") : ""}
+        {phase === "counting" ? count : phase === "alight" ? ADDRESS : phase === "open" ? t("live") : ""}
       </p>
     </div>
   );
