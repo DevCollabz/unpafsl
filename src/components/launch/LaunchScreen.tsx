@@ -123,11 +123,7 @@ export function LaunchScreen() {
       <Olive
         phase={phase}
         lit={lit}
-        emblem={
-          <span className={styles.emblem}>
-            <Image src="/media/brand/unpaflk-emblem.webp" alt="" width={900} height={783} priority sizes="50vh" />
-          </span>
-        }
+        emblem={<Image src="/media/brand/unpaf-international.webp" alt="" width={360} height={360} priority />}
         words={
           <div className={styles.words} inert={phase !== "ready"}>
             <h1 className={styles.title}>{t("title")}</h1>

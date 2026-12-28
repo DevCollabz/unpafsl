@@ -7,9 +7,11 @@
 
 .olive {
   /* Width of the wreath. The open space inside it has a radius of 0.3 of that. */
-  --wreath: min(86vw, 74vh);
+  --wreath: min(90vw, 80vh);
   --inside: calc(var(--wreath) * 0.3);
   --number: calc(var(--wreath) * 0.4);
+  /* Size of the wreath above the title, before the count. */
+  --rest: 0.74;
 }
 
 .sky {
@@ -94,7 +96,7 @@
   transition: transform 0.9s cubic-bezier(0.3, 0, 0.1, 1);
 }
 [data-phase="ready"] .wreath {
-  transform: translateY(-16vh) scale(0.68);
+  transform: translateY(-16vh) scale(var(--rest));
 }
 .branches {
   position: absolute;
@@ -138,14 +140,24 @@
   }
 }
 
+/* The emblem on a white disc in the wreath. */
 .emblem {
   position: absolute;
-  inset: 24%;
+  inset: 20%;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
+  background: #fff;
   box-shadow: 0 0 calc(var(--wreath) * 0.16) rgb(116 201 236 / 0.65);
   transition:
     opacity 0.35s ease-out,
     transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.emblem img {
+  width: 82%;
+  height: auto;
+  /* The word at the bottom is narrow, so the logo sits a little high to have the same space all round. */
+  margin-top: -2%;
 }
 :is([data-phase="counting"], [data-phase="opening"], [data-phase="open"]) .emblem {
   opacity: 0;
@@ -154,7 +166,7 @@
 
 .intro {
   position: absolute;
-  inset: calc(34vh + var(--wreath) * 0.34 + 1.5vh) 0 auto;
+  inset: calc(34vh + var(--wreath) * 0.5 * var(--rest) + 1.5vh) 0 auto;
   padding-inline: 1.25rem;
 }
 
@@ -198,4 +210,10 @@
   position: absolute;
   inset: 0;
   display: grid;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .olive {
+    --rest: 0.96;
+  }
 }

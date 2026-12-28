@@ -14,7 +14,7 @@ export interface OliveProps {
   phase: Phase;
   /** Pairs of leaves lit on each branch, 0 to 10. Also in CSS as --light, 0 to 1. */
   lit: number;
-  /** UNPAF emblem on a white disc, as wide as its container. */
+  /** The UNPAF International emblem. */
   emblem: ReactNode;
   /** Title, motto and launch button. */
   words: ReactNode;

@@ -10,19 +10,6 @@
   pointer-events: none;
 }
 
-.emblem {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff;
-}
-.emblem img {
-  width: 78%;
-  height: auto;
-}
-
 .words {
   display: flex;
   flex-direction: column;

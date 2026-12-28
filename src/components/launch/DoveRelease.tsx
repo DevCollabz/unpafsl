@@ -53,7 +53,7 @@ function doves(space: Space): Scene {
   const { ctx, width, height, unit } = space;
   const paint = dovePainter(space);
   const leaf = new Path2D(LEAF_PATH);
-  const ring = Math.min(width * 0.86, height * 0.74) * 0.36;
+  const ring = Math.min(width * 0.9, height * 0.8) * 0.36;
   const flock = many(11, (i) => ({
     delay: i * 0.11,
     vx: (i % 2 ? 1 : -1) * between(0.1, 0.42) * width,
