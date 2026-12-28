@@ -23,7 +23,8 @@ export async function pageMetadata(path: string, page?: string, opts: { title?: 
   const title = opts.title ?? (page && t.has(`pages.${page}`) ? t(`pages.${page}`) : undefined);
   const description = page && t.has(`descriptions.${page}`) ? t(`descriptions.${page}`) : t("description");
   return {
-    title,
+    // Left out when a page has no title of its own (the home page): an undefined title would remove the site default set in the layout.
+    ...(title ? { title } : {}),
     description,
     alternates: { canonical: localizedPath(locale, path), languages: languageAlternates(path) },
     openGraph: {

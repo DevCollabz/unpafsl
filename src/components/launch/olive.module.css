@@ -1,0 +1,201 @@
+/* The hole in the sky. Registered so it can be animated as a length. */
+@property --hole {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.olive {
+  /* Width of the wreath. The open space inside it has a radius of 0.3 of that. */
+  --wreath: min(86vw, 74vh);
+  --inside: calc(var(--wreath) * 0.3);
+  --number: calc(var(--wreath) * 0.4);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, var(--color-un-800), var(--color-un-900) 34%, var(--color-un-950) 78%);
+}
+/* Morning light comes up from the horizon, one step per count. The middle stays deep enough for the white numbers. */
+.day {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-un-400), var(--color-un-500) 38%, var(--color-un-600) 68%, var(--color-un-700));
+  opacity: var(--light);
+  transition: opacity 1s linear;
+}
+/* The sunrise itself comes late (light squared), once the sky is blue; over the dark sky it would look grey. */
+.sunrise {
+  position: absolute;
+  inset: 34% -20% 8%;
+  background: radial-gradient(ellipse 60% 100% at 50% 100%, #fff, rgb(214 239 250 / 0.85) 22%, rgb(116 201 236 / 0.45) 52%, transparent 78%);
+  opacity: calc(var(--light) * var(--light));
+  transition: opacity 1s linear;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+  /* Gone by the middle of the count. */
+  opacity: calc(1 - var(--light) * 1.8);
+  transition: opacity 1s linear;
+}
+.stars g {
+  animation: twinkle 5s ease-in-out infinite;
+}
+.stars g:nth-child(2) {
+  animation-delay: -1.7s;
+}
+.stars g:nth-child(3) {
+  animation-delay: -3.3s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Hill country along the horizon; the sun comes up behind it and the far hills turn blue. */
+.hills {
+  position: absolute;
+  inset: auto 0 -3vmax;
+  width: 100%;
+  height: max(22vh, 18.75vw);
+}
+.hills path {
+  transition: fill 1s linear;
+}
+.hills path:nth-child(1) {
+  fill: color-mix(in srgb, var(--color-un-600) calc(var(--light) * 100%), var(--color-un-800));
+}
+.hills path:nth-child(2) {
+  fill: color-mix(in srgb, var(--color-un-800) calc(var(--light) * 100%), var(--color-un-900));
+}
+.hills path:nth-child(3) {
+  fill: var(--color-un-950);
+}
+
+/* Wreath: small and high beside the title at first, then centred for the count. */
+.wreath {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--wreath);
+  height: var(--wreath);
+  margin: calc(var(--wreath) / -2) 0 0 calc(var(--wreath) / -2);
+  transition: transform 0.9s cubic-bezier(0.3, 0, 0.1, 1);
+}
+[data-phase="ready"] .wreath {
+  transform: translateY(-16vh) scale(0.68);
+}
+.branches {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.stem {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.leaf {
+  opacity: 0.3;
+  transform: scale(0.8);
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.leaf[data-lit] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.shade {
+  fill: var(--color-un-200);
+}
+/* While waiting, a soft light runs up the branches. */
+[data-phase="ready"] .leaf {
+  animation: shimmer 4.8s calc(var(--step) * 0.16s) ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,
+  45%,
+  100% {
+    opacity: 0.34;
+  }
+  18% {
+    opacity: 0.95;
+  }
+}
+
+.emblem {
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--wreath) * 0.16) rgb(116 201 236 / 0.65);
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+:is([data-phase="counting"], [data-phase="opening"], [data-phase="open"]) .emblem {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.intro {
+  position: absolute;
+  inset: calc(34vh + var(--wreath) * 0.34 + 1.5vh) 0 auto;
+  padding-inline: 1.25rem;
+}
+
+/* The wreath becomes a window onto the home page, waits a moment, then grows past the edges of the screen.
+   The hole and the wreath grow by the same factor (9), so the leaves stay on its rim. */
+:is([data-phase="opening"], [data-phase="open"]) .sky {
+  mask-image: radial-gradient(circle at center, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  animation: open-sky 2.9s both;
+}
+:is([data-phase="opening"], [data-phase="open"]) .wreath {
+  animation: open-wreath 2.9s both;
+}
+@keyframes open-sky {
+  0% {
+    --hole: 0px;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  34%,
+  44% {
+    --hole: var(--inside);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1);
+  }
+  100% {
+    --hole: calc(var(--inside) * 9);
+  }
+}
+@keyframes open-wreath {
+  0%,
+  44% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.5, 1);
+  }
+  100% {
+    transform: scale(9);
+    opacity: 1;
+  }
+}
+
+.count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}

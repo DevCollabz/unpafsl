@@ -138,6 +138,11 @@
     "galleryTitle": "Moments from our work",
     "galleryCta": "Browse the gallery"
   },
+  "launch": {
+    "title": "UNPAF Sri Lanka website",
+    "button": "Launch the website",
+    "live": "The website is now live."
+  },
   "about": {
     "title": "About Us",
     "headline": "Connecting People. Developing Leaders. Building Peace.",
