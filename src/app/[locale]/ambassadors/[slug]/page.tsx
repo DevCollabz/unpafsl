@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { CountryFlag } from "@/components/leadership/CountryFlag";
 import { QrCode } from "@/components/leadership/QrCode";
 import { Section } from "@/components/ui/Section";
-import { internationalAmbassadors } from "@/data/international-ambassadors";
+import { fullProfiles, internationalAmbassadors } from "@/data/international-ambassadors";
 import { globalCooperation } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -42,10 +42,12 @@ export default async function AmbassadorProfile({ params }: PageProps<"/[locale]
   const isGlobal = slug === globalCooperation.slug;
   const listed = find(slug);
   if (!isGlobal && !listed) notFound();
+  const listedRole = listed?.globalAmbassador ? ta("globalAmbassador") : tl("offices.peaceAmbassador");
   const person = listed
-    ? { ...listed, role: tl("offices.peaceAmbassador"), office: tl("offices.peaceAmbassador") }
+    ? { ...listed, role: listedRole, office: listedRole }
     : { ...globalCooperation, role: ta("cooperationHonorific"), office: ta("cooperationRole"), credentials: ta("cooperationRole"), bio: undefined };
   const positions = isGlobal ? globalCooperation.positions : [];
+  const about = fullProfiles[slug];
 
   const rows: [string, string][] = [
     [t("fields.id"), t("termPending")],
@@ -91,6 +93,16 @@ export default async function AmbassadorProfile({ params }: PageProps<"/[locale]
               </div>
             ))}
           </dl>
+          {about && (
+            <div lang="en" className="md:col-span-full">
+              <h2 className="text-2xl md:text-3xl">{about.title}</h2>
+              <div className="mt-5 space-y-4 leading-relaxed text-slate-700">
+                {about.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </div>
+          )}
           {positions.length > 0 && (
             <div className="md:col-span-full">
               <h2 className="text-2xl">{ta("cooperationPositions")}</h2>

@@ -81,18 +81,20 @@ export async function Footer() {
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
               <span>{tct("address")}</span>
             </li>
-            <li className="flex gap-2.5">
-              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
+            <li className="flex items-center gap-2.5">
+              <Phone aria-hidden className="size-4 shrink-0 text-un-300" />
               <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={link} dir="ltr">
                 {site.contact.phone}
               </a>
             </li>
-            <li className="flex gap-2.5">
-              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-un-300" />
-              <a href={`mailto:${site.contact.email}`} className={link}>
-                {site.contact.email}
-              </a>
-            </li>
+            {site.contact.emails.map((email, i, all) => (
+              <li key={email} className={`flex items-center gap-2.5 ${i < all.length - 1 ? "mb-0" : ""}`}>
+                <Mail aria-hidden className="size-4 shrink-0 text-un-300" />
+                <a href={`mailto:${email}`} className={`${link} min-w-0 break-words`}>
+                  {email}
+                </a>
+              </li>
+            ))}
           </ul>
           <h2 className={`${heading} mt-6`}>{t("follow")}</h2>
           <SocialIcons networks={["facebook", "instagram", "x", "linkedin"]} variant="dark" />

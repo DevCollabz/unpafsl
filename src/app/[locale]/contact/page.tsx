@@ -15,6 +15,9 @@ export default async function ContactPage() {
   const tc = await getTranslations("common");
   const row = "flex gap-3 text-slate-700";
   const icon = "mt-0.5 size-5 shrink-0 text-un-700";
+  // Phone, email and website: icon and text on one line.
+  const linkRow = "flex items-center gap-3 text-slate-700";
+  const linkIcon = "size-5 shrink-0 text-un-700";
 
   return (
     <>
@@ -39,20 +42,22 @@ export default async function ContactPage() {
                   <MapPin aria-hidden className={icon} />
                   {t("address")}
                 </li>
-                <li className={row}>
-                  <Phone aria-hidden className={icon} />
+                <li className={linkRow}>
+                  <Phone aria-hidden className={linkIcon} />
                   <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="inline-block py-1.5 hover:text-un-700 hover:underline" dir="ltr">
                     {site.contact.phone}
                   </a>
                 </li>
-                <li className={row}>
-                  <Mail aria-hidden className={icon} />
-                  <a href={`mailto:${site.contact.email}`} className="inline-block py-1.5 hover:text-un-700 hover:underline">
-                    {site.contact.email}
-                  </a>
-                </li>
-                <li className={row}>
-                  <Globe2 aria-hidden className={icon} />
+                {site.contact.emails.map((email, i, all) => (
+                  <li key={email} className={`${linkRow} ${i < all.length - 1 ? "mb-0" : ""}`}>
+                    <Mail aria-hidden className={linkIcon} />
+                    <a href={`mailto:${email}`} className="inline-block min-w-0 break-words py-1.5 hover:text-un-700 hover:underline">
+                      {email}
+                    </a>
+                  </li>
+                ))}
+                <li className={linkRow}>
+                  <Globe2 aria-hidden className={linkIcon} />
                   <a href={site.contact.website} className="inline-block py-1.5 hover:text-un-700 hover:underline" target="_blank" rel="noopener">
                     {site.contact.website.replace(/^https:\/\//, "")}
                   </a>
@@ -64,27 +69,20 @@ export default async function ContactPage() {
                 <Globe2 aria-hidden className="size-5 text-un-700" />
                 {t("headquarters")}
               </h2>
+              <p className="mt-4 text-sm text-slate-700">{site.headquarters}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-6">
+              <h2 className="flex items-center gap-2 text-lg">
+                <MapPin aria-hidden className="size-5 text-un-700" />
+                {t("sriLanka")}
+              </h2>
               <address className="mt-4 text-sm not-italic leading-relaxed text-slate-700">
-                {site.headquarters.map((l) => (
-                  <span key={l} className="block">
-                    {l}
+                {site.sriLankaAddress.map((line) => (
+                  <span key={line} className="block">
+                    {line}
                   </span>
                 ))}
               </address>
-              <ul className="mt-4 space-y-2 text-sm">
-                <li className={row}>
-                  <Phone aria-hidden className={icon} />
-                  <a href={`tel:${site.hqContact.phone.replace(/\s/g, "")}`} className="inline-block py-1.5 hover:text-un-700 hover:underline" dir="ltr">
-                    {site.hqContact.phone}
-                  </a>
-                </li>
-                <li className={row}>
-                  <Mail aria-hidden className={icon} />
-                  <a href={`mailto:${site.hqContact.email}`} className="inline-block py-1.5 hover:text-un-700 hover:underline">
-                    {site.hqContact.email}
-                  </a>
-                </li>
-              </ul>
             </div>
             <div className="rounded-xl border border-slate-200 p-6">
               <h2 className="mb-4 text-lg">{t("social")}</h2>

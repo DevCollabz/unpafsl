@@ -27,6 +27,8 @@ const pillarIcons = { education: BookOpen, youth: Sparkles, service: HeartHandsh
 const involveIcons = { member: UserPlus, partner: Handshake, volunteer: HandHeart } as const;
 
 const [firstAmbassador, ...otherAmbassadors] = internationalAmbassadors;
+/** UNPAF leaders and team, India and Sri Lanka (Cloudinary: UNPAF/Misselaneous). */
+const heroImage = "https://res.cloudinary.com/deogjegf/image/upload/v1798474747/home/hero-leaders-and-team.jpg";
 
 export default async function HomePage() {
   const t = await getTranslations("home");
@@ -35,6 +37,7 @@ export default async function HomePage() {
   const tg = loose(await getTranslations("gallery"));
   const tc = await getTranslations("common");
   const tl = await getTranslations("leadership");
+  const ta = await getTranslations("about");
   const reg = await getRegister();
   const [lead, ...rest] = await storyViews(
     [sortedStories.find((s) => s.featured && s.sriLanka) ?? sortedStories[0], ...sortedStories.filter((s) => !(s.featured && s.sriLanka))].slice(0, 3),
@@ -51,7 +54,7 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-un-900 text-white">
-        <Image src="/media/home/action-1.jpg" alt={t("heroImageAlt")} fill priority sizes="100vw" className="-z-20 object-cover object-[70%_30%]" />
+        <Image src={heroImage} alt={t("heroImageAlt")} fill priority sizes="100vw" className="-z-20 object-cover object-[70%_75%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-un-950 via-un-900/90 to-un-900/30" />
         <div className="container-page py-14 md:py-28 lg:py-32">
           <div className="max-w-2xl animate-fade-up">
@@ -107,7 +110,7 @@ export default async function HomePage() {
       <Section tone="tint" id="global-cooperation" className="scroll-mt-20">
         <SectionHeading title={t("cooperationTitle")} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <ProfileCard person={firstAmbassador} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
+          <ProfileCard fullBio person={firstAmbassador} role={firstAmbassador.globalAmbassador ? ta("globalAmbassador") : tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />
           <GlobalCooperationCard group={t("cooperationTitle")} />
           {otherAmbassadors.map((a) => (
             <ProfileCard key={a.slug} person={a} role={tl("offices.peaceAmbassador")} group={t("cooperationTitle")} />

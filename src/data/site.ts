@@ -3,20 +3,16 @@
  * Sri Lanka contact details are the Founder & CEO's (from his business card) until the office has its own.
  */
 export const site = {
-  // International HQ details as published on unpaf.info (addresses stay in English).
-  headquarters: [
-    "UN Peace Ambassador Foundation",
-    "2370 – 4000 NO. 3, ROAD",
-    "ABERDEEN SQUARE",
-    "RICHMOND, BRITISH COLUMBIA,",
-    "V6X 0J8. CANADA",
-  ],
-  hqContact: { phone: "+236 867 1549", email: "H.E.Anba@unpaf.info" },
+  /** International Headquarters on the Contact page: country only (stays in English). */
+  headquarters: "CANADA",
+  /** Sri Lanka office address, shown below it (stays in English). */
+  sriLankaAddress: ["Level 35 & 37, West Tower,", "World Trade Centre,", "Colombo 01,", "Sri Lanka"],
   /** Sri Lanka contact (Founder & CEO, Dr. B. H. Saiyadeen). Shown on the Contact page, in the footer and on forms. */
   contact: {
     name: "Dr. B. H. Saiyadeen",
     phone: "+94 777 346 990",
-    email: "deen@unpaf.info",
+    /** Shown one below the other, in this order. */
+    emails: ["deen@unpaf.info", "unationpambassador@gmail.com"],
     website: "https://www.unpaf.info",
   },
   /** Email for questions and form fallback. */
